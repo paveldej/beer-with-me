@@ -62,14 +62,13 @@ Open the `server` and `client` in separate VSCode workspaces or open the combine
 
 ### Purpose
 
-2-5 sentences describing what the system does
-
-Beer with me aplication allows users to explore different bars/resturants locations and use the "Beer With Me" feature to meet up and socialize with others. It includes a login system that supports both customer and admin roles, where admins can manage bar information. 
+Beer with me is an aplication that allows users to explore different bar/resturant locations and use the "Beer With Me" feature to meet up and socialize with others close by (users can specify a bar and the preferred time of meetup). Furthermore users can post reviews of these bars/restaurants. 
 
 ### Pages
 
-* Home: 1-3 sentences describing what the page displays and what a user can do
-* Shopping cart: ...
+* Home page: A list of bars with a short description and a search bar for finding bars.
+* Specific bar page: Full description of the bars together with the list of reviews
+* "Beer With Me" page: Where users can discover/make posts for fellow beer enthousiasts to see.
 
 ### Entity-Relationship (ER) Diagram
 
