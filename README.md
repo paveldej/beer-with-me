@@ -64,6 +64,8 @@ Open the `server` and `client` in separate VSCode workspaces or open the combine
 
 2-5 sentences describing what the system does
 
+Beer with me aplication allows users to explore different bars/resturants locations and use the "Beer With Me" feature to meet up and socialize with others. It includes a login system that supports both customer and admin roles, where admins can manage bar information. 
+
 ### Pages
 
 * Home: 1-3 sentences describing what the page displays and what a user can do
