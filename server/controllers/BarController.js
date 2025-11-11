@@ -1,0 +1,61 @@
+const express = require('express');
+const Bar = require('../models/BarModel');
+const router = express.Router();
+
+
+// Create a new Bar
+router.post('/', async (req, res) => {
+    try {
+        const bar = new Bar(req.body);
+        await bar.save();
+        res.status(201).json(bar);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
+//update a bar by id
+router.put('/:id', async (req, res) => {
+    try {
+        const bar = await Bar.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        if (!bar) {
+            return res.status(404).json({ error: 'Bar not found' });
+        }
+        res.json(bar);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
+// Get all Bars
+router.get('/', async (req, res) => {
+    try {
+        const bars = await Bar.find();
+        res.json(bars);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+// Get a Bar by ID
+router.get('/:id', async (req, res) => {
+    try {
+        const bar = await Bar.findById(req.params.id);
+        if (!bar) {
+            return res.status(404).json({ error: 'Bar not found' });
+        }
+        res.json(bar);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+// Delete a Bar by ID
+router.delete('/:id', async (req, res) => {
+    try {
+        const bar = await Bar.findByIdAndDelete(req.params.id);
+        if (!bar) {
+            return res.status(404).json({ error: 'Bar not found' });
+        }
+        res.json({ message: 'Bar deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+module.exports = router;
