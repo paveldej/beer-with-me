@@ -4,18 +4,6 @@ import { reviewSchema } from '../models/DatabaseSchema.js';
 const Review = mongoose.model('Review', reviewSchema)
 const router = express.Router();
 
-// Get a review post by ID
-router.get('/:id', async (req, res) => {
-    try {
-        const review = await Review.findById(req.params.id);
-        if (!review) {
-            return res.status(404).json({ error: 'Review not found' });
-        }
-        res.json(review);
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
 
 // Get all Reviews
 router.get('/', async (req, res) => {
@@ -27,18 +15,37 @@ router.get('/', async (req, res) => {
     }
 });
 
-// Get all Reviews of a specific bar
-//not working
-router.get('/bar_id', async (req, res) => {
+// Get a review post by Creator ID
+//doesn't work
+router.get(':creator_id', async (req, res) => {
     try {
-        const review = await Review.findOne({bar_id});
+        const review = await Review.find({creator_id: req.params.creator_id});
+        console.log("CreatorId", req.params.creator_id.id)
+        if (!review) {
+            return res.status(404).json({ error: 'Review not found' });
+        }
         res.json(review);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 });
 
-// Get a review post by ID
+// Get all Reviews by BarID
+//doesn't work
+router.get(':bar_id', async (req, res) => {
+    try {
+        const review = await Review.find({bar_id: req.params.bar_id});
+        console.log("BarID", req.query.bar_id)
+        if (!review) {
+            return res.status(404).json({ error: 'Review not found' });
+        }
+        res.json(review.find());
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+// Post review
 router.post('/', async (req, res) => {
     try {
         const review = new Review(req.body);
@@ -49,7 +56,7 @@ router.post('/', async (req, res) => {
     }
 });
 
-// Delete a Bar by ID
+// Delete Review by ReviewID
 router.delete('/:id', async (req, res) => {
     try {
         const review = await Review.findByIdAndDelete(req.params.id);
@@ -62,6 +69,22 @@ router.delete('/:id', async (req, res) => {
     }
 });
 
-
+// Update Review Description by ReviewID
+router.patch('/:id', async (req, res) => {
+    try {
+        const review = await Review.findByIdAndUpdate(req.params.id,
+            {
+                description: req.body.description
+            }
+        );
+        if (!review) {
+            return res.status(404).json({ error: 'Review not found' });
+        }
+        review.description 
+        res.json({ message: 'Review updated successfully' });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
 
 export default router;
