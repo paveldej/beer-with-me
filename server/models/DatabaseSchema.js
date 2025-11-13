@@ -140,7 +140,7 @@ async function testCreateCollections(){
 }
 
 //run test
-testCreateCollections()
+//testCreateCollections()
 
 //delete this if you want to run the test
 export default { beerWithMeSchema, reviewSchema, userSchema, barSchema }
