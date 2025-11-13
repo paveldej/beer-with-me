@@ -1,7 +1,8 @@
-const express = require('express');
-const Bar = require('../models/BarModel');
+import express from 'express';
+import mongoose from 'mongoose';
+import { barSchema} from '../models/DatabaseSchema.js';
+const Bar = mongoose.model('Bar',barSchema)
 const router = express.Router();
-
 
 // Create a new Bar
 router.post('/', async (req, res) => {
@@ -58,4 +59,4 @@ router.delete('/:id', async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 });
-module.exports = router;
+export default router;
