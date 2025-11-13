@@ -78,4 +78,5 @@ app.listen(port, function(err) {
 });
 
 export default app;
+export default app;
 

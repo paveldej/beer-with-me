@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 // Variables
 var mongoURI = process.env.MONGODB_URI;
 
