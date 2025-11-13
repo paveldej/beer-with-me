@@ -1,4 +1,4 @@
-var mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
     {
@@ -34,7 +34,7 @@ const reviewSchema = new mongoose.Schema(
 //schema for bars and restaurants
 const barSchema = new mongoose.Schema(
     {
-        name: {type: String, required: true},
+        name: {type: String, required: true, unique: true},
         longitude: {
             type:Number, 
             min: -180,
@@ -49,8 +49,21 @@ const barSchema = new mongoose.Schema(
             street: {type: String, required: true},
             city: {type: String, required: true},
             house_number:{type: String, required: true},
-            zip_code: {type: String, required: true}
+            zip_code: {type: String, required: true},
         }
+    }
+)
+
+//make the compbination of all address fields unique
+barSchema.index(
+    {
+        'address.city':1,
+        'address.street':1,
+        'address.house_number':1,
+        'address.zip_code':1
+    },
+    {
+        unique: true
     }
 )
 
@@ -127,6 +140,7 @@ async function testCreateCollections(){
 }
 
 //run test
-testCreateCollections()
+//testCreateCollections()
 
-//export { beerWithMeSchema, reviewSchema, userSchema, barSchema }
+//delete this if you want to run the test
+export default { beerWithMeSchema, reviewSchema, userSchema, barSchema }
