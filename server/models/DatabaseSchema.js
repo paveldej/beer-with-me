@@ -1,4 +1,4 @@
-var mongoose = require("mongoose");
+import mongoose from "mongoose"
 
 const userSchema = new mongoose.Schema(
     {
@@ -127,6 +127,6 @@ async function testCreateCollections(){
 }
 
 //run test
-testCreateCollections()
+//testCreateCollections()
 
-//export { beerWithMeSchema, reviewSchema, userSchema, barSchema }
+export { beerWithMeSchema, reviewSchema, userSchema, barSchema }
