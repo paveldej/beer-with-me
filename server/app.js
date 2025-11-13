@@ -76,4 +76,4 @@ app.listen(port, function(err) {
     console.log(`Frontend (production): http://localhost:${port}/`);
 });
 
-module.exports = app;
+export default app;
