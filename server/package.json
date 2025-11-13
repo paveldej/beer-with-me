@@ -5,6 +5,7 @@
   "engines": {
     "node": "22.x"
   },
+  "type": "module",
   "private": true,
   "description": "Template for ExpressJS API with Mongoose for Web and Mobile Engineering (DIT342)",
   "main": "./app.js",
