@@ -6,8 +6,9 @@ import cors from 'cors';
 import history from 'connect-history-api-fallback';
 import BarController from './controllers/BarController.js';
 import  beerWithMe  from './controllers/BeerWithMePostController.js';
-import  Review  from './controllers/ReviewController.js';
+import  ReviewController  from './controllers/ReviewController.js';
 import { fileURLToPath } from 'url';
+import { constrainedMemory } from 'process';
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/BeerWithMeDB';
 var port = process.env.PORT || 3000;
@@ -38,8 +39,20 @@ app.use(cors());
 app.get('/api', function(req, res) {
     res.json({'message': 'Welcome to your DIT342 backend ExpressJS project!'});
 });
+
+// All bars 
 app.use('/api/bars', BarController);
-app.use('/api/reviews', Review);
+
+// For all the reviews of a given bar 
+app.use('/api/bars/:bar_id/reviews', ReviewController);
+
+// For all the reviews of a specific user
+app.use('/api/users/:user_id/reviews', ReviewController);
+
+// All reviews
+app.use('/api/reviews', ReviewController);
+
+// All Beer-With-Me post
 app.use('/api/beerwithme',beerWithMe);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)

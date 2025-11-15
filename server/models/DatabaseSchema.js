@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
 const userSchema = new mongoose.Schema(
     {
@@ -15,8 +15,9 @@ const userSchema = new mongoose.Schema(
 
 const reviewSchema = new mongoose.Schema(
     {
-        bar_id: {type: String, required:true},
-        creator_id: {type: String, required:true},
+        //bar_id is a 'foreign key', referencing the Bar schemas objectID
+        bar_id: {type: Schema.Types.ObjectId, required:true, ref: 'Bar'},
+        creator_id: {type: Schema.Types.ObjectId, required:true, ref: 'User'},
 
         //we only accept integer values between 1-5 
         rating: {
@@ -25,7 +26,7 @@ const reviewSchema = new mongoose.Schema(
             max: 5, 
             validate: {validator: Number.isInteger},
             required: false},
-        description: {type: String, required:true},
+        description: {type: String, required:false},
         
     }
 )
@@ -73,8 +74,8 @@ const beerWithMeSchema = new mongoose.Schema(
         bar_id: {type:String, required: true},
         creator_id: {type:String, required: true},
         description: {type:String, required: true},
-        //this is an array of subscriber id-s
-        subscribers: {type:[String], required: true}
+        //this is an array of subscriber User Object Id's
+        subscribers: {type:[Schema.Types.ObjectId], required: true, ref: 'User'}
     }
 )
 
@@ -97,24 +98,13 @@ async function testCreateCollections(){
         password: "1234"
     })
 
-    const testPost = await postInstance.create(
-        {
-            bar_id: "1234",
-            creator_id: "1234",
-            description: "Lorem ipsum",
-            subscribers: ["1122", "1123", "1120"]
-        }
-    )
-
-    const testReview = await reviewInstance.create(
-        {
-            bar_id: "1234",
-            creator_id: "1012",
-            //rating is from 1-5, inclusive, but we still allow  
-            rating: 4,
-            description: "Lorem ipsum"
-        }
-    )
+        //filling it up with dummy data
+    const testSubscriber = await userInstance.create({
+        name: {first_name: "John", last_name: "Doe"},
+        phone_number: "+36XXXXXXXXX",
+        email: "johndoe@beerwithme.com",
+        password: "2025"
+    })
 
     const testBar = await barInstance.create(
         {
@@ -129,6 +119,27 @@ async function testCreateCollections(){
             }
         }
     )
+
+    const testPost = await postInstance.create(
+        {
+            //referencing the dummy user and bar from above
+            bar_id: testBar._id,
+            creator_id: testUser._id,
+            description: "Lorem ipsum",
+            subscribers: [testSubscriber._id]
+        }
+    )
+
+    const testReview = await reviewInstance.create(
+        {
+            bar_id: testBar._id,
+            creator_id: testSubscriber._id,
+            //rating is from 1-5, inclusive, but we still allow  
+            rating: 4,
+            description: "Lorem ipsum"
+        }
+    )
+
 
     console.log("Results successfully saved");
 
