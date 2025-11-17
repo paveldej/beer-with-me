@@ -1,19 +1,21 @@
-import { connect, connection } from 'mongoose';
-
+import mongoose from "mongoose";
 // Variables
 var mongoURI = process.env.MONGODB_URI;
-const _mongoURI = mongoURI;
-export { _mongoURI as mongoURI };
+
+if (!mongoURI) {
+    console.error('Missing MONGODB_URI for dropping test database.');
+    process.exit(1);
+}
 
 // Drop database
-connect(mongoURI).catch(function (err) {
+mongoose.connect(mongoURI).catch(function (err) {
     if (err) {
         console.error(`Failed to connect to MongoDB with URI: ${mongoURI}`);
         console.error(err.stack);
         process.exit(1);
     }
 });
-connection.dropDatabase().then(function () {
+mongoose.connection.dropDatabase().then(function () {
     console.log(`Dropped database: ${mongoURI}`);
     process.exit(0);
 });
