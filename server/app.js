@@ -11,6 +11,7 @@ import { fileURLToPath } from 'url';
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/BeerWithMeDB';
 var port = process.env.PORT || 3000;
+var vers = "v1.0";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -39,9 +40,9 @@ app.get('/api', function(req, res) {
     res.json({'message': 'Welcome to your DIT342 backend ExpressJS project!'});
 });
 
-app.use('/api/users', UserRouter);
-app.use('/api/bars', BarController);
-app.use('/api/beerwithme',beerWithMe);
+app.use('/api/'+vers+'users', UserRouter);
+app.use('/api/'+vers+'/bars', BarController);
+app.use('/api/'+vers+'/beerwithme',beerWithMe);
 
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
@@ -49,6 +50,9 @@ app.use('/api/*', function (req, res) {
     res.status(404).json({ 'message': 'Not Found' });
 });
 
+app.use('/api/'+vers+'/*', function (req, res) {
+    res.status(404).json({ 'message': 'Not Found' });
+});
 // Configuration for serving frontend in production mode
 // Support Vuejs HTML 5 history mode
 app.use(history());
@@ -77,7 +81,7 @@ app.use(function(err, req, res, next) {
 app.listen(port, function(err) {
     if (err) throw err;
     console.log(`Express server listening on port ${port}, in ${env} mode`);
-    console.log(`Backend: http://localhost:${port}/api/`);
+    console.log(`Backend: http://localhost:${port}/api/`+vers);
     console.log(`Frontend (production): http://localhost:${port}/`);
 });
 

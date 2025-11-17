@@ -29,12 +29,12 @@
 					}
 				],
 				"url": {
-					"raw": "{{host}}/api",
+					"raw": "{{host}}/api/v1.0",
 					"host": [
 						"{{host}}"
 					],
 					"path": [
-						"api"
+						"api/v1.0"
 					]
 				}
 			},
