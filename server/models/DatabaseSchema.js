@@ -6,12 +6,12 @@ const userSchema = new mongoose.Schema(
             first_name: {type: String, required: true},
             last_name: {type: String, required: true},
         },
-        phone_number: {type: String, required: true, unique:true},
         email: {type: String, required: true, unique:true},
+        phone_number: {type: String, required: true, unique:true},
         password: {type: String, required: true, unique:false}, //to be hashed / encrypted, now its just plaintext
-        is_admin: Boolean
+        is_admin: {type: Boolean, required: true}
     }
-) 
+); 
 
 const reviewSchema = new mongoose.Schema(
     {
@@ -140,7 +140,6 @@ async function testCreateCollections(){
 }
 
 //run test
-//testCreateCollections()
+// testCreateCollections()
 
-//delete this if you want to run the test
-export { beerWithMeSchema, reviewSchema, userSchema, barSchema }
+export { beerWithMeSchema, reviewSchema, userSchema, barSchema };

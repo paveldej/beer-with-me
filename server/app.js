@@ -4,6 +4,7 @@ import morgan from 'morgan';
 import path from 'path';
 import cors from 'cors';
 import history from 'connect-history-api-fallback';
+import UserRouter from "./controllers/UserController.js";
 import BarController from './controllers/BarController.js';
 import  beerWithMe  from './controllers/BeerWithMePostController.js';
 import { fileURLToPath } from 'url';
@@ -37,8 +38,11 @@ app.use(cors());
 app.get('/api', function(req, res) {
     res.json({'message': 'Welcome to your DIT342 backend ExpressJS project!'});
 });
+
+app.use('/api/users', UserRouter);
 app.use('/api/bars', BarController);
 app.use('/api/beerwithme',beerWithMe);
+
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
 app.use('/api/*', function (req, res) {
@@ -78,4 +82,3 @@ app.listen(port, function(err) {
 });
 
 export default app;
-
