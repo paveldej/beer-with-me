@@ -9,6 +9,7 @@ import  beerWithMe  from './controllers/BeerWithMePostController.js';
 import  ReviewController  from './controllers/ReviewController.js';
 import { fileURLToPath } from 'url';
 import { constrainedMemory } from 'process';
+
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/BeerWithMeDB';
 var port = process.env.PORT || 3000;
@@ -42,12 +43,6 @@ app.get('/api', function(req, res) {
 
 // All bars 
 app.use('/api/bars', BarController);
-
-// For all the reviews of a given bar 
-app.use('/api/bars/:bar_id/reviews', ReviewController);
-
-// For all the reviews of a specific user
-app.use('/api/users/:user_id/reviews', ReviewController);
 
 // All reviews
 app.use('/api/reviews', ReviewController);
