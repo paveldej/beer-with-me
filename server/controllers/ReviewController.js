@@ -53,6 +53,8 @@ router.get("/bar/:bar_id", async (req, res) => {
 // Post review
 router.post("/", async (req, res) => {
     try {
+        await Review.init();
+
         const review = new Review(req.body);
         await review.save();
         res.status(201).json(review);
@@ -77,6 +79,8 @@ router.delete("/:id", async (req, res) => {
 // Update Review Description by ReviewID
 router.patch("/:id", async (req, res) => {
     try {
+        await Review.init();
+
         const review = await Review.findByIdAndUpdate(req.params.id, {
             description: req.body.description,
         });

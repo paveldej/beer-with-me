@@ -27,10 +27,11 @@ const reviewSchema = new mongoose.Schema(
             validate: {validator: Number.isInteger},
             required: false},
         description: {type: String, required:false},
-        
     }
 )
 
+// add a uniquness constraint
+reviewSchema.index({ bar_id: 1, creator_id: 1 }, { unique: true });
 
 //schema for bars and restaurants
 const barSchema = new mongoose.Schema(
