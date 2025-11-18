@@ -9,6 +9,8 @@ import BarController from './controllers/BarController.js';
 import  beerWithMe  from './controllers/BeerWithMePostController.js';
 import  ReviewController  from './controllers/ReviewController.js';
 import { fileURLToPath } from 'url';
+import methodOverride from 'method-override';
+
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/BeerWithMeDB';
 var port = process.env.PORT || 3000;
@@ -27,6 +29,10 @@ mongoose.connect(mongoURI).catch(function(err) {
 
 // Create Express app
 var app = express();
+
+// HTTP method ocerriding via method override middleware
+app.use(methodOverride('_method'));
+
 // Parse requests of content-type 'application/json'
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
