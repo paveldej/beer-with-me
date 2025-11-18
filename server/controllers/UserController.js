@@ -1,0 +1,89 @@
+import express from "express";
+import mongoose from "mongoose";
+import {userSchema} from "../models/DatabaseSchema.js"; 
+
+const UserModel = mongoose.model("User", userSchema); 
+
+const UserRouter = express.Router();
+
+
+UserRouter.get("/", async (req, res, next) => {
+    try {
+        const users = await UserModel.find();
+        res.json({users: users});
+    } catch (error) {
+        return next(error);
+    }
+});
+
+UserRouter.get("/:id", async (req, res, next) => {
+    try {
+        const user = await UserModel.findById(req.params.id);
+        if (user == null) {
+            return res.status(404).json({message: "User is not found"});
+        }
+        res.json(user);
+    } catch (error) {
+        return next(error);
+    }
+});
+
+UserRouter.delete("/:id", async (req, res, next) => {
+    try {
+        const user = await UserModel.findByIdAndDelete(req.params.id);
+        if (user == null) {
+            return res.status(404).json({message: "User is not found"});
+        }
+        res.json({message: "User has been deleted"});
+    } catch (error) {
+        return next(error);
+    }
+});
+
+UserRouter.post('/', async (req, res, next) => {
+    try {
+        const user = new UserModel(req.body);
+        await user.save();
+        res.status(201).json({
+            message: "User was created",
+            user: user
+        });
+    } catch (error) {
+        return next(error);
+    }
+});
+
+UserRouter.put("/:id", async (req, res, next) => {
+    try {
+        const user = await UserModel.findByIdAndUpdate(req.params.id, req.body, {new: true});
+        if (user == null) {
+            return res.status(404).json({"message": "User was not found"});
+        }
+        res.status(201).json({"message": "User was updated"})
+    } catch (error) {
+        return next(error);
+    }
+});
+
+UserRouter.patch("/:id", async (req, res, next) => {
+    try {
+        const user = await UserModel.findById(req.params.id);
+        if (user == null) {
+            return res.status(404).json({"message": "User was not found"});
+        }
+        if (req.body.name) {
+            user.name.first_name = (req.body.name.first_name || user.name.first_name);
+            user.name.last_name = (req.body.name.last_name || user.name.last_name);
+        } 
+        user.email = (req.body.email || user.email);
+        user.phone_number = (req.body.phone_number || user.phone_number);
+
+        await user.save();
+        res.status(201).json({message: "user information was updated"});
+    } catch (error) {
+        return next(error);
+    }
+});
+
+
+export default UserRouter;
