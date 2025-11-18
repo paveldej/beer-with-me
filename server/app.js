@@ -7,6 +7,7 @@ import history from 'connect-history-api-fallback';
 import UserRouter from "./controllers/UserController.js";
 import BarController from './controllers/BarController.js';
 import  beerWithMe  from './controllers/BeerWithMePostController.js';
+import  ReviewController  from './controllers/ReviewController.js';
 import { fileURLToPath } from 'url';
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/BeerWithMeDB';
@@ -40,9 +41,10 @@ app.get('/api', function(req, res) {
     res.json({'message': 'Welcome to your DIT342 backend ExpressJS project!'});
 });
 
-app.use('/api/'+vers+'users', UserRouter);
+app.use('/api/'+vers+'/users', UserRouter);
 app.use('/api/'+vers+'/bars', BarController);
 app.use('/api/'+vers+'/beerwithme',beerWithMe);
+app.use('/api/'+vers+'/reviews', ReviewController);
 
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
