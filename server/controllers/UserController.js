@@ -61,7 +61,9 @@ UserRouter.post('/', async (req, res, next) => {
             message: "User was created",
             user: {
                 name: user.name,
-                email: user.email
+                email: user.email,
+                _id: user._id,
+                phone_number:user.phone_number
             }
         });
     } catch (error) {
