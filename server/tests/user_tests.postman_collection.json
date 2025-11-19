@@ -68,12 +68,12 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3000/api/v1.0/users",
+					"raw": "http://localhost:3001/api/v1.0/users",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
-					"port": "3000",
+					"port": "3001",
 					"path": [
 						"api",
 						"v1.0",
@@ -109,12 +109,12 @@
 					"raw": " {\n            \"bar_id\": \"1234\",\n            \"creator_id\": \"123455\",\n            \"description\": \"Lorem ipsum\",\n            \"subscribers\": [\"1122\", \"1123\", \"1120\"]\n        }"
 				},
 				"url": {
-					"raw": "http://localhost:3000/api/v1.0/users",
+					"raw": "http://localhost:3001/api/v1.0/users",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
-					"port": "3000",
+					"port": "3001",
 					"path": [
 						"api",
 						"v1.0",
@@ -147,12 +147,12 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3000/api/v1.0/users/{{userID}}",
+					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
-					"port": "3000",
+					"port": "3001",
 					"path": [
 						"api",
 						"v1.0",
@@ -223,12 +223,12 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3000/api/v1.0/users/{{userID}}",
+					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
-					"port": "3000",
+					"port": "3001",
 					"path": [
 						"api",
 						"v1.0",
@@ -283,12 +283,12 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3000/api/v1.0/users/{{userID}}",
+					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
-					"port": "3000",
+					"port": "3001",
 					"path": [
 						"api",
 						"v1.0",
@@ -332,12 +332,12 @@
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3000/api/v1.0/users/{{userID}}",
+					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
-					"port": "3000",
+					"port": "3001",
 					"path": [
 						"api",
 						"v1.0",
