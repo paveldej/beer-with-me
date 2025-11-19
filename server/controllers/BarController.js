@@ -38,10 +38,18 @@ router.get('/', async (req, res) => {
 // Get a Bar by ID
 router.get('/:id', async (req, res) => {
     try {
-        const bar = await Bar.findById(req.params.id);
+        var bar = await Bar.findById(req.params.id);
         if (!bar) {
             return res.status(404).json({ error: 'Bar not found' });
         }
+        bar.set('_links', {
+            self: {href: `/bars/${req.params.id}`},
+            update: {href: `/bars/${req.params.id}`, method: "PUT"},
+            delete: {href: `/bars/${req.params.id}`, method: "DELETE"},
+            reviews: {href: `/bars/${req.params.id}/reviews`, method: "GET"},
+            createBar: {href: `/bars/`, method: "POST"},
+            allBars: {href: `/bars/`, method: "GET"}
+        }, { strict: false })
         res.json(bar);
     } catch (error) {
         res.status(500).json({ error: error.message });
