@@ -63,7 +63,9 @@ UserRouter.post('/', async (req, res, next) => {
             message: "User was created",
             user: {
                 name: user.name,
-                email: user.email
+                email: user.email,
+                _id: user._id,
+                phone_number:user.phone_number
             }
         });
     } catch (error) {
@@ -77,7 +79,7 @@ UserRouter.put("/:id", async (req, res, next) => {
         if (user == null) {
             return res.status(404).json({"message": "User was not found"});
         }
-        res.status(201).json({"message": "User was updated"})
+        res.status(201).json(user)
     } catch (error) {
         return next(error);
     }

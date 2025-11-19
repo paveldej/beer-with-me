@@ -34,6 +34,7 @@ router.post('/:id/reviews', async (req, res) => {
 router.put('/:id', authenticate, async (req, res) => {
     try {
         const bar = await Bar.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        console.log(bar);
         if (!bar) {
             return res.status(404).json({ error: 'Bar not found' });
         }

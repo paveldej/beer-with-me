@@ -67,8 +67,8 @@ router.patch("/:id", authenticate, async (req, res) => {
         if (!review) {
             return res.status(404).json({ error: "Review not found" });
         }
-        review.description;
-        res.json({ message: "Review updated successfully" });
+        review.description = (req.body.description || review.description);
+        res.json(review);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
