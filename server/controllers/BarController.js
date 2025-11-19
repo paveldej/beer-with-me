@@ -1,13 +1,14 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import { barSchema, reviewSchema} from '../models/DatabaseSchema.js';
+import authenticate from '../middleware/AuthValidator.js';
 const Bar = mongoose.model('Bar',barSchema)
 const Review = mongoose.model('Review',reviewSchema)
 
 const router = express.Router();
 
 // Create a new Bar
-router.post('/', async (req, res) => {
+router.post('/', authenticate, async (req, res) => {
     try {
         const bar = new Bar(req.body);
         await bar.save();
@@ -30,7 +31,7 @@ router.post('/:id/reviews', async (req, res) => {
 
 
 //update a bar by id
-router.put('/:id', async (req, res) => {
+router.put('/:id', authenticate, async (req, res) => {
     try {
         const bar = await Bar.findByIdAndUpdate(req.params.id, req.body, { new: true });
         if (!bar) {
@@ -53,17 +54,25 @@ router.get('/', async (req, res) => {
 // Get a Bar by ID
 router.get('/:id', async (req, res) => {
     try {
-        const bar = await Bar.findById(req.params.id);
+        var bar = await Bar.findById(req.params.id);
         if (!bar) {
             return res.status(404).json({ error: 'Bar not found' });
         }
+        bar.set('_links', {
+            self: {href: `/bars/${req.params.id}`},
+            update: {href: `/bars/${req.params.id}`, method: "PUT"},
+            delete: {href: `/bars/${req.params.id}`, method: "DELETE"},
+            reviews: {href: `/bars/${req.params.id}/reviews`, method: "GET"},
+            createBar: {href: `/bars/`, method: "POST"},
+            allBars: {href: `/bars/`, method: "GET"}
+        }, { strict: false })
         res.json(bar);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 });
 // Delete a Bar by ID
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', authenticate, async (req, res) => {
     try {
         const bar = await Bar.findByIdAndDelete(req.params.id);
         if (!bar) {

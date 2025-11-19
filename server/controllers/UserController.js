@@ -1,6 +1,10 @@
+import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
+import authenticate from "../middleware/AuthValidator.js";
 import {reviewSchema, userSchema} from "../models/DatabaseSchema.js"; 
+import bcrypt from "bcrypt";
+
 
 const UserModel = mongoose.model("User", userSchema); 
 
@@ -8,6 +12,7 @@ const Review = mongoose.model("Review", reviewSchema);
 
 const UserRouter = express.Router();
 
+UserRouter.use(authenticate);
 
 UserRouter.get("/", async (req, res, next) => {
     try {
@@ -44,11 +49,22 @@ UserRouter.delete("/:id", async (req, res, next) => {
 
 UserRouter.post('/', async (req, res, next) => {
     try {
+        //change original password with its hash value
+        const passwordHash = await bcrypt.hash(
+            req.body.password,
+            parseInt(process.env.SALT_ROUNDS) || 10
+        );
+        req.body.password = passwordHash; 
+
         const user = new UserModel(req.body);
+        
         await user.save();
         res.status(201).json({
             message: "User was created",
-            user: user
+            user: {
+                name: user.name,
+                email: user.email
+            }
         });
     } catch (error) {
         return next(error);
