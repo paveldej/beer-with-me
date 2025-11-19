@@ -1,7 +1,9 @@
 import express from 'express';
 import mongoose from 'mongoose';
-import { barSchema} from '../models/DatabaseSchema.js';
+import { barSchema, reviewSchema} from '../models/DatabaseSchema.js';
 const Bar = mongoose.model('Bar',barSchema)
+const Review = mongoose.model('Review',reviewSchema)
+
 const router = express.Router();
 
 // Create a new Bar
@@ -14,6 +16,7 @@ router.post('/', async (req, res) => {
         res.status(400).json({ error: error.message });
     }
 });
+
 //update a bar by id
 router.put('/:id', async (req, res) => {
     try {
@@ -59,4 +62,36 @@ router.delete('/:id', async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 });
+
+// Delete a Bar by ID
+router.delete('/', async (req, res) => {
+    try {
+        const bar = await Bar.deleteMany();
+        if (!bar) {
+            return res.status(404).json({ error: 'Bar not found' });
+        }
+        res.json({ message: 'Successfull deleted all bars' });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+// reviews to bars relationship, add bar name in response
+router.get("/:id/reviews", async (req, res) => {
+    try {
+        const reviews = await Review
+            .find({ bar_id: req.params.id})
+            .populate("bar_id", "name");
+
+        if (reviews.length === 0) {
+            return res.status(404).json({ error: "Review not found" });
+        }
+
+        res.json(reviews);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+
 export default router;

@@ -1,8 +1,10 @@
 import express from "express";
 import mongoose from "mongoose";
-import {userSchema} from "../models/DatabaseSchema.js"; 
+import {reviewSchema, userSchema} from "../models/DatabaseSchema.js"; 
 
 const UserModel = mongoose.model("User", userSchema); 
+
+const Review = mongoose.model("Review", reviewSchema); 
 
 const UserRouter = express.Router();
 
@@ -84,6 +86,24 @@ UserRouter.patch("/:id", async (req, res, next) => {
         return next(error);
     }
 });
+
+// reviews to creators relationship, adds creator's name and email to response
+UserRouter.get("/:id/reviews", async (req, res) => {
+    try {
+        const reviews = await Review.find({
+            creator_id: req.params.id,
+        }).populate("creator_id", "name email");
+
+        if (reviews.length === 0) {
+            return res.status(404).json({ message: "reviews not found for this user" });
+        }
+
+        res.json(reviews);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
 
 
 export default UserRouter;

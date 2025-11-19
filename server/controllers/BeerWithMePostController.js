@@ -115,4 +115,16 @@ router.delete("/:id", async (req, res) => {
     }
 });
 
+// Delete a beerWithMe by ID
+router.delete("/:id", async (req, res) => {
+    try {
+        const beer = await BeerWithMe.findByIdAndDelete(req.params.id);
+        if (!beer) {
+            return res.status(404).json({ error: "beerWithMe not found" });
+        }
+        res.json({ message: "beerWithMe deleted successfully" });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
 export default router;
