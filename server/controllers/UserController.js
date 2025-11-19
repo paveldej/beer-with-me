@@ -121,5 +121,24 @@ UserRouter.get("/:id/reviews", async (req, res) => {
 });
 
 
+// get all reviews for a user
+UserRouter.get("/:id/reviews/:review_id", async (req, res) => {
+    try {
+        const reviews = await Review.find({
+            creator_id: req.params.id,
+            _id: req.params.review_id
+        }).populate("creator_id", "name email");
+
+        if (reviews.length === 0) {
+            return res.status(404).json({ message: "reviews not found for this user" });
+        }
+
+        res.json(reviews);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+
 
 export default UserRouter;
