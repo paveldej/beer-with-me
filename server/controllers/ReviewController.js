@@ -42,7 +42,7 @@ router.delete("/:id", async (req, res) => {
     }
 });
 
-// Delete 
+// Delete all review from the collection 
 router.delete("/", async (req, res) => {
     try {
         const review = await Review.deleteMany();

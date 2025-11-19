@@ -17,6 +17,18 @@ router.post('/', async (req, res) => {
     }
 });
 
+// Create a new review for a specific bar 
+router.post('/:id/reviews', async (req, res) => {
+    try {
+        const review = new Review(req.body);
+        await review.save();
+        res.status(201).json(review);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
+
+
 //update a bar by id
 router.put('/:id', async (req, res) => {
     try {
@@ -63,7 +75,7 @@ router.delete('/:id', async (req, res) => {
     }
 });
 
-// Delete a Bar by ID
+// Delete all Bars from the collection
 router.delete('/', async (req, res) => {
     try {
         const bar = await Bar.deleteMany();
@@ -76,7 +88,20 @@ router.delete('/', async (req, res) => {
     }
 });
 
-// reviews to bars relationship, add bar name in response
+// Delete a review for a given bar by ID
+router.delete('/:id/reviews/:review_id', async (req, res) => {
+    try {
+        const bar = await Bar.deleteOne(req.params.review_id);
+        if (!bar) {
+            return res.status(404).json({ error: 'Review not found' });
+        }
+        res.json({ message: 'Review deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+
 router.get("/:id/reviews", async (req, res) => {
     try {
         const reviews = await Review

@@ -87,7 +87,7 @@ UserRouter.patch("/:id", async (req, res, next) => {
     }
 });
 
-// reviews to creators relationship, adds creator's name and email to response
+// get all reviews for a user
 UserRouter.get("/:id/reviews", async (req, res) => {
     try {
         const reviews = await Review.find({
