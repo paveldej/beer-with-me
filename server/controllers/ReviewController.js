@@ -17,40 +17,6 @@ router.get("/", async (req, res) => {
     }
 });
 
-// reviews to creators relationship, adds creator's name and email to response
-router.get("/user/:user_id", async (req, res) => {
-    try {
-        const reviews = await Review.find({
-            creator_id: req.params.user_id,
-        }).populate("creator_id", "name email");
-
-        if (reviews.length === 0) {
-            return res.status(404).json({ message: "reviews not found for this user" });
-        }
-
-        res.json(reviews);
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
-
-// reviews to bars relationship, add bar name in response
-router.get("/bar/:bar_id", async (req, res) => {
-    try {
-        const reviews = await Review
-            .find({ bar_id: req.params.bar_id })
-            .populate("bar_id", "name");
-
-        if (reviews.length === 0) {
-            return res.status(404).json({ error: "Review not found" });
-        }
-
-        res.json(reviews);
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
-
 // Post review
 router.post("/", authenticate, async (req, res) => {
     try {
@@ -72,6 +38,19 @@ router.delete("/:id", authenticate, async (req, res) => {
             return res.status(404).json({ error: "Review not found" });
         }
         res.json({ message: "Review deleted successfully" });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+// Delete all review from the collection 
+router.delete("/", async (req, res) => {
+    try {
+        const review = await Review.deleteMany();
+        if (!review) {
+            return res.status(404).json({ error: "Review not found" });
+        }
+        res.json({ message: "Successfully deleted all reviews" });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }

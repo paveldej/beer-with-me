@@ -96,7 +96,8 @@ async function testCreateCollections(){
         name: {first_name: "Máté", last_name: "Stier"},
         phone_number: "+46XXXXXXXXX",
         email: "matt1234@gmail.com",
-        password: "1234"
+        password: "1234",
+        is_admin: true
     })
 
         //filling it up with dummy data
@@ -104,7 +105,8 @@ async function testCreateCollections(){
         name: {first_name: "John", last_name: "Doe"},
         phone_number: "+36XXXXXXXXX",
         email: "johndoe@beerwithme.com",
-        password: "2025"
+        password: "2025",
+        is_admin: false
     })
 
     const testBar = await barInstance.create(
@@ -152,6 +154,6 @@ async function testCreateCollections(){
 }
 
 //run test
-// testCreateCollections()
+//testCreateCollections()
 
 export { beerWithMeSchema, reviewSchema, userSchema, barSchema };
