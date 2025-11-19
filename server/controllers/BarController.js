@@ -1,8 +1,10 @@
 import express from 'express';
 import mongoose from 'mongoose';
-import { barSchema} from '../models/DatabaseSchema.js';
+import { barSchema, reviewSchema} from '../models/DatabaseSchema.js';
 import authenticate from '../middleware/AuthValidator.js';
 const Bar = mongoose.model('Bar',barSchema)
+const Review = mongoose.model('Review',reviewSchema)
+
 const router = express.Router();
 
 // Create a new Bar
@@ -15,6 +17,19 @@ router.post('/', authenticate, async (req, res) => {
         res.status(400).json({ error: error.message });
     }
 });
+
+// Create a new review for a specific bar 
+router.post('/:id/reviews', async (req, res) => {
+    try {
+        const review = new Review(req.body);
+        await review.save();
+        res.status(201).json(review);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
+
+
 //update a bar by id
 router.put('/:id', authenticate, async (req, res) => {
     try {
@@ -68,4 +83,49 @@ router.delete('/:id', authenticate, async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 });
+
+// Delete all Bars from the collection
+router.delete('/', async (req, res) => {
+    try {
+        const bar = await Bar.deleteMany();
+        if (!bar) {
+            return res.status(404).json({ error: 'Bar not found' });
+        }
+        res.json({ message: 'Successfull deleted all bars' });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+// Delete a review for a given bar by ID
+router.delete('/:id/reviews/:review_id', async (req, res) => {
+    try {
+        const bar = await Bar.deleteOne(req.params.review_id);
+        if (!bar) {
+            return res.status(404).json({ error: 'Review not found' });
+        }
+        res.json({ message: 'Review deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+
+router.get("/:id/reviews", async (req, res) => {
+    try {
+        const reviews = await Review
+            .find({ bar_id: req.params.id})
+            .populate("bar_id", "name");
+
+        if (reviews.length === 0) {
+            return res.status(404).json({ error: "Review not found" });
+        }
+
+        res.json(reviews);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+
 export default router;
