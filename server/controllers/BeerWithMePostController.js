@@ -1,11 +1,13 @@
 import express from "express";
 import mongoose from "mongoose";
 import { beerWithMeSchema } from "../models/DatabaseSchema.js";
+import authenticate from "../middleware/AuthValidator.js";
+
 const BeerWithMe = mongoose.model("Post", beerWithMeSchema);
 const router = express.Router();
 
 // Create a new beerWithMePost
-router.post("/", async (req, res) => {
+router.post("/", authenticate, async (req, res) => {
     try {
         const newBeerWithMe = new BeerWithMe(req.body);
         await newBeerWithMe.save();
@@ -16,7 +18,7 @@ router.post("/", async (req, res) => {
 });
 
 //update a beerWithMe by id
-router.patch("/:id", async (req, res) => {
+router.patch("/:id", authenticate, async (req, res) => {
     try {
         const beer = await BeerWithMe.findById(req.params.id);
         if (!beer) {
@@ -103,7 +105,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // Delete a beerWithMe by ID
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", authenticate, async (req, res) => {
     try {
         const beer = await BeerWithMe.findByIdAndDelete(req.params.id);
         if (!beer) {
