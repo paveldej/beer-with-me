@@ -1,11 +1,12 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import { barSchema} from '../models/DatabaseSchema.js';
+import authenticate from '../middleware/AuthValidator.js';
 const Bar = mongoose.model('Bar',barSchema)
 const router = express.Router();
 
 // Create a new Bar
-router.post('/', async (req, res) => {
+router.post('/', authenticate, async (req, res) => {
     try {
         const bar = new Bar(req.body);
         await bar.save();
@@ -15,7 +16,7 @@ router.post('/', async (req, res) => {
     }
 });
 //update a bar by id
-router.put('/:id', async (req, res) => {
+router.put('/:id', authenticate, async (req, res) => {
     try {
         const bar = await Bar.findByIdAndUpdate(req.params.id, req.body, { new: true });
         console.log(bar);
@@ -57,7 +58,7 @@ router.get('/:id', async (req, res) => {
     }
 });
 // Delete a Bar by ID
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', authenticate, async (req, res) => {
     try {
         const bar = await Bar.findByIdAndDelete(req.params.id);
         if (!bar) {

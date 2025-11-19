@@ -1,5 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
+import authenticate from "../middleware/AuthValidator.js";
 import { reviewSchema } from "../models/DatabaseSchema.js";
 
 const Review = mongoose.model("Review", reviewSchema);
@@ -51,7 +52,7 @@ router.get("/bar/:bar_id", async (req, res) => {
 });
 
 // Post review
-router.post("/", async (req, res) => {
+router.post("/", authenticate, async (req, res) => {
     try {
         await Review.init();
 
@@ -64,7 +65,7 @@ router.post("/", async (req, res) => {
 });
 
 // Delete Review by ReviewID
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", authenticate, async (req, res) => {
     try {
         const review = await Review.findByIdAndDelete(req.params.id);
         if (!review) {
@@ -77,7 +78,7 @@ router.delete("/:id", async (req, res) => {
 });
 
 // Update Review Description by ReviewID
-router.patch("/:id", async (req, res) => {
+router.patch("/:id", authenticate, async (req, res) => {
     try {
         await Review.init();
 

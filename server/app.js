@@ -1,15 +1,20 @@
+import "dotenv/config";
 import express from 'express';
 import mongoose from 'mongoose';
 import morgan from 'morgan';
 import path from 'path';
 import cors from 'cors';
 import history from 'connect-history-api-fallback';
+import cookieParser from "cookie-parser";
+import { fileURLToPath } from 'url';
+import methodOverride from 'method-override';
+
 import UserRouter from "./controllers/UserController.js";
 import BarController from './controllers/BarController.js';
 import  beerWithMe  from './controllers/BeerWithMePostController.js';
 import  ReviewController  from './controllers/ReviewController.js';
-import { fileURLToPath } from 'url';
-import methodOverride from 'method-override';
+import AuthRouter from "./controllers/AuthController.js";
+
 
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/BeerWithMeDB';
@@ -36,11 +41,15 @@ app.use(methodOverride('_method'));
 // Parse requests of content-type 'application/json'
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(cookieParser());
 // HTTP request logger
 app.use(morgan('dev'));
 // Enable cross-origin resource sharing for frontend must be registered before api
 app.options('*', cors());
-app.use(cors());
+app.use(cors({
+    // TODO add origin field(url of Vuejs app)
+    credentials: true   //allows cookies to be sent
+}));
 
 // Import routes
 app.get('/api', function(req, res) {
@@ -51,7 +60,7 @@ app.use('/api/'+vers+'/users', UserRouter);
 app.use('/api/'+vers+'/bars', BarController);
 app.use('/api/'+vers+'/beerwithme',beerWithMe);
 app.use('/api/'+vers+'/reviews', ReviewController);
-
+app.use('/api/'+vers+'/auth', AuthRouter); 
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
 app.use('/api/*', function (req, res) {
