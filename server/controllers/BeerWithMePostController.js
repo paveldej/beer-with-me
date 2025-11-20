@@ -48,7 +48,7 @@ router.patch("/:id", authenticate, async (req, res) => {
             }
         }
         await beer.save();
-        res.json(beer);
+        res.status(200).json(beer);
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
@@ -98,7 +98,7 @@ router.get("/:id", async (req, res) => {
         if (!beer) {
             return res.status(404).json({ error: "beerWithMe not found" });
         }
-        res.json(beer);
+        res.status(200).json(beer);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -111,7 +111,7 @@ router.delete("/:id", authenticate, async (req, res) => {
         if (!beer) {
             return res.status(404).json({ error: "beerWithMe not found" });
         }
-        res.json({ message: "beerWithMe deleted successfully" });
+        res.status(200).json({ message: "beerWithMe deleted successfully" });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -124,7 +124,7 @@ router.delete("/:id", async (req, res) => {
         if (!beer) {
             return res.status(404).json({ error: "beerWithMe not found" });
         }
-        res.json({ message: "beerWithMe deleted successfully" });
+        res.status(200).json({ message: "beerWithMe deleted successfully" });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }

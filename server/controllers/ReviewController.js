@@ -11,7 +11,7 @@ const router = express.Router();
 router.get("/", async (req, res) => {
     try {
         const review = await Review.find();
-        res.json(review);
+        res.status(200).json(review);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -37,7 +37,7 @@ router.delete("/:id", authenticate, async (req, res) => {
         if (!review) {
             return res.status(404).json({ error: "Review not found" });
         }
-        res.json({ message: "Review deleted successfully" });
+        res.status(200).json({ message: "Review deleted successfully" });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -50,7 +50,7 @@ router.delete("/", async (req, res) => {
         if (!review) {
             return res.status(404).json({ error: "Review not found" });
         }
-        res.json({ message: "Successfully deleted all reviews" });
+        res.status(200).json({ message: "Successfully deleted all reviews" });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -68,7 +68,7 @@ router.patch("/:id", authenticate, async (req, res) => {
             return res.status(404).json({ error: "Review not found" });
         }
         review.description = (req.body.description || review.description);
-        res.json(review);
+        res.status(200).json(review);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }

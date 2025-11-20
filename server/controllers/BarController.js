@@ -38,7 +38,7 @@ router.put('/:id', authenticate, async (req, res) => {
         if (!bar) {
             return res.status(404).json({ error: 'Bar not found' });
         }
-        res.json(bar);
+        res.status(200).json(bar);
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
@@ -47,7 +47,7 @@ router.put('/:id', authenticate, async (req, res) => {
 router.get('/', async (req, res) => {
     try {
         const bars = await Bar.find();
-        res.json(bars);
+        res.status(200).json(bars);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -67,7 +67,7 @@ router.get('/:id', async (req, res) => {
             createBar: {href: `/bars/`, method: "POST"},
             allBars: {href: `/bars/`, method: "GET"}
         }, { strict: false })
-        res.json(bar);
+        res.status(200).json(bar);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -79,7 +79,7 @@ router.delete('/:id', authenticate, async (req, res) => {
         if (!bar) {
             return res.status(404).json({ error: 'Bar not found' });
         }
-        res.json({ message: 'Bar deleted successfully' });
+        res.status(200).json({ message: 'Bar deleted successfully' });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -92,7 +92,7 @@ router.delete('/', async (req, res) => {
         if (!bar) {
             return res.status(404).json({ error: 'Bar not found' });
         }
-        res.json({ message: 'Successfull deleted all bars' });
+        res.status(200).json({ message: 'Successfull deleted all bars' });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -105,7 +105,7 @@ router.delete('/:id/reviews/:review_id', async (req, res) => {
         if (!bar) {
             return res.status(404).json({ error: 'Review not found' });
         }
-        res.json({ message: 'Review deleted successfully' });
+        res.status(200).json({ message: 'Review deleted successfully' });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -122,7 +122,7 @@ router.get("/:id/reviews", async (req, res) => {
             return res.status(404).json({ error: "Review not found" });
         }
 
-        res.json(reviews);
+        res.status(200).json(reviews);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
