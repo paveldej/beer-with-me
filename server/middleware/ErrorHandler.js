@@ -39,9 +39,13 @@ const handleJWTError = () => {
 const handleJWTExpiredError = () => {
     return new AppError("Token has expired, please log in again", 401);
 };
+
+//  wrong route handler 
 const handleReferenceError = () =>{
     return new AppError("Path doesn't exist, please check the request path",400)
 }
+
+//  unexpected input from client handler
 const hanleCastError = () =>{
     return new AppError("invalid input in the expexted fields", 400)
 }

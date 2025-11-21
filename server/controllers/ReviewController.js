@@ -2,23 +2,24 @@ import express from "express";
 import mongoose from "mongoose";
 import authenticate from "../middleware/AuthValidator.js";
 import { reviewSchema } from "../models/DatabaseSchema.js";
+import AppError from "../utils/AppError.js";
 
 const Review = mongoose.model("Review", reviewSchema);
 
 const router = express.Router();
 
 // Get all Reviews
-router.get("/", async (req, res) => {
+router.get("/", async (req, res, next) => {
     try {
         const review = await Review.find();
         res.status(200).json(review);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
 
 // Post review
-router.post("/", authenticate, async (req, res) => {
+router.post("/", authenticate, async (req, res, next) => {
     try {
         await Review.init();
 
@@ -26,38 +27,38 @@ router.post("/", authenticate, async (req, res) => {
         await review.save();
         res.status(201).json(review);
     } catch (error) {
-        res.status(400).json({ error: error.message });
+        return next(error);
     }
 });
 
 // Delete Review by ReviewID
-router.delete("/:id", authenticate, async (req, res) => {
+router.delete("/:id", authenticate, async (req, res, next) => {
     try {
         const review = await Review.findByIdAndDelete(req.params.id);
         if (!review) {
-            return res.status(404).json({ error: "Review not found" });
+            return next(new AppError("Review not found", 404));
         }
         res.status(200).json({ message: "Review deleted successfully" });
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
 
 // Delete all review from the collection 
-router.delete("/", async (req, res) => {
+router.delete("/", async (req, res, next) => {
     try {
         const review = await Review.deleteMany();
         if (!review) {
-            return res.status(404).json({ error: "Review not found" });
+            return next(new AppError("Review not found", 404));
         }
         res.status(200).json({ message: "Successfully deleted all reviews" });
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
 
 // Update Review Description by ReviewID
-router.patch("/:id", authenticate, async (req, res) => {
+router.patch("/:id", authenticate, async (req, res, next) => {
     try {
         await Review.init();
 
@@ -65,12 +66,12 @@ router.patch("/:id", authenticate, async (req, res) => {
             description: req.body.description,
         });
         if (!review) {
-            return res.status(404).json({ error: "Review not found" });
+            return next(new AppError("Review not found", 404));
         }
         review.description = (req.body.description || review.description);
         res.status(200).json(review);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
 
