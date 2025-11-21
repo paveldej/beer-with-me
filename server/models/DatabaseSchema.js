@@ -72,14 +72,14 @@ barSchema.index(
 //this is the schema for a beer with me post
 const beerWithMeSchema = new mongoose.Schema(
     {
-        bar_id: {type:String, required: true},
-        creator_id: {type:String, required: true},
+        bar_id: {type:String, required: true, ref: 'Bar'},
+        creator_id: {type:String, required: true, reg: "User"},
         description: {type:String, required: true},
         //this is an array of subscriber User Object Id's
         subscribers: {type:[mongoose.Schema.Types.ObjectId], required: true, ref: 'User'}
     }
 )
-
+beerWithMeSchema.index({ bar_id: 1, creator_id: 1 }, { unique: true });
 
 //test for creating schemas and ensuring rules
 async function testCreateCollections(){

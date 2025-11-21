@@ -31,7 +31,7 @@ router.post('/:id/reviews', async (req, res, next) => {
 });
 
 //update a bar by id
-router.put('/:id', authenticate, async (req, res) => {
+router.put('/:id', authenticate, async (req, res, next) => {
     try {
         const bar = await Bar.findByIdAndUpdate(req.params.id, req.body, { new: true });
         console.log(bar);
@@ -45,7 +45,7 @@ router.put('/:id', authenticate, async (req, res) => {
 });
 
 // Get all Bars
-router.get('/', async (req, res) => {
+router.get('/', async (req, res, next) => {
     try {
         const bars = await Bar.find();
         res.json(bars);
@@ -55,7 +55,7 @@ router.get('/', async (req, res) => {
 });
 
 // Get a Bar by ID
-router.get('/:id', async (req, res) => {
+router.get('/:id', async (req, res, next) => {
     try {
         var bar = await Bar.findById(req.params.id);
         if (!bar) {
