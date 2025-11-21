@@ -15,6 +15,7 @@ import  beerWithMe  from './controllers/BeerWithMePostController.js';
 import  ReviewController  from './controllers/ReviewController.js';
 import AuthRouter from "./controllers/AuthController.js";
 
+import globalErrorHandler from "./middleware/ErrorHandler.js"
 
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/BeerWithMeDB';
@@ -56,20 +57,29 @@ app.get('/api', function(req, res) {
     res.json({'message': 'Welcome to your DIT342 backend ExpressJS project!'});
 });
 
+
 app.use('/api/'+vers+'/users', UserRouter);
 app.use('/api/'+vers+'/bars', BarController);
 app.use('/api/'+vers+'/beerwithme',beerWithMe);
 app.use('/api/'+vers+'/reviews', ReviewController);
 app.use('/api/'+vers+'/auth', AuthRouter); 
 
-// Catch all non-error handler for api (i.e., 404 Not Found)
-app.use('/api/*', function (req, res) {
-    res.status(404).json({ 'message': 'Not Found' });
+app.all('*', (req, res, next) => {
+    next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404));
 });
+//custom error handler
+app.use(globalErrorHandler);
 
-app.use('/api/'+vers+'/*', function (req, res) {
-    res.status(404).json({ 'message': 'Not Found' });
-});
+// Catch all non-error handler for api (i.e., 404 Not Found)
+// app.use('/api/*', function (req, res) {
+//     res.status(404).json({ 'message': 'Not Found' });
+// });
+//
+// app.use('/api/'+vers+'/*', function (req, res) {
+//     res.status(404).json({ 'message': 'Not Found' });
+// });
+
+
 // Configuration for serving frontend in production mode
 // Support Vuejs HTML 5 history mode
 app.use(history());
