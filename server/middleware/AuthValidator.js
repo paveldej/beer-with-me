@@ -1,23 +1,25 @@
 import "dotenv/config";
 import jwt from "jsonwebtoken";
+import AppError from "../utils/AppError.js";
+import globalErrorHandler from "./ErrorHandler.js";
 
 const authenticate = (req, res, next) => {
     try {
         const token = req.cookies.authToken;
         if (!token) {
-            return res.status(401).json({ message: "Unauthorized" });
+            return next(new AppError("Unauthorized", 401));
         }
 
         if (!process.env.JWT_SECRET) {
             console.error("FATAL ERROR: JWT_SECRET is not defined in environment!");
-            return res.status(500).json({ message: "Server Configuration Error" });
+            return next(new AppError("Server configuration error", 500));
         }
         const verified = jwt.verify(token, process.env.JWT_SECRET);
         req.user = verified;
 
         next();
     } catch (error) {
-        return res.status(400).json({ message: "Invalid or expired token" });
+        return next(error);
     }
 };
 
