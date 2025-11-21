@@ -27,7 +27,8 @@ UserRouter.get("/", async (req, res, next) => {
 UserRouter.get("/:id", async (req, res, next) => {
     try {
         const user = await UserModel.findById(req.params.id);
-        if (user == null) {
+        console.log(user);
+        if (user === null) { // we need to change everywhere where we compare with null
             return res.status(404).json({message: "User is not found"});
         }
         res.status(200).json({
@@ -81,7 +82,6 @@ UserRouter.post('/', async (req, res, next) => {
             }
         });
     } catch (error) {
-        res.status(500).json({error : "Internal error"});
         return next(error);
     }
 });
@@ -94,7 +94,6 @@ UserRouter.put("/:id", async (req, res, next) => {
         }
         res.status(200).json(user)
     } catch (error) {
-        res.status(500).json({error : "Internal error"});
         return next(error);
     }
 });
@@ -111,17 +110,17 @@ UserRouter.patch("/:id", async (req, res, next) => {
         } 
         user.email = (req.body.email || user.email);
         user.phone_number = (req.body.phone_number || user.phone_number);
+        
 
         await user.save();
         res.status(200).json({message: "user information was updated"});
     } catch (error) {
-        res.status(500).json({error : "Internal error"});
         return next(error);
     }
 });
 
 // get all reviews for a user
-UserRouter.get("/:id/reviews", async (req, res) => {
+UserRouter.get("/:id/reviews", async (req, res, next) => {
     try {
         const reviews = await Review.find({
             creator_id: req.params.id,
@@ -133,14 +132,13 @@ UserRouter.get("/:id/reviews", async (req, res) => {
 
         res.status(200).json(reviews);
     } catch (error) {
-        res.status(500).json({error : "Internal error"});
-        return error;
+        return next(error);
     }
 });
 
 
 // get all reviews for a user
-UserRouter.get("/:id/reviews/:review_id", async (req, res) => {
+UserRouter.get("/:id/reviews/:review_id", async (req, res, next) => {
     try {
         const reviews = await Review.find({
             creator_id: req.params.id,
@@ -153,8 +151,7 @@ UserRouter.get("/:id/reviews/:review_id", async (req, res) => {
 
         res.status(200).json(reviews);
     } catch (error) {
-        res.status(500).json({error : "Internal error"});
-        return error;
+        return next(error);
     }
 });
 

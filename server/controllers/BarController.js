@@ -76,7 +76,7 @@ router.get('/:id', async (req, res, next) => {
 });
 
 // Delete a Bar by ID
-router.delete('/:id', authenticate, async (req, res) => {
+router.delete('/:id', authenticate, async (req, res,next) => {
     try {
         const bar = await Bar.findByIdAndDelete(req.params.id);
         if (!bar) {
@@ -89,7 +89,7 @@ router.delete('/:id', authenticate, async (req, res) => {
 });
 
 // Delete all Bars from the collection
-router.delete('/', async (req, res) => {
+router.delete('/', async (req, res, next) => {
     try {
         const bar = await Bar.deleteMany();
         if (!bar) {
@@ -102,7 +102,7 @@ router.delete('/', async (req, res) => {
 });
 
 // Delete a review for a given bar by ID
-router.delete('/:id/reviews/:review_id', async (req, res) => {
+router.delete('/:id/reviews/:review_id', async (req, res, next) => {
     try {
         const bar = await Bar.deleteOne(req.params.review_id);
         if (!bar) {
@@ -115,7 +115,7 @@ router.delete('/:id/reviews/:review_id', async (req, res) => {
 });
 
 // Get reviews associated with specific bar
-router.get("/:id/reviews", async (req, res) => {
+router.get("/:id/reviews", async (req, res, next) => {
     try {
         const reviews = await Review
             .find({ bar_id: req.params.id})

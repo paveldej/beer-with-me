@@ -39,6 +39,12 @@ const handleJWTError = () => {
 const handleJWTExpiredError = () => {
     return new AppError("Token has expired, please log in again", 401);
 };
+const handleReferenceError = () =>{
+    return new AppError("Path doesn't exist, please check the request path",400)
+}
+const hanleCastError = () =>{
+    return new AppError("invalid input in the expexted fields", 400)
+}
 
 //	 error management for development stage
 const sendErrorDev = (err, res) => {
@@ -86,6 +92,10 @@ const globalErrorHandler = (err, req, res, next) => {
             error = handleJWTError();
         if (error.name === "TokenExpiredError") 
             error = handleJWTExpiredError();
+        if (error.anme === "ReferenceError")
+            error = handleReferenceError()
+        if(error.anme === "CastError")
+            error = hanleCastError();
 
         sendErrorProd(error, res);
     }
