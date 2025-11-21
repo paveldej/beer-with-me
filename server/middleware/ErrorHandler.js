@@ -21,9 +21,9 @@ const handleDuplicateFieldsDb = (err) => {
         const field = fields[0];
         const value = err.keyValue[field];
         if (value.match(/.*@.*/)) {
-            return new AppError(`${value} is already in use!`, 400);
+            return new AppError(`${value} is already in use!`, 403);
         } else {
-            return new AppError(`${value} already exists`, 400);
+            return new AppError(`${value} already exists`, 403);
         }
     }
 
