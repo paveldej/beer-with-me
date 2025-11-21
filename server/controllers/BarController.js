@@ -38,7 +38,7 @@ router.put('/:id', authenticate, async (req, res, next) => {
         if (!bar) {
             return next(new AppError("Bar not found", 404));
         }
-        res.json(bar);
+        res.status(200).json(bar);
     } catch (error) {
         return next(error);
     }
@@ -48,7 +48,7 @@ router.put('/:id', authenticate, async (req, res, next) => {
 router.get('/', async (req, res, next) => {
     try {
         const bars = await Bar.find();
-        res.json(bars);
+        res.status(200).json(bars);
     } catch (error) {
         return next(error);
     }
@@ -69,7 +69,7 @@ router.get('/:id', async (req, res, next) => {
             createBar: {href: `/bars/`, method: "POST"},
             allBars: {href: `/bars/`, method: "GET"}
         }, { strict: false })
-        res.json(bar);
+        res.status(200).json(bar);
     } catch (error) {
         return next(error);
     }
@@ -82,7 +82,7 @@ router.delete('/:id', authenticate, async (req, res) => {
         if (!bar) {
             return next(new AppError("Bar not found", 404));
         }
-        res.json({ message: 'Bar deleted successfully' });
+        res.status(200).json({ message: 'Bar deleted successfully' });
     } catch (error) {
         return next(error);
     }
@@ -95,7 +95,7 @@ router.delete('/', async (req, res) => {
         if (!bar) {
             return next(new AppError("Bar not found", 404));
         }
-        res.json({ message: 'Successfull deleted all bars' });
+        res.status(200).json({ message: 'Successfull deleted all bars' });
     } catch (error) {
         return next(error);
     }
@@ -108,7 +108,7 @@ router.delete('/:id/reviews/:review_id', async (req, res) => {
         if (!bar) {
             return next(new AppError("Review not found", 404));
         }
-        res.json({ message: 'Review deleted successfully' });
+        res.status(200).json({ message: 'Review deleted successfully' });
     } catch (error) {
         return next(error);
     }
@@ -125,7 +125,7 @@ router.get("/:id/reviews", async (req, res) => {
             return next(new AppError("Review not found", 404));
         }
 
-        res.json(reviews);
+        res.status(200).json(reviews);
     } catch (error) {
         return next(error);
     }
