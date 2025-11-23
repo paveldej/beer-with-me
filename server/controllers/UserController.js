@@ -135,19 +135,16 @@ UserRouter.get("/:id/reviews", async (req, res, next) => {
 });
 
 
-// get all reviews for a user
-UserRouter.get("/:id/reviews/:review_id", async (req, res, next) => {
+// get a specific for a user
+UserRouter.get('/:id/reviews/:review_id', async (req, res, next) => {
     try {
-        const reviews = await Review.find({
-            creator_id: req.params.id,
-            _id: req.params.review_id
-        }).populate("creator_id", "name email");
+        const review = await Review.findById(req.params.review_id);
 
-        if (reviews.length === 0) {
+        if (review === null) {
             return next(new AppError("Review is not found", 404));
         }
 
-        res.status(200).json(reviews);
+        res.status(200).json(review);
     } catch (error) {
         return next(error);
     }
