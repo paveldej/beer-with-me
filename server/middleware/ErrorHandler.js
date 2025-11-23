@@ -20,7 +20,8 @@ const handleDuplicateFieldsDb = (err) => {
         const fields = Object.keys(err.keyValue);
         const field = fields[0];
         const value = err.keyValue[field];
-        if (value.match(/.*@.*/)) {
+        const valueStr = String(value);
+        if (/.*@.*/.test(valueStr)) {
             return new AppError(`${value} is already in use!`, 403);
         } else {
             return new AppError(`${value} already exists`, 403);

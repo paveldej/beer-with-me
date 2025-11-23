@@ -17,7 +17,16 @@ router.get("/", async (req, res, next) => {
         return next(error);
     }
 });
-
+router.get("/:id", async (req, res, next) => {
+    try {
+        const review = await Review.findById(req.params.id)
+        if (review === null)
+            return res.status(404).json("Review not found");
+        res.status(200).json(review);
+    } catch (error) {
+        return next(error);
+    }
+});
 // Post review
 router.post("/", authenticate, async (req, res, next) => {
     try {

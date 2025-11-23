@@ -104,7 +104,8 @@ router.delete('/', async (req, res, next) => {
 // Delete a review for a given bar by ID
 router.delete('/:id/reviews/:review_id', async (req, res, next) => {
     try {
-        const bar = await Bar.deleteOne(req.params.review_id);
+        const bar = await Review.findByIdAndDelete(req.params.review_id);
+        //const bar = await Bar.deleteOne(req.params.review_id);
         if (!bar) {
             return next(new AppError("Review not found", 404));
         }
@@ -120,7 +121,6 @@ router.get("/:id/reviews", async (req, res, next) => {
         const reviews = await Review
             .find({ bar_id: req.params.id})
             .populate("bar_id", "name");
-
         if (reviews.length === 0) {
             return next(new AppError("Review not found", 404));
         }
