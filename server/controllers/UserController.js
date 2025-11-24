@@ -139,8 +139,8 @@ UserRouter.get("/:id/reviews", async (req, res, next) => {
 UserRouter.get('/:id/reviews/:review_id', async (req, res, next) => {
     try {
         const review = await Review.findById(req.params.review_id);
-
-        if (review === null) {
+        const user = await UserModel.findById(req.params.id);
+        if (review === null || user === null) {
             return next(new AppError("Review is not found", 404));
         }
 
