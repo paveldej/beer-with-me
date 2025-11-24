@@ -4,7 +4,7 @@ import mongoose from "mongoose";
 import authenticate from "../middleware/AuthValidator.js";
 import {reviewSchema, userSchema} from "../models/DatabaseSchema.js"; 
 import bcrypt from "bcrypt";
-
+import AppError from "../utils/AppError.js";
 
 const UserModel = mongoose.model("User", userSchema); 
 
@@ -17,7 +17,7 @@ UserRouter.use(authenticate);
 UserRouter.get("/", async (req, res, next) => {
     try {
         const users = await UserModel.find();
-        res.json({users: users});
+        res.status(200).json({users: users});
     } catch (error) {
         return next(error);
     }
@@ -26,10 +26,20 @@ UserRouter.get("/", async (req, res, next) => {
 UserRouter.get("/:id", async (req, res, next) => {
     try {
         const user = await UserModel.findById(req.params.id);
-        if (user == null) {
-            return res.status(404).json({message: "User is not found"});
+        console.log(user);
+        if (user === null) { // we need to change everywhere where we compare with null
+            return next(new AppError("User is not found", 404));
         }
-        res.json(user);
+        res.status(200).json({
+            name : {
+                first_name : user.name.first_name,
+                last_name : user.name.last_name 
+            },
+            _id : user._id,
+            email:user.email,
+            phone_number : user.phone_number,
+            is_admin : user.is_admin
+        });
     } catch (error) {
         return next(error);
     }
@@ -39,10 +49,11 @@ UserRouter.delete("/:id", async (req, res, next) => {
     try {
         const user = await UserModel.findByIdAndDelete(req.params.id);
         if (user == null) {
-            return res.status(404).json({message: "User is not found"});
+            return next(new AppError("User is not found", 404));
         }
-        res.json({message: "User has been deleted"});
+        res.status(200).json({message: "User has been deleted"});
     } catch (error) {
+        res.status(500).json({error : "Internal error"});
         return next(error);
     }
 });
@@ -79,7 +90,7 @@ UserRouter.put("/:id", async (req, res, next) => {
         if (user == null) {
             return res.status(404).json({"message": "User was not found"});
         }
-        res.status(201).json(user)
+        res.status(200).json(user)
     } catch (error) {
         return next(error);
     }
@@ -89,7 +100,7 @@ UserRouter.patch("/:id", async (req, res, next) => {
     try {
         const user = await UserModel.findById(req.params.id);
         if (user == null) {
-            return res.status(404).json({"message": "User was not found"});
+            return next(new AppError("User is not found", 404));
         }
         if (req.body.name) {
             user.name.first_name = (req.body.name.first_name || user.name.first_name);
@@ -97,50 +108,47 @@ UserRouter.patch("/:id", async (req, res, next) => {
         } 
         user.email = (req.body.email || user.email);
         user.phone_number = (req.body.phone_number || user.phone_number);
+        
 
         await user.save();
-        res.status(201).json({message: "user information was updated"});
+        res.status(200).json({message: "user information was updated"});
     } catch (error) {
         return next(error);
     }
 });
 
 // get all reviews for a user
-UserRouter.get("/:id/reviews", async (req, res) => {
+UserRouter.get("/:id/reviews", async (req, res, next) => {
     try {
         const reviews = await Review.find({
             creator_id: req.params.id,
         }).populate("creator_id", "name email");
 
         if (reviews.length === 0) {
-            return res.status(404).json({ message: "reviews not found for this user" });
+            return next(new AppError("Reviews not found for this user", 404));
         }
 
-        res.json(reviews);
+        res.status(200).json(reviews);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
 
 
-// get all reviews for a user
-UserRouter.get("/:id/reviews/:review_id", async (req, res) => {
+// get a specific for a user
+UserRouter.get('/:id/reviews/:review_id', async (req, res, next) => {
     try {
-        const reviews = await Review.find({
-            creator_id: req.params.id,
-            _id: req.params.review_id
-        }).populate("creator_id", "name email");
+        const review = await Review.findById(req.params.review_id);
 
-        if (reviews.length === 0) {
-            return res.status(404).json({ message: "reviews not found for this user" });
+        if (review === null) {
+            return next(new AppError("Review is not found", 404));
         }
 
-        res.json(reviews);
+        res.status(200).json(review);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
-
 
 
 export default UserRouter;

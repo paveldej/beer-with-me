@@ -2,62 +2,64 @@ import express from 'express';
 import mongoose from 'mongoose';
 import { barSchema, reviewSchema} from '../models/DatabaseSchema.js';
 import authenticate from '../middleware/AuthValidator.js';
+import AppError from '../utils/AppError.js';
 const Bar = mongoose.model('Bar',barSchema)
 const Review = mongoose.model('Review',reviewSchema)
 
 const router = express.Router();
 
 // Create a new Bar
-router.post('/', authenticate, async (req, res) => {
+router.post('/', authenticate, async (req, res, next) => {
     try {
         const bar = new Bar(req.body);
         await bar.save();
         res.status(201).json(bar);
     } catch (error) {
-        res.status(400).json({ error: error.message });
+        return next(error);
     }
 });
 
 // Create a new review for a specific bar 
-router.post('/:id/reviews', async (req, res) => {
+router.post('/:id/reviews', async (req, res, next) => {
     try {
         const review = new Review(req.body);
         await review.save();
         res.status(201).json(review);
     } catch (error) {
-        res.status(400).json({ error: error.message });
+        return next(error);
     }
 });
 
-
 //update a bar by id
-router.put('/:id', authenticate, async (req, res) => {
+router.put('/:id', authenticate, async (req, res, next) => {
     try {
         const bar = await Bar.findByIdAndUpdate(req.params.id, req.body, { new: true });
         console.log(bar);
         if (!bar) {
-            return res.status(404).json({ error: 'Bar not found' });
+            return next(new AppError("Bar not found", 404));
         }
-        res.json(bar);
+        res.status(200).json(bar);
     } catch (error) {
-        res.status(400).json({ error: error.message });
+        return next(error);
     }
 });
+
 // Get all Bars
-router.get('/', async (req, res) => {
+router.get('/', async (req, res, next) => {
     try {
         const bars = await Bar.find();
-        res.json(bars);
+        res.status(200).json(bars);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
+
 // Get a Bar by ID
-router.get('/:id', async (req, res) => {
+router.get('/:id', async (req, res, next) => {
     try {
         var bar = await Bar.findById(req.params.id);
         if (!bar) {
-            return res.status(404).json({ error: 'Bar not found' });
+            return next(new AppError("Bar not found", 404));
         }
         bar.set('_links', {
             self: {href: `/bars/${req.params.id}`},
@@ -67,64 +69,65 @@ router.get('/:id', async (req, res) => {
             createBar: {href: `/bars/`, method: "POST"},
             allBars: {href: `/bars/`, method: "GET"}
         }, { strict: false })
-        res.json(bar);
+        res.status(200).json(bar);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
+
 // Delete a Bar by ID
-router.delete('/:id', authenticate, async (req, res) => {
+router.delete('/:id', authenticate, async (req, res,next) => {
     try {
         const bar = await Bar.findByIdAndDelete(req.params.id);
         if (!bar) {
-            return res.status(404).json({ error: 'Bar not found' });
+            return next(new AppError("Bar not found", 404));
         }
-        res.json({ message: 'Bar deleted successfully' });
+        res.status(200).json({ message: 'Bar deleted successfully' });
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
 
 // Delete all Bars from the collection
-router.delete('/', async (req, res) => {
+router.delete('/', async (req, res, next) => {
     try {
         const bar = await Bar.deleteMany();
         if (!bar) {
-            return res.status(404).json({ error: 'Bar not found' });
+            return next(new AppError("Bar not found", 404));
         }
-        res.json({ message: 'Successfull deleted all bars' });
+        res.status(200).json({ message: 'Successfull deleted all bars' });
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
 
 // Delete a review for a given bar by ID
-router.delete('/:id/reviews/:review_id', async (req, res) => {
+router.delete('/:id/reviews/:review_id', async (req, res, next) => {
     try {
-        const bar = await Bar.deleteOne(req.params.review_id);
+        const bar = await Review.findByIdAndDelete(req.params.review_id);
+        //const bar = await Bar.deleteOne(req.params.review_id);
         if (!bar) {
-            return res.status(404).json({ error: 'Review not found' });
+            return next(new AppError("Review not found", 404));
         }
-        res.json({ message: 'Review deleted successfully' });
+        res.status(200).json({ message: 'Review deleted successfully' });
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
 
-
-router.get("/:id/reviews", async (req, res) => {
+// Get reviews associated with specific bar
+router.get("/:id/reviews", async (req, res, next) => {
     try {
         const reviews = await Review
             .find({ bar_id: req.params.id})
             .populate("bar_id", "name");
-
         if (reviews.length === 0) {
-            return res.status(404).json({ error: "Review not found" });
+            return next(new AppError("Review not found", 404));
         }
 
-        res.json(reviews);
+        res.status(200).json(reviews);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
 

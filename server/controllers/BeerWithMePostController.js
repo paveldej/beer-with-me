@@ -2,27 +2,31 @@ import express from "express";
 import mongoose from "mongoose";
 import { beerWithMeSchema } from "../models/DatabaseSchema.js";
 import authenticate from "../middleware/AuthValidator.js";
+import AppError from "../utils/AppError.js";
 
 const BeerWithMe = mongoose.model("Post", beerWithMeSchema);
 const router = express.Router();
 
 // Create a new beerWithMePost
-router.post("/", authenticate, async (req, res) => {
+router.post("/", authenticate, async (req, res, next) => {
     try {
+        //wait for index to load up
+        await BeerWithMe.init();
+
         const newBeerWithMe = new BeerWithMe(req.body);
         await newBeerWithMe.save();
         res.status(201).json(newBeerWithMe);
     } catch (error) {
-        res.status(400).json({ error: error.message });
+        return next(error);
     }
 });
 
 //update a beerWithMe by id
-router.patch("/:id", authenticate, async (req, res) => {
+router.patch("/:id", authenticate, async (req, res, next) => {
     try {
         const beer = await BeerWithMe.findById(req.params.id);
         if (!beer) {
-            return res.status(404).json({ error: "beerWithMe not found" });
+            return next(new AppError("beerWithMe not found", 404));
         }
 
         const updates = req.body;
@@ -48,14 +52,14 @@ router.patch("/:id", authenticate, async (req, res) => {
             }
         }
         await beer.save();
-        res.json(beer);
+        res.status(200).json(beer);
     } catch (error) {
-        res.status(400).json({ error: error.message });
+        return next(error);
     }
 });
 
 // Get all beerWithMe posts, you can paginate and filter posts by bars
-router.get("/", async (req, res) => {
+router.get("/", async (req, res, next) => {
     try {
         const { page = 1, limit = 20, barId } = req.query;
 
@@ -87,46 +91,48 @@ router.get("/", async (req, res) => {
             },
         });
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
 
 // Get a beerWithMe post by ID
-router.get("/:id", async (req, res) => {
+router.get("/:id", async (req, res, next) => {
     try {
         const beer = await BeerWithMe.findById(req.params.id);
         if (!beer) {
-            return res.status(404).json({ error: "beerWithMe not found" });
+            return next(new AppError("beerWithMe not found", 404));
         }
-        res.json(beer);
+        res.status(200).json(beer);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
 
 // Delete a beerWithMe by ID
-router.delete("/:id", authenticate, async (req, res) => {
+router.delete("/:id", authenticate, async (req, res, next) => {
     try {
         const beer = await BeerWithMe.findByIdAndDelete(req.params.id);
         if (!beer) {
-            return res.status(404).json({ error: "beerWithMe not found" });
+            return next(new AppError("beerWithMe not found", 404));
         }
-        res.json({ message: "beerWithMe deleted successfully" });
+        res.status(200).json({ message: "beerWithMe deleted successfully" });
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
 
 // Delete a beerWithMe by ID
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", async (req, res, next) => {
     try {
         const beer = await BeerWithMe.findByIdAndDelete(req.params.id);
         if (!beer) {
-            return res.status(404).json({ error: "beerWithMe not found" });
+            return next(new AppError("beerWithMe not found", 404));
         }
-        res.json({ message: "beerWithMe deleted successfully" });
+        res.status(200).json({ message: "beerWithMe deleted successfully" });
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return next(error);
     }
 });
+
+
 export default router;
