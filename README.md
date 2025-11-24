@@ -74,6 +74,31 @@ Beer with me is an aplication that allows users to explore different bar/restura
 
 ![ER Diagram](./images/er_diagram.png)
 
+## Backend (MS1)
+
+### Advanced feature proposal - Post Chatrooms
+  
+  Since the vision of our project is to connect people we believe that the option for multiple people to communicate via text would be beneficial for our system.
+
+  #### Backend
+  
+  We are planning to use **WebSockets** via [socket.io](https://socket.io/), which allows bidirectional real-time
+communication between the server and clients. We will create new routers for chats
+and messages, add authorization middleware (checking whether users are subscribed to the
+post), to guarantee that only users subscribed to that post and the post’s creator can
+access it.
+- Our new endpoints will be:
+  - **GET** “.../api/v1/posts/:post_id/chatroom/messages"
+  - **POST** “.../api/v1/posts/:post_id/chatroom/messages
+  - **DELETE** ““.../api/v1/posts/:post_id/chatroom/messages/:message_id”
+#### Frontend
+  Upon clicking on a **BeerWithMe post**, there would be a button to go to the group chat
+of that particular post. Only users who subscribe to a post are added to the chatroom,
+and every post has a chatroom (even if empty) by default. Here we would see the
+content of the messages as well as the usernames of the user who sent that
+particular message (with possibly the timestamp of the message sent). Below would
+be a simple input field for users to write their messages and a button to send them.
+
 ## Teaser (MS3)
 
 ![Teaser](./images/teaser.png)
