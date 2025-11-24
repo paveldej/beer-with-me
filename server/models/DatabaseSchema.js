@@ -73,7 +73,7 @@ barSchema.index(
 const beerWithMeSchema = new mongoose.Schema(
     {
         bar_id: {type:String, required: true, ref: 'Bar'},
-        creator_id: {type:String, required: true, reg: "User"},
+        creator_id: {type:String, required: true, ref: "User"},
         description: {type:String, required: true},
         //this is an array of subscriber User Object Id's
         subscribers: {type:[mongoose.Schema.Types.ObjectId], required: true, ref: 'User'}
