@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { now } from "mongoose";
 
 const userSchema = new mongoose.Schema(
     {
@@ -81,6 +81,31 @@ const beerWithMeSchema = new mongoose.Schema(
 )
 beerWithMeSchema.index({ bar_id: 1, creator_id: 1 }, { unique: true });
 
+const chatroomSchema = new mongoose.Schema(
+    {
+        post_id: {type:mongoose.Schema.Types.ObjectId, required: true, unique: true, ref: 'Post'},
+        
+        //note: use $addToSet: {message_id: ObjectId("xyz")} 
+        //to prevent duplicate values when adding a message to the chatroom
+        messages: {
+            type:[mongoose.Schema.Types.ObjectId], 
+            required: true,
+            ref: 'Message',
+        }
+    }
+)
+
+const messageSchema = new mongoose.Schema(
+    {
+        timestamp: {type: Date, default: Date.now},
+        sender_id: {type:mongoose.Schema.Types.ObjectId, required: true, ref: 'User'},
+        text: {type:String, required: true, max: 1000},
+
+    }
+    
+)
+
+
 //test for creating schemas and ensuring rules
 async function testCreateCollections(){
     //waits for mongodb to respond, creates the BeerWithMe database
@@ -90,6 +115,9 @@ async function testCreateCollections(){
     const postInstance = mongoose.model('Post', beerWithMeSchema);
     const reviewInstance = mongoose.model('Review', reviewSchema);
     const barInstance = mongoose.model('Bar', barSchema);
+
+    const chatroomInstance = mongoose.model('Chatroom', chatroomSchema);
+    const messageInstance = mongoose.model('Message', messageSchema);
 
     //filling it up with dummy data
     const testUser = await userInstance.create({
@@ -132,6 +160,19 @@ async function testCreateCollections(){
             subscribers: [testSubscriber._id]
         }
     )
+    const testMessage = await messageInstance.create(
+        {
+            timestamp: Date.now(),
+            sender_id: testUser._id,
+            text: "Hello World!"
+        }
+    ) 
+    const testChatroom = await chatroomInstance.create(
+        {
+            post_id: testPost._id,
+            messages: [testMessage._id, testMessage._id] 
+        }
+    ) 
 
     const testReview = await reviewInstance.create(
         {
@@ -150,10 +191,12 @@ async function testCreateCollections(){
     console.log(testReview)
     console.log(testPost)
     console.log(testBar)
+    console.log(testChatroom)
+    console.log(testMessage)
 
 }
 
 //run test
 //testCreateCollections()
 
-export { beerWithMeSchema, reviewSchema, userSchema, barSchema };
+export { beerWithMeSchema, reviewSchema, userSchema, barSchema, chatroomSchema, messageSchema}; 
