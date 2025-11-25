@@ -84,7 +84,6 @@ beerWithMeSchema.index({ bar_id: 1, creator_id: 1 }, { unique: true });
 const chatroomSchema = new mongoose.Schema(
     {
         post_id: {type:mongoose.Schema.Types.ObjectId, required: true, unique: true, ref: 'Post'},
-        creator_id: {type:mongoose.Schema.Types.ObjectId, required: true, ref: 'User'},
         
         //note: use $addToSet: {message_id: ObjectId("xyz")} 
         //to prevent duplicate values when adding a message to the chatroom
@@ -171,7 +170,6 @@ async function testCreateCollections(){
     const testChatroom = await chatroomInstance.create(
         {
             post_id: testPost._id,
-            creator_id: testUser._id,
             messages: [testMessage._id, testMessage._id] 
         }
     ) 
