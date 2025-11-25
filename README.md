@@ -92,13 +92,9 @@ access it.
   - **POST** “.../api/v1/posts/:post_id/chatroom/messages
   - **DELETE** ““.../api/v1/posts/:post_id/chatroom/messages/:message_id”
 #### Frontend
-  Upon clicking on a **BeerWithMe post**, there would be a button to go to the group chat
-of that particular post. Only users who subscribe to a post are added to the chatroom,
-and every post has a chatroom (even if empty) by default. Here we would see the
-content of the messages as well as the usernames of the user who sent that
-particular message (with possibly the timestamp of the message sent). Below would
-be a simple input field for users to write their messages and a button to send them.
-
+  Upon clicking on a **BeerWithMe post**, there would be a button to go to the group chat of that particular post. Only users who subscribe to a post are added to the chatroom, and every post has a chatroom (even if empty) by default. Here we would see the content of the messages as well as the usernames of the user who sent that particular message (with possibly the timestamp of the message sent). Below would be a simple bar input field for users to write their messages and a button to send it. 
+  
+  Furthermore, all updates, including incoming messages, would be shown “immediately”, meaning that users would not need to refresh the page to receive incoming messages. 
 ## Teaser (MS3)
 
 ![Teaser](./images/teaser.png)
