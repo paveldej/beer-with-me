@@ -199,4 +199,4 @@ async function testCreateCollections(){
 //run test
 //testCreateCollections()
 
-export { beerWithMeSchema, reviewSchema, userSchema, barSchema }; 
+export { beerWithMeSchema, reviewSchema, userSchema, barSchema, chatroomSchema, messageSchema}; 
