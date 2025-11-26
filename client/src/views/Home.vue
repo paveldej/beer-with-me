@@ -8,9 +8,6 @@
 <script>
 <<<<<<< HEAD
 import Api from '@/Api.js'
-=======
-import { Api } from '@/Api.js'
->>>>>>> 764979040853fc1d4bef166491d7bacfc3373060
 
 export default {
   name: 'home',
