@@ -1,22 +1,12 @@
-// src/services/BarReviewServices.js
-import Api from '../Api.js' // named import of Axios instance
+// src/services/BarReviewsService.js
+import Api from '@/Api.js'
 
-// GET /bars/:bar_id/reviews
-export function getBarReviews(barId) {
-  return Api.get(`/bars/${barId}/reviews`)
-    .then(res => res.data)
-    .catch(err => {
-      console.error('GET error:', err)
-      throw err
-    })
+export function getBarReviews(barID) {
+  const meta = Api.get(`/bars/${barID}/reviews`)
+  console.log(meta)
+  return Api.get(`/bars/${barID}/reviews`)
 }
 
-// POST /bars/:bar_id/reviews
-export function createBarReview(barId, data) {
-  return Api.post(`/bars/${barId}/reviews`, data)
-    .then(res => res.data)
-    .catch(err => {
-      console.error('POST error:', err)
-      throw err
-    })
+export function addBarReview(barID, data) {
+  return Api.post(`/bars/${barID}/reviews`, data)
 }
