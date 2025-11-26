@@ -58,6 +58,7 @@ export const useAuthStore = defineStore('auth', {
     async logout() {
       try {
         await AuthService.logout()
+        console.log('logged out')
         return true
       } catch (error) {
         console.error('logout failed', error)
