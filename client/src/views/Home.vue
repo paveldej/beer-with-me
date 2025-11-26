@@ -5,8 +5,8 @@
       <p class="fs-4">Welcome to your DIT342 Frontend Vue.js App</p>
       <b-button class="btn_message" variant="primary" v-on:click="getAllBars()" >Get All bars from Server</b-button>
     <b-button class="btn_message" variant="primary" v-on:click="deleteAllBars()" >Delete all bars from Server</b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="getBarById(barId)" >Delete a bar by Id from Server</b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="deleteBarById(barId)" >Get a bar by Id from Server</b-button>
+      <b-button class="btn_message" variant="primary" v-on:click="deleteBarById(barId)" >Delete a bar by Id from Server</b-button>
+      <b-button class="btn_message" variant="primary" v-on:click="getBarById(barId)" >Get a bar by Id from Server</b-button>
 
     <b-form-input
         v-model="barId"
