@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import express from "express";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
+import authenticate from "../middleware/AuthValidator.js";
 
 import AppError from "../utils/AppError.js";
 
@@ -80,6 +81,20 @@ AuthRouter.post("/register", async (req, res, next) => {
     } catch (error) {
         return next(error);
     }
+});
+
+AuthRouter.post("/logout", (req, res) => {
+    res.clearCookie("authToken");
+    res.status(201).json({message: "logged out successfully"});
+})
+
+AuthRouter.get("/me", authenticate, async (req, res, next) => {
+    try {
+        const user = await UserModel.findById(req.user.id).select("-password");
+        res.status(201).json(user);
+    } catch (error) {
+        return next(error);
+    } 
 });
 
 export default AuthRouter;
