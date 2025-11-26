@@ -5,6 +5,9 @@
       <div>
         <router-link to="/login">login</router-link>
       </div>
+      <div>
+        <router-link to="/register">register</router-link>
+      </div>
     </div>
     <!-- Render the content of the current page view -->
     <router-view/>

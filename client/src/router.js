@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import Home from './views/Home.vue'
 import Login from './views/Login.vue'
+import Register from './views/Register.vue'
 import { useAuthStore } from './stores/AuthStore'
 
 const routes = [
@@ -16,6 +17,13 @@ const routes = [
     path: '/login',
     name: 'login',
     component: Login,
+    meta: { requiresAuth: false }
+  },
+
+  {
+    path: '/register',
+    name: 'register',
+    component: Register,
     meta: { requiresAuth: false }
   }
 ]
