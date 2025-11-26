@@ -49,6 +49,7 @@ app.use(morgan('dev'));
 app.options('*', cors());
 app.use(cors({
     // TODO add origin field(url of Vuejs app)
+    origin: "http://localhost:5173",
     credentials: true   //allows cookies to be sent
 }));
 

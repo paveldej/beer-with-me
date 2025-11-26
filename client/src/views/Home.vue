@@ -23,7 +23,7 @@ export default {
   },
   methods: {
     getMessage() {
-      Api.get('/')
+      Api.get('/bars', { headers: { 'Cache-Control': 'no-cache' } })
         .then(response => {
           this.message = response.data.message
         })
