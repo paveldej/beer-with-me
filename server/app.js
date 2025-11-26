@@ -46,7 +46,7 @@ app.use(cookieParser());
 // HTTP request logger
 app.use(morgan('dev'));
 // Enable cross-origin resource sharing for frontend must be registered before api
-app.options('*', cors());
+// app.options('*', cors());
 app.use(cors({
     // TODO add origin field(url of Vuejs app)
     origin: "http://localhost:5173",

@@ -3,7 +3,9 @@
     <b-container fluid>
       <h1 class="display-5 fw-bold">DIT342 Frontend</h1>
       <p class="fs-4">Welcome to your DIT342 Frontend Vue.js App</p>
-      <b-button class="btn_message" variant="primary" v-on:click="getMessage()" >Get Message from Server</b-button>
+      <b-button class="btn_message" variant="primary" v-on:click="getAllBars()" >Get All bars from Server</b-button>
+    <b-button class="btn_message" variant="primary" v-on:click="deleteAllBars()" >Delete all bars from Server</b-button>
+
       <p class="col-xl-9">Message from the server:<br/>
       {{ message }}</p>
     </b-container>
@@ -22,8 +24,17 @@ export default {
     }
   },
   methods: {
-    getMessage() {
+    getAllBars() {
       Api.get('/bars', { headers: { 'Cache-Control': 'no-cache' } })
+        .then(response => {
+          this.message = response.data[0].name
+        })
+        .catch(error => {
+          this.message = error
+        })
+    },
+    deleteAllBars() {
+      Api.delete('/bars', { headers: { 'Cache-Control': 'no-cache' } })
         .then(response => {
           this.message = response.data.message
         })
@@ -37,6 +48,6 @@ export default {
 
 <style>
 .btn_message {
-  margin-bottom: 1em;
+  margin-bottom: 1em.message;
 }
 </style>
