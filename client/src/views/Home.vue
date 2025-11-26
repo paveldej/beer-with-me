@@ -1,35 +1,27 @@
 <template>
   <div>
-    <b-container fluid>
-      <h1 class="display-5 fw-bold">DIT342 Frontend</h1>
-      <p class="fs-4">Welcome to your DIT342 Frontend Vue.js App</p>
-      <b-button class="btn_message" variant="primary" v-on:click="getMessage()" >Get Message from Server</b-button>
-      <p class="col-xl-9">Message from the server:<br/>
-      {{ message }}</p>
-    </b-container>
+    <h1>Test Bar Review</h1>
+    <button @click="loadReviews">Get Reviews</button>
   </div>
 </template>
 
 <script>
-// @ is an alias to /src
-import { Api } from '@/Api'
+import { Api } from '@/Api.js'
 
 export default {
   name: 'home',
   data() {
     return {
-      message: 'none'
+      barID: '692438888996d8ae395536fe'
     }
   },
   methods: {
-    getMessage() {
-      Api.get('/')
-        .then(response => {
-          this.message = response.data.message
+    loadReviews() {
+      Api.getBarReviews('692438888996d8ae395536fe')
+        .then(res => {
+          console.log('Reviews fetched:', res)
         })
-        .catch(error => {
-          this.message = error
-        })
+        .catch(err => console.error('Error fetching reviews:', err))
     }
   }
 }
