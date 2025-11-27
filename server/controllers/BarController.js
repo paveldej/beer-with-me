@@ -20,7 +20,7 @@ router.post('/', authenticate, async (req, res, next) => {
 });
 
 // Create a new review for a specific bar 
-router.post('/:id/reviews', async (req, res, next) => {
+router.post('/:id/reviews', authenticate, async (req, res, next) => {
     try {
         const review = new Review(req.body);
         await review.save();
@@ -89,7 +89,7 @@ router.delete('/:id', authenticate, async (req, res,next) => {
 });
 
 // Delete all Bars from the collection
-router.delete('/', async (req, res, next) => {
+router.delete('/', authenticate, async (req, res, next) => {
     try {
         const bar = await Bar.deleteMany();
         if (!bar) {
@@ -102,7 +102,7 @@ router.delete('/', async (req, res, next) => {
 });
 
 // Delete a review for a given bar by ID
-router.delete('/:id/reviews/:review_id', async (req, res, next) => {
+router.delete('/:id/reviews/:review_id', authenticate, async (req, res, next) => {
     try {
         const bar = await Review.findByIdAndDelete(req.params.review_id);
         //const bar = await Bar.deleteOne(req.params.review_id);
