@@ -26,28 +26,28 @@ const password = ref('')
 const errorMessage = ref('')
 const isLoading = ref(false)
 
-const authStore = useAuthStore()
+// has information about user after they log in
+const AuthStore = useAuthStore()
 const router = useRouter()
 
-const handleLogin = async () => {
+const handleLogin = () => {
   isLoading.value = true
   errorMessage.value = ''
 
-  try {
-    const success = await authStore.login(email.value, password.value)
-
-    if (success) {
+  AuthStore.login(email.value, password.value)
+    .then(() => {
       router.push({ name: 'home' })
-    }
-  } catch (error) {
-    if (error.response && error.response.status === 404) {
-      errorMessage.value = 'User not found or Invalid Credentials.'
-    } else {
-      errorMessage.value = 'An unexpected error occurred.'
-    }
-  } finally {
-    isLoading.value = false
-  }
+    })
+    .catch((error) => {
+      if (error.response && error.response.status === 404) {
+        errorMessage.value = 'User not found or Invalid Credentials.'
+      } else {
+        errorMessage.value = 'An unexpected error occurred.'
+      }
+    })
+    .finally(() => {
+      isLoading.value = false
+    })
 }
 </script>
 

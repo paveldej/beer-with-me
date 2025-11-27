@@ -4,6 +4,7 @@ import Home from './views/Home.vue'
 import Login from './views/Login.vue'
 import { useAuthStore } from './stores/AuthStore'
 import Bars from './views/Bars.vue'
+import BarReviews from './views/BarReviews.vue'
 const routes = [
   {
     path: '/',
@@ -11,7 +12,6 @@ const routes = [
     component: Home,
     meta: { requiresAuth: false }
   },
-
   {
     path: '/login',
     name: 'login',
@@ -23,6 +23,9 @@ const routes = [
     path: '/bars',
     name: 'bars',
     component: Bars,
+    path: '//bar-reviews',
+    name: 'BarReviews',
+    component: BarReviews,
     meta: { requiresAuth: false }
   }
   // {
