@@ -1,10 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import Home from './views/Home.vue'
-import Login from './views/Login.vue'
-import Register from './views/Register.vue'
-import { useAuthStore } from './stores/AuthStore'
-
+import BarReviews from './views/BarReviews.vue'
 const routes = [
   {
     path: '/',
@@ -12,18 +9,10 @@ const routes = [
     component: Home,
     meta: { requiresAuth: false }
   },
-
   {
-    path: '/login',
-    name: 'login',
-    component: Login,
-    meta: { requiresAuth: false }
-  },
-
-  {
-    path: '/register',
-    name: 'register',
-    component: Register,
+    path: '//bar-reviews',
+    name: 'BarReviews',
+    component: BarReviews,
     meta: { requiresAuth: false }
   }
 ]
@@ -32,19 +21,4 @@ const router = createRouter({
   history: createWebHistory(),
   routes
 })
-
-router.beforeEach(async (to, from, next) => {
-  const AuthStore = useAuthStore()
-
-  if (!AuthStore.isInitialized) {
-    await AuthStore.checkAuth()
-  }
-
-  if (to.meta.requiresAuth && !AuthStore.isAuthenticated) {
-    next('/login')
-  } else {
-    next()
-  }
-})
-
 export default router
