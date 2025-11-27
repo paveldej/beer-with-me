@@ -1,11 +1,18 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import Home from './views/Home.vue'
+import BarReviews from './views/BarReviews.vue'
 const routes = [
   {
     path: '/',
     name: 'home',
     component: Home,
+    meta: { requiresAuth: false }
+  },
+  {
+    path: '//bar-reviews',
+    name: 'BarReviews',
+    component: BarReviews,
     meta: { requiresAuth: false }
   }
 ]
