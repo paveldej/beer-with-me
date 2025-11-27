@@ -39,6 +39,7 @@ const phoneNumber = ref('')
 const isLoading = ref(false)
 const errorMessage = ref('')
 
+// stores the nesessary information about user, such as isAuthenticated and user info
 const AuthStore = useAuthStore()
 const router = useRouter()
 
@@ -56,12 +57,14 @@ const handleRegister = () => {
     password: password.value
   })
     .then(() => {
+      // push to login page after user registered
       router.push({ name: 'login' })
     })
     .catch((error) => {
       console.error(error)
-      errorMessage.value = 'Logout failed'
-      router.push({ name: 'login' })
+      errorMessage.value = 'Registration failed'
+      // force push to register page
+      router.push({ name: 'register' })
     })
     .finally(() => {
       isLoading.value = false

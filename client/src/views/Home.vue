@@ -12,12 +12,13 @@
 </template>
 
 <script>
-// @ is an alias to /src
 import { Api } from '@/Api'
 import LogoutButton from '@/components/Logout.vue'
 
-import { mapState } from 'pinia'
+// nesessary user info and auth functionality
 import { useAuthStore } from '@/stores/AuthStore'
+// needed to retrieve the value and keep it in reactive state
+import { storeToRefs } from 'pinia'
 
 export default {
   name: 'home',
@@ -26,14 +27,17 @@ export default {
     LogoutButton
   },
 
+  setup() {
+    const AuthStore = useAuthStore()
+    // get the variable and keep it in reactive state
+    const isAuthenticated = storeToRefs(AuthStore)
+    return { isAuthenticated }
+  },
+
   data() {
     return {
       message: 'none'
     }
-  },
-
-  computed: {
-    ...mapState(useAuthStore, ['isAuthenticated'])
   },
 
   methods: {
