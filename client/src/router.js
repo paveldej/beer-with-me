@@ -5,7 +5,7 @@ import Login from './views/Login.vue'
 import { useAuthStore } from './stores/AuthStore'
 import Bars from './views/Bars.vue'
 import BarReviews from './views/BarReviews.vue'
-// import Register from './views/Register.vue'
+import Register from './views/Register.vue'
 
 const routes = [
   {
@@ -19,6 +19,13 @@ const routes = [
     path: '/login',
     name: 'login',
     component: Login,
+    meta: { requiresAuth: false }
+  },
+
+  {
+    path: '/register',
+    name: 'register',
+    component: Register,
     meta: { requiresAuth: false }
   },
 
@@ -50,11 +57,6 @@ router.beforeEach(async (to, from, next) => {
 
   if (to.meta.requiresAuth && !AuthStore.isAuthenticated) {
     next('/login')
-  } else {
-    next()
-  }
-  if (to.meta.requiresAuth && !AuthStore.isAuthenticated) {
-    next('/bars')
   } else {
     next()
   }

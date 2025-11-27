@@ -3,81 +3,127 @@
     <b-container fluid>
       <h1 class="display-5 fw-bold">Bars</h1>
       <p class="fs-4">Bars</p>
-      <b-button class="btn_message" variant="primary" v-on:click="getAllBars()" >Get All bars from Server</b-button>
-    <b-button class="btn_message" variant="primary" v-on:click="deleteAllBars()" >Delete all bars from Server</b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="deleteBarById(barId)" >Delete a bar by Id from Server</b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="getBarById(barId)" >Get a bar by Id from Server</b-button>
+      <b-button class="btn_message" variant="primary" v-on:click="fetchAllBars()">
+        Get All bars from Server
+      </b-button>
+      <b-button class="btn_message" variant="primary" v-on:click="removeAllBars()">
+        Delete all bars from Server
+      </b-button>
+      <b-button class="btn_message" variant="primary" v-on:click="removeBarById(barId)">
+        Delete a bar by Id from Server
+      </b-button>
+      <b-button class="btn_message" variant="primary" v-on:click="fetchBarById(barId)">
+        Get a bar by Id from Server
+      </b-button>
+      <b-button class="btn_message" variant="primary" v-on:click="addBar(barInfo)">
+        add bar
+      </b-button>
+      <b-button class="btn_message" variant="primary" v-on:click="editBar(barId, barInfo)">
+        edit bar info
+      </b-button>
 
-    <b-form-input
-        v-model="barId"
-        placeholder="BarID goes here"
-        class="input_field"
-        ></b-form-input>
-      <p class="col-xl-9">Message from the server:<br/>
-      {{ message }}</p>
+      <b-form-input v-model="barId" placeholder="BarID goes here" class="input_field"></b-form-input>
+      <p class="col-xl-9">
+        Message from the server:<br />
+        <pre>{{ message }}</pre>
+      </p>
     </b-container>
   </div>
 </template>
 
-<script>
-// @ is an alias to /src
-import { Api } from '@/Api'
+<script setup>
+import { ref } from 'vue'
+import {
+  getBarById,
+  getAllBars,
+  deleteAllBars,
+  deleteBarById,
+  postBar,
+  putBar
+} from '@/services/barService'
 
-export default {
-  name: 'home',
-  data() {
-    return {
-      message: 'none'
-    }
-  },
-  methods: {
-    getAllBars() {
-      Api.get('/bars', { headers: { 'Cache-Control': 'no-cache' } })
-        .then(response => {
-          console.log(response.data)
-          if (response.data.length > 0) {
-            this.message = response.data
-          }
-        })
-        .catch(error => {
-          this.message = error
-        })
-    },
-    deleteAllBars() {
-      Api.delete('/bars', { headers: { 'Cache-Control': 'no-cache' } })
-        .then(response => {
-          this.message = response.data.message
-        })
-        .catch(error => {
-          this.message = error
-        })
-    },
-    deleteBarById(id) {
-      Api.delete(`/bars/${id}`, { headers: { 'Cache-Control': 'no-cache' } })
-        .then(response => {
-          console.log(response.data)
-          this.message = response.data.message
-        })
-        .catch(error => {
-          this.message = error
-        })
-    },
+const message = ref('')
+const barId = ref('')
 
-    getBarById(id) {
-      Api.get(`/bars/${id}`, { headers: { 'Cache-Control': 'no-cache' } })
-        .then(response => {
-          console.log(response.data)
-          this.message = response.data
-        })
-        .catch(error => {
-          this.message = error
-        })
-    }
+// hardcoded value, should be removed later
+const barInfo = ref({
+  name: 'some new bar',
+  longitude: 10.4640,
+  latitude: 30.4949,
+  address: {
+    street: 'La Rambla',
+    city: 'paris',
+    house_number: '4',
+    zip_code: '30953'
   }
+})
+
+const fetchAllBars = () => {
+  getAllBars()
+    .then((response) => {
+      message.value = JSON.stringify(response, null, 2)
+      console.log(response)
+    })
+    .catch((error) => {
+      message.value = error.message
+    })
+}
+
+const fetchBarById = (barId) => {
+  getBarById(barId)
+    .then((response) => {
+      message.value = JSON.stringify(response, null, 2)
+      console.log(response)
+    })
+    .catch((error) => {
+      message.value = error.message
+    })
+}
+
+const removeAllBars = () => {
+  deleteAllBars()
+    .then((response) => {
+      message.value = JSON.stringify(response, null, 2)
+      console.log(response)
+    })
+    .catch((error) => {
+      message.value = error.message
+    })
+}
+
+const removeBarById = (barId) => {
+  deleteBarById(barId)
+    .then((response) => {
+      message.value = JSON.stringify(response, null, 2)
+      console.log(response)
+    })
+    .catch((error) => {
+      message.value = error.message
+    })
+}
+
+const addBar = (barInfo) => {
+  postBar(barInfo)
+    .then((response) => {
+      message.value = JSON.stringify(response, null, 2)
+      console.log(response)
+    })
+    .catch((error) => {
+      message.value = error.message
+    })
+}
+
+const editBar = (barId, barInfo) => {
+  putBar(barId, barInfo)
+    .then((response) => {
+      message.value = JSON.stringify(response, null, 2)
+      console.log(`bar ${barId} was edited`)
+      console.log(response)
+    })
+    .catch((error) => {
+      message.value = error.message
+    })
 }
 </script>
-<style>
-.btn_message {
-  margin-bottom: 1em.message;
-}
-</style>
+
+<style></style>
