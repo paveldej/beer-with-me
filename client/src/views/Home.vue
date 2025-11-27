@@ -6,6 +6,7 @@
       <b-button class="btn_message" variant="primary" v-on:click="getMessage()" >Get Message from Server</b-button>
       <p class="col-xl-9">Message from the server:<br/>
       {{ message }}</p>
+      <b-button v-on:click="goToReviews()">Go to reviews page</b-button>
     </b-container>
     <LogoutButton v-if="isAuthenticated" />
   </div>
@@ -17,7 +18,6 @@
 }
 </style>
 <script>
-import { Api } from '@/Api'
 import LogoutButton from '@/components/Logout.vue'
 
 // nesessary user info and auth functionality
