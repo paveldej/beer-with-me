@@ -22,7 +22,9 @@ const routes = [
   {
     path: '/bars',
     name: 'bars',
-    component: Bars,
+    component: Bars
+  },
+  {
     path: '//bar-reviews',
     name: 'BarReviews',
     component: BarReviews,
