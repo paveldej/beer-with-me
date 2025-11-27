@@ -3,16 +3,7 @@
     <b-container fluid>
       <h1 class="display-5 fw-bold">DIT342 Frontend</h1>
       <p class="fs-4">Welcome to your DIT342 Frontend Vue.js App</p>
-      <b-button class="btn_message" variant="primary" v-on:click="getAllBars()" >Get All bars from Server</b-button>
-    <b-button class="btn_message" variant="primary" v-on:click="deleteAllBars()" >Delete all bars from Server</b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="deleteBarById(barId)" >Delete a bar by Id from Server</b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="getBarById(barId)" >Get a bar by Id from Server</b-button>
-
-    <b-form-input
-        v-model="barId"
-        placeholder="BarID goes here"
-        class="input_field"
-        ></b-form-input>
+      <b-button class="btn_message" variant="primary" v-on:click="goToBars()" >View bars</b-button>
       <p class="col-xl-9">Message from the server:<br/>
       {{ message }}</p>
     </b-container>
@@ -20,9 +11,6 @@
 </template>
 
 <script>
-// @ is an alias to /src
-import { Api } from '@/Api'
-
 export default {
   name: 'home',
   data() {
@@ -31,44 +19,8 @@ export default {
     }
   },
   methods: {
-    getAllBars() {
-      Api.get('/bars', { headers: { 'Cache-Control': 'no-cache' } })
-        .then(response => {
-          if (response.data.length > 0) {
-            this.message = response.data[0]
-          }
-        })
-        .catch(error => {
-          this.message = error
-        })
-    },
-    deleteAllBars() {
-      Api.delete('/bars', { headers: { 'Cache-Control': 'no-cache' } })
-        .then(response => {
-          this.message = response.data.message
-        })
-        .catch(error => {
-          this.message = error
-        })
-    },
-    deleteBarById(id) {
-      Api.delete(`/bars/${id}`, { headers: { 'Cache-Control': 'no-cache' } })
-        .then(response => {
-          this.message = response.data.message
-        })
-        .catch(error => {
-          this.message = error
-        })
-    },
-
-    getBarById(id) {
-      Api.get(`/bars/${id}`, { headers: { 'Cache-Control': 'no-cache' } })
-        .then(response => {
-          this.message = response.data[0]
-        })
-        .catch(error => {
-          this.message = error
-        })
+    goToBars() {
+      this.$router.push('/bars')
     }
   }
 }
