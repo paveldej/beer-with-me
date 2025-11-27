@@ -4,6 +4,8 @@ import Home from './views/Home.vue'
 import { useAuthStore } from './stores/AuthStore'
 import BarReviews from './views/BarReviews.vue'
 import BeerWithMe from './views/BeerWithMe.vue'
+import users from './views/Users.vue'
+import login from './views/Login.vue'
 const routes = [
   {
     path: '/',
@@ -22,13 +24,19 @@ const routes = [
     name: 'BeerWithMe',
     component: BeerWithMe,
     meta: { requiresAuth: false }
+  },
+  {
+    path: '/users',
+    name: 'users',
+    component: users,
+    meta: { requiresAuth: false }
+  },
+  {
+    path: '/login',
+    name: 'login',
+    component: login,
+    meta: { requiresAuth: false }
   }
-  // {
-  //   path: '/register',
-  //   name: 'register',
-  //   component: Register,
-  //   meta: { requiresAuth: false }
-  // }
 ]
 
 const router = createRouter({
