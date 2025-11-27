@@ -62,6 +62,6 @@ export default {
 
 <style>
 .btn_message {
-  margin-bottom: 1em.message;
+  margin-bottom: 1em;
 }
 </style>
