@@ -1,11 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import Home from './views/Home.vue'
-import Login from './views/Login.vue'
 import { useAuthStore } from './stores/AuthStore'
-import Bars from './views/Bars.vue'
 import BarReviews from './views/BarReviews.vue'
 import Register from './views/Register.vue'
+import BeerWithMe from './views/BeerWithMe.vue'
+import Login from './views/Login.vue'
+import Bars from './views/Bars.vue'
 
 const routes = [
   {
@@ -36,9 +37,16 @@ const routes = [
   },
 
   {
-    path: '//bar-reviews',
+    path: '/bar-reviews',
     name: 'BarReviews',
     component: BarReviews,
+    meta: { requiresAuth: false }
+  },
+
+  {
+    path: '/beer-with-me',
+    name: 'BeerWithMe',
+    component: BeerWithMe,
     meta: { requiresAuth: false }
   }
 ]

@@ -6,6 +6,7 @@
       <b-button class="btn_message" variant="primary" v-on:click="goToBars()" >View bars</b-button>
       <p class="col-xl-9">Message from the server:<br/>
       {{ message }}</p>
+      <b-button v-on:click="goToBeerwWithMe()">Go to BeerWithMe page</b-button>
       <b-button v-on:click="goToReviews()">Go to reviews page</b-button>
     </b-container>
     <LogoutButton v-if="isAuthenticated" />
@@ -46,6 +47,9 @@ export default {
   },
 
   methods: {
+    goToBeerwWithMe() {
+      this.$router.push('/beer-with-me')
+    },
     goToReviews() {
       this.$router.push('/bar-reviews')
     },
