@@ -7,20 +7,39 @@
       <p class="col-xl-9">Message from the server:<br/>
       {{ message }}</p>
     </b-container>
+    <LogoutButton v-if="isAuthenticated" />
   </div>
 </template>
 
 <script>
-// @ is an alias to /src
 import { Api } from '@/Api'
+import LogoutButton from '@/components/Logout.vue'
+
+// nesessary user info and auth functionality
+import { useAuthStore } from '@/stores/AuthStore'
+// needed to retrieve the value and keep it in reactive state
+import { storeToRefs } from 'pinia'
 
 export default {
   name: 'home',
+
+  components: {
+    LogoutButton
+  },
+
+  setup() {
+    const AuthStore = useAuthStore()
+    // get the variable and keep it in reactive state
+    const isAuthenticated = storeToRefs(AuthStore)
+    return { isAuthenticated }
+  },
+
   data() {
     return {
       message: 'none'
     }
   },
+
   methods: {
     getMessage() {
       Api.get('/')
