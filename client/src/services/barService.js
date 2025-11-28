@@ -29,7 +29,7 @@ export const deleteAllBars = () => Api.delete('/bars')
   })
 
 // not sure hwo to delete by ID...
-export const deleteBarById = (id) => Api.delete(`/bars/${id}`)
+export const deleteBarById = (id, path) => Api.delete(path)
   .then((res) => {
     return res.data
   })
