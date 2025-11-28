@@ -29,7 +29,8 @@
 import { ref } from 'vue'
 import { useAuthStore } from '@/stores/AuthStore'
 import { useRouter } from 'vue-router'
-import { validatePhoneNumber, normalize } from '@/utils/validator'
+import { normalize, validateFirstName, validateLastName, validateEmail, validatePhoneNumber } from '@/utils/validator'
+
 const email = ref('')
 const password = ref('')
 const firstName = ref('')
@@ -47,11 +48,37 @@ const handleRegister = () => {
   isLoading.value = true
   errorMessage.value = ''
   const normalizedPhoneNumber = normalize(phoneNumber.value)
+  const firstNameTrimmed = name.firstName.value.trim()
+  const lastNameTrimmed = name.lastName.value.trim()
 
   if (!validatePhoneNumber(normalizedPhoneNumber)) {
     console.error(`Incorrect format for phone number ${phoneNumber.value}`)
 
-    errorMessage.value = 'Incorrect format'
+    errorMessage.value = 'Incorrect format for phone number'
+    router.push({ name: 'register' })
+    isLoading.value = false
+    return
+  }
+
+  if (!validateEmail(email.value)) {
+    console.error(`Incorrect format for email address ${email.value}`)
+    errorMessage.value = 'Incorrect email format '
+    router.push({ name: 'register' })
+    isLoading.value = false
+    return
+  }
+
+  if (!validateFirstName(firstNameTrimmed)) {
+    console.error(`Incorrect format for name ${firstNameTrimmed}`)
+    errorMessage.value = 'Incorrect format for last name'
+    router.push({ name: 'register' })
+    isLoading.value = false
+    return
+  }
+
+  if (!validateLastName(lastNameTrimmed)) {
+    console.error(`Incorrect format for name ${lastNameTrimmed}`)
+    errorMessage.value = 'Incorrect format for first name'
     router.push({ name: 'register' })
     isLoading.value = false
     return
