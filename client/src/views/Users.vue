@@ -17,7 +17,7 @@
 
     <!-- PATCH -->
     <h2>Patch User</h2>
-    <input v-model="usersEmail" placeholder="email adress" />
+    <input v-model="usersEmail" placeholder="email adress" type="email" />
     <button @click="patchUserHandler">Patch User</button>
 
     <h2>Put user</h2>
@@ -38,7 +38,7 @@ import {
   putUser,
   patchUser,
   deleteUser
-} from '@/services/usersServices.js'
+} from '@/services/UsersServices'
 
 // form fields
 const usersEmail = ref('')

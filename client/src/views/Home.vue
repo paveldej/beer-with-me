@@ -37,7 +37,7 @@ export default {
   setup() {
     const AuthStore = useAuthStore()
     // get the variable and keep it in reactive state
-    const isAuthenticated = storeToRefs(AuthStore)
+    const { isAuthenticated } = storeToRefs(AuthStore)
     return { isAuthenticated }
   },
 
@@ -65,7 +65,4 @@ export default {
 </script>
 
 <style>
-.btn_message {
-  margin-bottom: 1em;
-}
 </style>

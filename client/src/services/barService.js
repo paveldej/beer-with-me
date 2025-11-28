@@ -1,27 +1,57 @@
 import Api from '../Api'
 
 export const getAllBars = () => Api.get('/bars')
-  .then(res => res.data)
-  .catch(err => console.log(err, 'Failed to fetch any bars'))
+  .then((res) => {
+    return res.data
+  })
+  .catch((err) => {
+    console.log(err, 'Failed to fetch any bars')
+    throw err
+  })
 
 export const getBarById = (id) => Api.get(`/bars/${id}`)
-  .then(res => res.data)
-  .catch(err => console.log(err, `Failed to fetch bar with id: ${id}`))
+  .then((res) => {
+    return res.data
+  })
+  .catch((err) => {
+    console.log(err, `Failed to fetch bar with id: ${id}`)
+    throw err
+  })
 
 // not sure if this should be in the client
 export const deleteAllBars = () => Api.delete('/bars')
-  .then(res => res.data)
-  .catch(err => console.log(err, 'Failed to delete any bars'))
+  .then((res) => {
+    return res.data
+  })
+  .catch((err) => {
+    console.log(err, 'Failed to delete any bars')
+    throw err
+  })
 
 // not sure hwo to delete by ID...
 export const deleteBarById = (id) => Api.delete(`/bars/${id}`)
-  .then(res => res.data)
-  .catch(err => console.log(err, `Failed to delete bar with id: ${id}`))
+  .then((res) => {
+    return res.data
+  })
+  .catch((err) => {
+    console.log(err, `Failed to delete bar with id: ${id}`)
+    throw err
+  })
 
 export const postBar = (body) => Api.post('/bars', body)
-  .then(res => res.data)
-  .catch(err => console.log(err, 'Failed to post bar'))
+  .then((res) => {
+    return res.data
+  })
+  .catch((err) => {
+    console.log(err, 'Failed to post bar')
+    throw err
+  })
 
 export const putBar = (id, body) => Api.put(`/bars/${id}`, body)
-  .then(res => res.data)
-  .catch(err => console.log(err, 'Failed to put bar'))
+  .then((res) => {
+    return res.data
+  })
+  .catch((err) => {
+    console.log(err, 'Failed to put bar')
+    throw err
+  })

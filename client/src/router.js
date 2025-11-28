@@ -3,9 +3,12 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Home from './views/Home.vue'
 import { useAuthStore } from './stores/AuthStore'
 import BarReviews from './views/BarReviews.vue'
+import Register from './views/Register.vue'
 import BeerWithMe from './views/BeerWithMe.vue'
+import Login from './views/Login.vue'
+import Bars from './views/Bars.vue'
 import users from './views/Users.vue'
-import login from './views/Login.vue'
+
 const routes = [
   {
     path: '/',
@@ -13,28 +16,45 @@ const routes = [
     component: Home,
     meta: { requiresAuth: false }
   },
+
+  {
+    path: '/login',
+    name: 'login',
+    component: Login,
+    meta: { requiresAuth: false }
+  },
+
+  {
+    path: '/register',
+    name: 'register',
+    component: Register,
+    meta: { requiresAuth: false }
+  },
+
+  {
+    path: '/bars',
+    name: 'bars',
+    component: Bars
+  },
+
   {
     path: '/bar-reviews',
     name: 'BarReviews',
     component: BarReviews,
     meta: { requiresAuth: false }
   },
+
   {
     path: '/beer-with-me',
     name: 'BeerWithMe',
     component: BeerWithMe,
     meta: { requiresAuth: false }
   },
+
   {
     path: '/users',
     name: 'users',
     component: users,
-    meta: { requiresAuth: false }
-  },
-  {
-    path: '/login',
-    name: 'login',
-    component: login,
     meta: { requiresAuth: false }
   }
 ]
@@ -53,11 +73,6 @@ router.beforeEach(async (to, from, next) => {
 
   if (to.meta.requiresAuth && !AuthStore.isAuthenticated) {
     next('/login')
-  } else {
-    next()
-  }
-  if (to.meta.requiresAuth && !AuthStore.isAuthenticated) {
-    next('/bars')
   } else {
     next()
   }
