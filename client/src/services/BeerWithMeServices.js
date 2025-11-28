@@ -17,3 +17,6 @@ export function editBeerWithMe(beerWithMeId, data) {
 export function deleteBeerWithMe(beerWithMeId) {
   return Api.delete(`/beerwithme/${beerWithMeId}`)
 }
+export function getBeerWithMes(params) {
+  return Api.get('/beerwithme', { params })
+}

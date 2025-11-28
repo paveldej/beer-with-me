@@ -7,25 +7,32 @@
     <div>
       <label>Description:</label>
       <textarea v-model="description"></textarea>
+      <input v-model="barId" placeholder="Enter bar ID">
+      <input v-model="userId" placeholder="Enter user ID">
     </div>
 
-    <button @click="addBeer">Add Beer Invitation</button>
+    <button @click="addBeerWithMeHelper">Add BeerWithMe</button>
 
     <!-- GET -->
     <h2>Fetch BeerWithMe</h2>
-    <input v-model="beerId" placeholder="Enter BeerWithMe ID">
-    <button @click="loadBeer">Get Beer</button>
+    <input v-model="beerWithMeId" placeholder="Enter BeerWithMe ID">
+    <button @click="loadBeerWithMeHelper">Get BeerWithMe</button>
+    <h2>Fetch BeerWithMes with paginate and filter</h2>
+    <input v-model="barId" placeholder="Enter Bar ID">
+    <input v-model="page" placeholder="Enter Page">
+    <input v-model="limit" placeholder="Enter Limit">
+    <button @click="loadBeerWithMesHelper">Get BeerWithMe</button>
 
-    <pre v-if="beerData">{{ beerData }}</pre>
+    <pre v-if="beerWithMeData">{{ beerWithMeData }}</pre>
 
     <!-- PATCH -->
     <h2>Patch Subscribers</h2>
     <input v-model="userId" placeholder="User ID to subscribe">
-    <button @click="patchBeer">Patch Beer</button>
+    <button @click="patchBeerWithMeHelper">Patch BeerWithMe</button>
 
     <!-- DELETE -->
     <h2>Delete BeerWithMe</h2>
-    <button @click="deleteBeer">Delete</button>
+    <button @click="deleteBeerWithMeHelper">Delete</button>
   </div>
 </template>
 
@@ -35,52 +42,70 @@ import {
   getBeerwithme,
   addBeerWithMe,
   editBeerWithMe,
-  deleteBeerWithMe
+  deleteBeerWithMe,
+  getBeerWithMes
 } from '@/services/BeerWithMeServices.js'
 
 // form fields
 const description = ref('grab a beer')
-const beerId = ref('1234')
+const beerWithMeId = ref('1234')
 const userId = ref('4321')
-const beerData = ref(null)
+const barId = ref('4321')
+const beerWithMeData = ref(null)
+const limit = ref(20)
+const page = ref(1)
 
 // ADD (POST)
-const addBeer = async () => {
+const addBeerWithMeHelper = async () => {
   try {
     const payload = {
-      bar_id: '1234',
-      creator_id: '5678',
+      bar_id: barId.value,
+      creator_id: userId.value,
       description: description.value,
       subscribers: []
     }
 
     const res = await addBeerWithMe(payload)
     console.log('POST result:', res.data)
-    beerId.value = res.data._id // autoload ID
+    beerWithMeId.value = res.data._id // autoload ID
   } catch (err) {
     console.error(err)
   }
 }
 
 // GET
-const loadBeer = async () => {
+const loadBeerWithMeHelper = async () => {
   try {
-    const res = await getBeerwithme(beerId.value)
+    const res = await getBeerwithme(beerWithMeId.value)
     console.log('GET result:', res.data)
-    beerData.value = JSON.stringify(res.data, null, 2)
+    beerWithMeData.value = JSON.stringify(res.data, null, 2)
+  } catch (err) {
+    console.error(err)
+  }
+}
+const loadBeerWithMesHelper = async () => {
+  try {
+    const data = {
+      page: page.value,
+      limit: limit.value,
+      bar_id: barId
+    }
+    const res = await getBeerWithMes(data)
+    console.log('GET result:', res.data)
+    beerWithMeData.value = JSON.stringify(res.data, null, 2)
   } catch (err) {
     console.error(err)
   }
 }
 
 // PATCH
-const patchBeer = async () => {
+const patchBeerWithMeHelper = async () => {
   try {
     const payload = {
       subscribers: [userId.value]
     }
 
-    const res = await editBeerWithMe(beerId.value, payload)
+    const res = await editBeerWithMe(beerWithMeId.value, payload)
     console.log('PATCH result:', res.data)
   } catch (err) {
     console.error(err)
@@ -88,9 +113,9 @@ const patchBeer = async () => {
 }
 
 // DELETE
-const deleteBeer = async () => {
+const deleteBeerWithMeHelper = async () => {
   try {
-    const res = await deleteBeerWithMe(beerId.value)
+    const res = await deleteBeerWithMe(beerWithMeId.value)
     console.log('DELETE result:', res.data)
   } catch (err) {
     console.error(err)
