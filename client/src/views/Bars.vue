@@ -9,11 +9,11 @@
       <b-button class="btn_message" variant="primary" v-on:click="removeAllBars()">
         Delete all bars from Server
       </b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="removeBarById(barId)">
-        Delete a bar by Id from Server
-      </b-button>
       <b-button class="btn_message" variant="primary" v-on:click="fetchBarById(barId)">
         Get a bar by Id from Server
+      </b-button>
+      <b-button class="btn_message" variant="primary" v-show=hide v-on:click="removeBarById(barId,deletePath)">
+        Delete a bar by Id from Server
       </b-button>
       <b-button class="btn_message" variant="primary" v-on:click="addBar(barInfo)">
         add bar
@@ -44,7 +44,8 @@ import {
 
 const message = ref('')
 const barId = ref('')
-
+const hide = ref(false)
+const deletePath = ref('')
 // hardcoded value, should be removed later
 const barInfo = ref({
   name: 'some new bar',
@@ -68,12 +69,18 @@ const fetchAllBars = () => {
       message.value = error.message
     })
 }
+const CreateDeleteButton = (links) => {
+  hide.value = true
+  deletePath.value = links.delete.href
+  console.log(deletePath.value)
+}
 
 const fetchBarById = (barId) => {
   getBarById(barId)
     .then((response) => {
       message.value = JSON.stringify(response, null, 2)
       console.log(response)
+      CreateDeleteButton(response._links)
     })
     .catch((error) => {
       message.value = error.message
@@ -91,11 +98,11 @@ const removeAllBars = () => {
     })
 }
 
-const removeBarById = (barId) => {
-  deleteBarById(barId)
+const removeBarById = (barId, path) => {
+  deleteBarById(barId, path)
     .then((response) => {
       message.value = JSON.stringify(response, null, 2)
-      console.log(response)
+      hide.value = false
     })
     .catch((error) => {
       message.value = error.message
