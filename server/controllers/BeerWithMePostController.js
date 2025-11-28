@@ -61,6 +61,7 @@ router.patch("/:id", authenticate, async (req, res, next) => {
 // Get all beerWithMe posts, you can paginate and filter posts by bars
 router.get("/", async (req, res, next) => {
     try {
+        console.log(req.query);
         const { page = 1, limit = 20, barId } = req.query;
 
         const filter = {};
