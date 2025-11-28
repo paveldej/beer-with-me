@@ -8,6 +8,7 @@
       {{ message }}</p>
       <b-button v-on:click="goToBeerwWithMe()">Go to BeerWithMe page</b-button>
       <b-button v-on:click="goToReviews()">Go to reviews page</b-button>
+      <b-button v-on:click="goToUsers()">Go to users page</b-button>
     </b-container>
     <LogoutButton v-if="isAuthenticated" />
   </div>
@@ -55,6 +56,9 @@ export default {
     },
     goToBars() {
       this.$router.push('/bars')
+    },
+    goToUsers() {
+      this.$router.push('/users')
     }
   }
 }
