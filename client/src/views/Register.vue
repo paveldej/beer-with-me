@@ -48,8 +48,10 @@ const handleRegister = () => {
   isLoading.value = true
   errorMessage.value = ''
   const normalizedPhoneNumber = normalize(phoneNumber.value)
-  const firstNameTrimmed = name.firstName.value.trim()
-  const lastNameTrimmed = name.lastName.value.trim()
+
+  console.log('Name: ', name.value)
+  const firstNameTrimmed = firstName.value.trim()
+  const lastNameTrimmed = lastName.value.trim()
 
   if (!validatePhoneNumber(normalizedPhoneNumber)) {
     console.error(`Incorrect format for phone number ${phoneNumber.value}`)
@@ -70,7 +72,7 @@ const handleRegister = () => {
 
   if (!validateFirstName(firstNameTrimmed)) {
     console.error(`Incorrect format for name ${firstNameTrimmed}`)
-    errorMessage.value = 'Incorrect format for last name'
+    errorMessage.value = 'Incorrect format for first name'
     router.push({ name: 'register' })
     isLoading.value = false
     return
@@ -78,7 +80,7 @@ const handleRegister = () => {
 
   if (!validateLastName(lastNameTrimmed)) {
     console.error(`Incorrect format for name ${lastNameTrimmed}`)
-    errorMessage.value = 'Incorrect format for first name'
+    errorMessage.value = 'Incorrect format for last name'
     router.push({ name: 'register' })
     isLoading.value = false
     return
@@ -86,8 +88,8 @@ const handleRegister = () => {
 
   AuthStore.register({
     name: {
-      first_name: firstName.value,
-      last_name: lastName.value
+      first_name: firstNameTrimmed,
+      last_name: lastNameTrimmed
     },
     email: email.value,
     phone_number: normalizedPhoneNumber,

@@ -17,11 +17,13 @@ export const validateEmail = (email) => {
 }
 
 export const validateFirstName = (firstName) => {
-  const regex = /^[a-zA-Z]+([-']?[a-zA-Z]+)?$/
+  // matches any unicode letter
+  const regex = /^\p{L}+([-']?\p{L}+)?$/u
   return regex.test(firstName)
 }
 
 export const validateLastName = (lastName) => {
-  const regex = /^[a-zA-Z]+([ -'][a-zA-Z]+)*$/
+  // matches any unicode letter
+  const regex = /^\p{L}+([ -']\p{L}+)*$/u
   return regex.test(lastName)
 }
