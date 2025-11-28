@@ -29,12 +29,12 @@
 import { ref } from 'vue'
 import { useAuthStore } from '@/stores/AuthStore'
 import { useRouter } from 'vue-router'
-
+import { validatePhoneNumber, normalize } from '@/utils/validator'
 const email = ref('')
 const password = ref('')
 const firstName = ref('')
 const lastName = ref('')
-const phoneNumber = ref('')
+const phoneNumber = ref('+46 ')
 
 const isLoading = ref(false)
 const errorMessage = ref('')
@@ -46,6 +46,16 @@ const router = useRouter()
 const handleRegister = () => {
   isLoading.value = true
   errorMessage.value = ''
+  const normalizedPhoneNumber = normalize(phoneNumber.value)
+
+  if (!validatePhoneNumber(normalizedPhoneNumber)) {
+    console.error(`Incorrect format for phone number ${phoneNumber.value}`)
+
+    errorMessage.value = 'Incorrect format'
+    router.push({ name: 'register' })
+    isLoading.value = false
+    return
+  }
 
   AuthStore.register({
     name: {
@@ -53,7 +63,7 @@ const handleRegister = () => {
       last_name: lastName.value
     },
     email: email.value,
-    phone_number: phoneNumber.value,
+    phone_number: normalizedPhoneNumber,
     password: password.value
   })
     .then(() => {
