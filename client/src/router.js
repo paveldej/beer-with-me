@@ -8,6 +8,7 @@ import BeerWithMe from './views/BeerWithMe.vue'
 import Login from './views/Login.vue'
 import Bars from './views/Bars.vue'
 import users from './views/Users.vue'
+
 const routes = [
   {
     path: '/',
