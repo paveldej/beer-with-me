@@ -7,7 +7,7 @@ import Register from './views/Register.vue'
 import BeerWithMe from './views/BeerWithMe.vue'
 import Login from './views/Login.vue'
 import Bars from './views/Bars.vue'
-
+import users from './views/Users.vue'
 const routes = [
   {
     path: '/',
@@ -47,6 +47,13 @@ const routes = [
     path: '/beer-with-me',
     name: 'BeerWithMe',
     component: BeerWithMe,
+    meta: { requiresAuth: false }
+  },
+
+  {
+    path: '/users',
+    name: 'users',
+    component: users,
     meta: { requiresAuth: false }
   }
 ]
