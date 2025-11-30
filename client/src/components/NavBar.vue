@@ -1,19 +1,20 @@
 <template>
   <div>
-    <BNavbar v-b-color-mode="'dark'" toggleable="lg" variant="primary">
+    <BNavbar v-b-color-mode="'dark'" toggleable="sm" variant="primary">
       <BNavbarBrand v-if="!isAdmin" href="/">BeerWithMe</BNavbarBrand>
       <BNavbarBrand v-else href="/admin/home">BeerWithMe Admin</BNavbarBrand>
 
       <BNavbarToggle target="nav-collapse" />
+      <!-- wrapper to make navbar responsive -->
       <BCollapse id="nav-collapse" is-nav>
         <BNavbarNav class="userDropDown">
-          <BNavText>{{ displayName }}</BNavText>
-          <BNavItemDropdown right>
+          <!-- <BNavText>{{ displayName }}</BNavText> -->
+          <BNavItemDropdown :text="displayName" right>
             <!-- TODO: add profile handler-->
             <BDropdownItem v-if="isAuthenticated">Profile</BDropdownItem>
             <BDropdownItem v-if="isAuthenticated" v-on:click="handleLogout()">Sign Out</BDropdownItem>
             <BDropdownItem v-if="!isAuthenticated" v-on:click="handleLogin()">Log in</BDropdownItem>
-            <BDropdownItem v-if="!isAuthenticated" v-on:click="handleRegiser()">Sign up</BDropdownItem>
+            <BDropdownItem v-if="!isAuthenticated" v-on:click="handleRegister()">Sign up</BDropdownItem>
           </BNavItemDropdown>
         </BNavbarNav>
       </BCollapse>
@@ -47,7 +48,7 @@ const handleLogin = () => {
   router.push({ name: 'login' })
 }
 
-const handleRegiser = () => {
+const handleRegister = () => {
   router.push({ name: 'register' })
 }
 
