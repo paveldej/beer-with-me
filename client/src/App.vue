@@ -1,18 +1,16 @@
 <template>
   <div id="app">
     <div id="nav">
-      <router-link to="/">Home</router-link>
-      <div>
-        <router-link to="/login">login</router-link>
-      </div>
-      <div>
-        <router-link to="/register">register</router-link>
-      </div>
+      <Navbar />
     </div>
     <!-- Render the content of the current page view -->
     <router-view/>
   </div>
 </template>
+
+<script setup>
+import Navbar from '@/components/NavBar.vue'
+</script>
 
 <style>
 #app {
