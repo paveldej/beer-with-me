@@ -1,26 +1,11 @@
 <template>
   <div>
-    <b-container fluid>
-      <h1 class="display-5 fw-bold">DIT342 Frontend</h1>
-      <p class="fs-4">Welcome to your DIT342 Frontend Vue.js App</p>
-      <b-button class="btn_message" variant="primary" v-on:click="goToBars()" >View bars</b-button>
-      <p class="col-xl-9">Message from the server:<br/>
-      {{ message }}</p>
-      <b-button v-on:click="goToBeerwWithMe()">Go to BeerWithMe page</b-button>
-      <b-button v-on:click="goToReviews()">Go to reviews page</b-button>
-      <b-button v-on:click="goToUsers()">Go to users page</b-button>
-    </b-container>
-    <LogoutButton v-if="isAuthenticated" />
+    <BarTableAdmin />
   </div>
-
 </template>
-<style>
-.btn_message {
-  margin-bottom: 1em;
-}
-</style>
+
 <script>
-import LogoutButton from '@/components/Logout.vue'
+import BarTableAdmin from '@/components/BarTableAdmin.vue'
 
 // nesessary user info and auth functionality
 import { useAuthStore } from '@/stores/AuthStore'
@@ -31,7 +16,7 @@ export default {
   name: 'home',
 
   components: {
-    LogoutButton
+    BarTableAdmin
   },
 
   setup() {
