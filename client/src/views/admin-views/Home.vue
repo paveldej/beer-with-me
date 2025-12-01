@@ -1,11 +1,11 @@
 <template>
   <div>
-    <BarTableAdmin />
+    <AdminTabs />
   </div>
 </template>
 
 <script>
-import BarTableAdmin from '@/components/BarTableAdmin.vue'
+import AdminTabs from '@/components/AdminTabs.vue'
 
 // nesessary user info and auth functionality
 import { useAuthStore } from '@/stores/AuthStore'
@@ -16,7 +16,7 @@ export default {
   name: 'home',
 
   components: {
-    BarTableAdmin
+    AdminTabs
   },
 
   setup() {
@@ -33,18 +33,6 @@ export default {
   },
 
   methods: {
-    goToBeerwWithMe() {
-      this.$router.push('/beer-with-me')
-    },
-    goToReviews() {
-      this.$router.push('/bar-reviews')
-    },
-    goToBars() {
-      this.$router.push('/bars')
-    },
-    goToUsers() {
-      this.$router.push('/users')
-    }
   }
 }
 </script>

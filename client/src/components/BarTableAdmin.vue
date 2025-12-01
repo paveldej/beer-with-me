@@ -56,7 +56,6 @@
     </BModal>
   </div>
 </template>
-const
 
 <script setup>
 import {
