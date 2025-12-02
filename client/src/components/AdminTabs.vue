@@ -8,7 +8,7 @@
         <UserTableAdmin />
       </BTab>
       <BTab title="posts">
-        <p>Posts</p>
+        <PostTableAdmin />
       </BTab>
       <BTab title="reviews">
         <ReviewsTableAdmin />
@@ -21,6 +21,7 @@
 import BarTableAdmin from './BarTableAdmin.vue'
 import UserTableAdmin from './UserTableAdmin.vue'
 import ReviewsTableAdmin from './ReviewsTableAdmin.vue'
+import PostTableAdmin from './PostTableAdmin.vue'
 </script>
 
 <style>
