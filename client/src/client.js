@@ -10,8 +10,14 @@ socket.on('connect', () => {
     creatorId: '1111',
     userId: '1111'
   })
+  socket.emit('sendMessage', {
+    barId: '1234',
+    creatorId: '1111',
+    userId: '1111',
+    message: 'Hello everyone!'
+  })
 })
 
-socket.on('joinedRoom', (data) => {
-  console.log('Joined room:', data.roomId)
+socket.on('recieveMessage', (data) => {
+  console.log('Incoming:', data)
 })
