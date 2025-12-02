@@ -1,0 +1,17 @@
+import { io } from 'socket.io-client'
+
+const socket = io('http://localhost:3000')
+
+socket.on('connect', () => {
+  console.log('Connected as:', socket.id)
+
+  socket.emit('joinChat', {
+    barId: '1234',
+    creatorId: '1111',
+    userId: '1111'
+  })
+})
+
+socket.on('joinedRoom', (data) => {
+  console.log('Joined room:', data.roomId)
+})
