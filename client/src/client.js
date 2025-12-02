@@ -18,6 +18,6 @@ socket.on('connect', () => {
   })
 })
 
-socket.on('recieveMessage', (data) => {
+socket.on('newMessage', (data) => {
   console.log('Incoming:', data)
 })

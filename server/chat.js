@@ -21,7 +21,6 @@ io.on("connection", (socket) => {
             message,
             timestamp: Date.now(),
     });
-        io.to(room).emit("recieveMessage", { message: message});
   });
 });
 
