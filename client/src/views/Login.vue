@@ -242,11 +242,7 @@ const handleLogin = () => {
   errorMessage.value = ''
 
   AuthStore.login(email.value, password.value)
-    .then((success) => {
-      if (!success) {
-        errorMessage.value = 'Invalid email or password'
-        return
-      }
+    .then(() => {
       console.log(`is admin: ${isAdmin.value}`)
       if (isAdmin.value) {
         router.push({ name: 'adminHome' })
@@ -255,8 +251,10 @@ const handleLogin = () => {
       }
     })
     .catch((error) => {
-      if (error.response && error.response.status === 404) {
-        errorMessage.value = 'User not found or Invalid Credentials.'
+      if (error.response && error.response.status === 401) {
+        errorMessage.value = 'Incorrect password'
+      } else if (error.response && error.response.status === 404) {
+        errorMessage.value = 'User not found'
       } else {
         errorMessage.value = 'An unexpected error occurred.'
       }
