@@ -7,6 +7,7 @@ const httpServer = createServer(app);
 const io = new Server(httpServer, { /* options */ });
 
 io.on("connection", (socket) => {
+  try{
     console.log('User connected');
     socket.on('joinChat', async({BeerWithMePostId,userId}) => {
         
@@ -20,8 +21,13 @@ io.on("connection", (socket) => {
             userId,
             message,
             timestamp: Date.now(),
+
     });
   });
+}
+catch{
+  console.log("something went wrong");
+}
 });
 
 httpServer.listen(3000);
