@@ -17,8 +17,8 @@
     "newman-server": "cross-env-shell PORT=3001 \"npm run dropdb && run-p --race start newman-wait\"",
     "newman-wait": "wait-on http://localhost:3001/api && npm run newman",
     "newman-serverr": "newman run ./tests/server.postman_collection.json --env-var host=http://localhost:3001",
-  "newman-main": "newman run ./tests/tests.postman_collection.json --env-var host=http://localhost:3001",
-  "newman": "npm run newman-serverr && npm run newman-main",
+    "newman-main": "newman run ./tests/tests.postman_collection.json --env-var host=http://localhost:3001",
+    "newman": "npm run newman-serverr && npm run newman-main",
     "dropdb": "node ./tests/dropdb.js"
   },
   "repository": {
@@ -32,11 +32,13 @@
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
-    "express": "^4.19.2",
+    "express": "^4.22.1",
     "jsonwebtoken": "^9.0.2",
     "method-override": "^3.0.0",
     "mongoose": "^8.0.0",
-    "morgan": "^1.10.0"
+    "morgan": "^1.10.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
   },
   "devDependencies": {
     "cross-env": "^7.0.3",

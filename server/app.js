@@ -14,7 +14,8 @@ import BarController from './controllers/BarController.js';
 import  beerWithMe  from './controllers/BeerWithMePostController.js';
 import  ReviewController  from './controllers/ReviewController.js';
 import AuthRouter from "./controllers/AuthController.js";
-
+import { createServer } from 'http';
+import { initChat } from './chat.js';
 import globalErrorHandler from "./middleware/ErrorHandler.js"
 
 // Variables
@@ -23,6 +24,7 @@ var port = process.env.PORT || 3000;
 var vers = "v1.0";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
 
 // Connect to MongoDB
 mongoose.connect(mongoURI).catch(function(err) {
@@ -35,6 +37,8 @@ mongoose.connect(mongoURI).catch(function(err) {
 
 // Create Express app
 var app = express();
+const httpServer = createServer(app)
+initChat(httpServer);
 
 // HTTP method ocerriding via method override middleware
 app.use(methodOverride('_method'));
@@ -107,7 +111,7 @@ app.use(function(err, req, res, next) {
     res.json(err_res);
 });
 
-app.listen(port, function(err) {
+httpServer.listen(port, function(err) {
     if (err) throw err;
     console.log(`Express server listening on port ${port}, in ${env} mode`);
     console.log(`Backend: http://localhost:${port}/api/`+vers);
