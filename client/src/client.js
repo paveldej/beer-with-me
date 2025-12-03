@@ -6,15 +6,15 @@ socket.on('connect', () => {
   console.log('Connected as:', socket.id)
 
   socket.emit('joinChat', {
-    BeerWithMePostId: '692993805b0f3f28bc528936',
-    userId: '69287d454d3b17770f7066b5'
+    BeerWithMePostId: '69303815c22f3f106615f910',
+    userId: '69287d454d3b17770f7066b1'
   })
   socket.on('chatHistory', (data) => {
     console.log('history messages:', data)
   })
   socket.emit('sendMessage', {
-    BeerWithMePostId: '692993805b0f3f28bc528936',
-    userId: '69287d454d3b17770f7066b5',
+    BeerWithMePostId: '69303815c22f3f106615f910',
+    userId: '69287d454d3b17770f7066b1',
     message: 'Hello everyone!'
   })
 })

@@ -24,8 +24,6 @@ async function sendHistoryChats(post_id,socket) {
     const messages = await messageInstance.find({
       _id: { $in: chatroom.messages }
     });
-
-socket.emit("chatHistory", { messages });
     socket.emit("chatHistory", { messages });
 
   } catch (err) {
