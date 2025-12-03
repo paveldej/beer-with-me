@@ -1,18 +1,3 @@
-<!-- <template> -->
-<!--   <div> -->
-<!--     <form @submit.prevent="handleLogin"> -->
-<!--       <h1>email</h1> -->
-<!--       <input type="email" v-model="email" required> -->
-<!---->
-<!--       <h1>password</h1> -->
-<!--       <input type="password" v-model="password" required> -->
-<!---->
-<!--       <p v-if="errorMessage" style="color: red">{{ errorMessage }}</p> -->
-<!---->
-<!--    </form> -->
-<!--   </div> -->
-<!-- </template> -->
-<!---->
 <style scoped>
   .form_container {
     width: fit-content;
