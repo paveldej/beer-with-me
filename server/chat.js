@@ -1,19 +1,29 @@
-import express from 'express';
-import { createServer } from 'http';
+import mongoose from "mongoose";
 import { Server } from 'socket.io'
+import { beerWithMeSchema } from "./models/DatabaseSchema.js";
 
-const app = express();
-const httpServer = createServer(app);
-const io = new Server(httpServer, { /* options */ });
+
+
+const BeerWithMe = mongoose.model("Post", beerWithMeSchema);
+
+export function initChat(httpServer) { // export to app
+  const io = new Server(httpServer, {
+    cors: { origin: "http://localhost:5173" }
+  });
 
 io.on("connection", (socket) => {
   try{
     console.log('User connected');
     socket.on('joinChat', async({BeerWithMePostId,userId}) => {
-        
+    const beerWithMePostVar = await BeerWithMe.findById(BeerWithMePostId);
+
+    if((!beerWithMePostVar || !beerWithMePostVar.subscribers.includes(new mongoose.Types.ObjectId(userId))))
+      return
+      // make sure user is in the chat
+
         socket.join(BeerWithMePostId);
         console.log(`User ${userId} joined room ${BeerWithMePostId}`);
-        socket.emit("joinedBeerWithMePostId", { BeerWithMePostIdId: BeerWithMePostId });
+        socket.emit("joinedBeerWithMePostId", { BeerWithMePostId: BeerWithMePostId });
     }); 
       socket.on("sendMessage", ({ BeerWithMePostId, userId, message }) => {
         
@@ -26,8 +36,6 @@ io.on("connection", (socket) => {
   });
 }
 catch{
-  console.log("something went wrong");
+  console.error("something went wrong");
 }
-});
-
-httpServer.listen(3000);
+});}
