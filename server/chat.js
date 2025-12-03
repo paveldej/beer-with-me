@@ -44,7 +44,7 @@ io.on("connection", (socket) => {
     socket.on('joinChat', async({BeerWithMePostId,userId}) => {
     const beerWithMePostVar = await BeerWithMe.findById(BeerWithMePostId);
     sendHistoryChats(BeerWithMePostId, socket);
-    if((!beerWithMePostVar || !beerWithMePostVar.subscribers.includes(new mongoose.Types.ObjectId(userId))))
+    if(!beerWithMePostVar || (!beerWithMePostVar.subscribers.includes(new mongoose.Types.ObjectId(userId)) && beerWithMePostVar.creator_id !=new mongoose.Types.ObjectId(userId) ))
       return
       // make sure user is in the chat
 
@@ -62,7 +62,7 @@ io.on("connection", (socket) => {
       )
       let chatroom = await chatroomInstance.findOne({post_id:  new mongoose.Types.ObjectId(BeerWithMePostId)});
       if (chatroom === null){
-            const Chatroom = await chatroomInstance.create(
+           chatroom = await chatroomInstance.create(
             {
                 post_id: new mongoose.Types.ObjectId(BeerWithMePostId),
                 messages: [] 
