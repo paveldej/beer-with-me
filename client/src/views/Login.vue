@@ -1,4 +1,16 @@
 <style scoped>
+
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("../images/bar.avif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
   .form_container {
     width: fit-content;
     height: fit-content;
@@ -148,6 +160,7 @@
 </style>
 
 <template>
+  <body>
   <div>
     <Alert :message="errorMessage" :variant="'danger'" @close="errorMessage = ''" />
     <form @submit.prevent="handleLogin" class="form_container">
@@ -203,6 +216,7 @@
       </button>
     </form>
   </div>
+  </body>
 </template>
 <script setup>
 import { ref } from 'vue'
