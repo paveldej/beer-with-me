@@ -46,7 +46,8 @@ AuthRouter.post('/login', async (req, res, next) => {
             message: "Logged in successfuly",
             user: {
                 name: user.name,
-                id: user._id
+                id: user._id,
+                is_admin: user.is_admin
             }
         });
     } catch (error) {

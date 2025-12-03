@@ -20,6 +20,7 @@
 import { ref } from 'vue'
 import { useAuthStore } from '@/stores/AuthStore'
 import { useRouter } from 'vue-router'
+import { storeToRefs } from 'pinia'
 
 const email = ref('')
 const password = ref('')
@@ -30,13 +31,23 @@ const isLoading = ref(false)
 const AuthStore = useAuthStore()
 const router = useRouter()
 
+const { isAdmin } = storeToRefs(AuthStore)
+
 const handleLogin = () => {
   isLoading.value = true
   errorMessage.value = ''
 
   AuthStore.login(email.value, password.value)
-    .then(() => {
-      router.push({ name: 'home' })
+    .then((success) => {
+      if (!success) {
+        return
+      }
+      console.log(`is admin: ${isAdmin.value}`)
+      if (isAdmin.value) {
+        router.push({ name: 'adminHome' })
+      } else {
+        router.push({ name: 'home' })
+      }
     })
     .catch((error) => {
       if (error.response && error.response.status === 404) {

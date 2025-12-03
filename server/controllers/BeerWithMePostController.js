@@ -76,7 +76,7 @@ router.get("/", async (req, res, next) => {
             BeerWithMe.find(filter)
                 .skip(skip)
                 .limit(parseInt(limit))
-                .sort({ createdAt: -1 }),
+                .sort({ createdAt: -1, _id: -1 }),
 
             BeerWithMe.countDocuments(filter),
         ]);

@@ -10,3 +10,15 @@ export function getBarReviews(barID) {
 export function addBarReview(barID, data) {
   return Api.post(`/bars/${barID}/reviews`, data)
 }
+
+export function getReviews() {
+  return Api.get('/reviews')
+}
+
+export function deleteReview(id) {
+  return Api.delete(`/reviews/${id}`)
+}
+
+export function updateReview(id, data) {
+  return Api.patch(`/reviews/${id}`, data)
+}
