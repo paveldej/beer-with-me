@@ -6,13 +6,11 @@ socket.on('connect', () => {
   console.log('Connected as:', socket.id)
 
   socket.emit('joinChat', {
-    barId: '1234',
-    creatorId: '1111',
+    BeerWithMePostId: '1234',
     userId: '1111'
   })
   socket.emit('sendMessage', {
-    barId: '1234',
-    creatorId: '1111',
+    BeerWithMePostId: '1234',
     userId: '1111',
     message: 'Hello everyone!'
   })
