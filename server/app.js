@@ -15,7 +15,7 @@ import  beerWithMe  from './controllers/BeerWithMePostController.js';
 import  ReviewController  from './controllers/ReviewController.js';
 import AuthRouter from "./controllers/AuthController.js";
 import { createServer } from 'http';
-import { initChat } from './Chat.js';
+import { initChat } from './chat.js';
 import globalErrorHandler from "./middleware/ErrorHandler.js"
 
 // Variables
