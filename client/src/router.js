@@ -8,6 +8,7 @@ import BeerWithMe from './views/BeerWithMe.vue'
 import Login from './views/Login.vue'
 import Bars from './views/Bars.vue'
 import users from './views/Users.vue'
+import chat from './views/Chat.vue'
 
 import AdminHome from './views/admin-views/Home.vue'
 
@@ -66,7 +67,14 @@ const routes = [
     name: 'users',
     component: users,
     meta: { requiresAuth: false }
-  }
+  },
+   {
+    path: '/chat',
+    name: 'chat',
+    component: chat,
+    meta: { requiresAuth: false }
+  },
+
 ]
 
 const router = createRouter({
