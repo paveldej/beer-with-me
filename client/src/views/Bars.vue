@@ -1,6 +1,66 @@
+<style scoped>
+  .widget {
+    box-sizing: border-box;
+    width: 100vh;
+    height: 160px;
+    background: rgba(217, 217, 217, 0.58);
+    border: 1px solid white;
+    box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(6px);
+    border-radius: 17px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: flex;
+    user-select: none;
+    font-weight: bolder;
+    color: black;
+    flex-direction: row;
+    gap: 16px;
+    padding: 16px
+  }
+
+  .widget:hover {
+    border: 1px solid black;
+    transform: scale(1.02);
+  }
+
+  .widget:active {
+    transform: scale(0.98);
+  }
+
+  .thumbnail {
+    width: 180px;
+    height: ;
+    border-radius: 16px;
+    object-fit: cover;
+  }
+
+  .bar_title {
+    flex: 1;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+  }
+
+  .bar_description {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+  }
+</style>
 <template>
   <div>
     <b-container fluid>
+      <div class="widget">
+        <img src="../images/thumbnail.png" class="thumbnail" alt="">
+        <div class="bar_description">
+          <h3>Title</h3>
+          <p>Lorem ipsum description</p>
+        </div>
+      </div>
       <h1 class="display-5 fw-bold">Bars</h1>
       <p class="fs-4">Bars</p>
       <b-button class="btn_message" variant="primary" v-on:click="fetchAllBars()">
