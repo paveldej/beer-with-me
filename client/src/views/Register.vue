@@ -11,7 +11,7 @@
     background-repeat: no-repeat;
 }
   .form_container {
-    width: fit-content;
+    width: 400px;
     height: fit-content;
     display: flex;
     flex-direction: column;
