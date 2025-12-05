@@ -50,17 +50,21 @@
 
   }
 
-  .bar_title {
+  .bar-title{
     flex: 1;
     width: 100px;
     height: 100px;
     object-fit: cover;
+    display: flex;
+    flex-direction: row
   }
 
-  .bar_description {
-    width: 100px;
-    height: 100px;
+  .bar-description{
+    max-width: 60vh;
+    max-height: 20vh;
     object-fit: cover;
+    display: flex;
+    flex-direction: row
   }
 </style>
 <template>
@@ -69,22 +73,14 @@
     <h1 class="display-5 fw-bold">Bars</h1>
     <b-form-input v-model="barId" placeholder="BarID goes here" class="input_field"></b-form-input>
       <div class="widget-list">
-        <div class="widget">
+        <div v-for="bar in bars" :key="bar._id" class="widget">
           <img src="../images/thumbnail.png" class="thumbnail" alt="">
-          <div class="bar_description">
-            <h3>Title</h3>
-            <p>Lorem ipsum description</p>
-          </div>
+            <div class="bar-title">{{ bar.name }}</div>
+            <div class="bar-description">{{ bar.address.city }}</div>
+            <div class="bar-description">{{ bar.address.street }}</div>
+            <div class="bar-description">{{ bar.address.house_number }}</div>
         </div>
-      <div class="widget">
-          <img src="../images/thumbnail.png" class="thumbnail" alt="">
-          <div class="bar_description">
-            <h3>Title</h3>
-            <p>Lorem ipsum description</p>
-          </div>
-        </div>
-
-      <b-button class="btn_message" variant="primary" v-on:click="fetchAllBars()">
+     <b-button class="btn_message" variant="primary" v-on:click="fetchAllBars()">
         Get All bars from Server
       </b-button>
       <b-button class="btn_message" variant="primary" v-on:click="removeAllBars()">
@@ -126,23 +122,12 @@ const message = ref('')
 const barId = ref('')
 const hide = ref(false)
 const deletePath = ref('')
-// hardcoded value, should be removed later
-const barInfo = ref({
-  name: 'some new bar',
-  longitude: 10.4640,
-  latitude: 30.4949,
-  address: {
-    street: 'La Rambla',
-    city: 'paris',
-    house_number: '4',
-    zip_code: '30953'
-  }
-})
+const bars = ref([])
 
 const fetchAllBars = () => {
   getAllBars()
     .then((response) => {
-      message.value = JSON.stringify(response, null, 2)
+      bars.value = response
       console.log(response)
     })
     .catch((error) => {
