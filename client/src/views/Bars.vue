@@ -1,7 +1,18 @@
 <style scoped>
+
+  .widget-list{
+  max-height: 80vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 30px;
+}
   .widget {
     box-sizing: border-box;
     width: 100vh;
+    max-width: 100%;
+    min-width: 80%;
     height: 160px;
     background: rgba(217, 217, 217, 0.58);
     border: 1px solid white;
@@ -23,7 +34,6 @@
   }
 
   .widget:hover {
-    border: 1px solid black;
     transform: scale(1.02);
   }
 
@@ -32,10 +42,12 @@
   }
 
   .thumbnail {
-    width: 180px;
-    height: ;
+    max-width: 40%;
+    min-width: 20%;
+    height: 130px;
     border-radius: 16px;
     object-fit: cover;
+
   }
 
   .bar_title {
@@ -52,17 +64,26 @@
   }
 </style>
 <template>
+
   <div>
-    <b-container fluid>
-      <div class="widget">
-        <img src="../images/thumbnail.png" class="thumbnail" alt="">
-        <div class="bar_description">
-          <h3>Title</h3>
-          <p>Lorem ipsum description</p>
+    <h1 class="display-5 fw-bold">Bars</h1>
+    <b-form-input v-model="barId" placeholder="BarID goes here" class="input_field"></b-form-input>
+      <div class="widget-list">
+        <div class="widget">
+          <img src="../images/thumbnail.png" class="thumbnail" alt="">
+          <div class="bar_description">
+            <h3>Title</h3>
+            <p>Lorem ipsum description</p>
+          </div>
         </div>
-      </div>
-      <h1 class="display-5 fw-bold">Bars</h1>
-      <p class="fs-4">Bars</p>
+      <div class="widget">
+          <img src="../images/thumbnail.png" class="thumbnail" alt="">
+          <div class="bar_description">
+            <h3>Title</h3>
+            <p>Lorem ipsum description</p>
+          </div>
+        </div>
+
       <b-button class="btn_message" variant="primary" v-on:click="fetchAllBars()">
         Get All bars from Server
       </b-button>
@@ -82,12 +103,11 @@
         edit bar info
       </b-button>
 
-      <b-form-input v-model="barId" placeholder="BarID goes here" class="input_field"></b-form-input>
       <p class="col-xl-9">
         Message from the server:<br />
         <pre>{{ message }}</pre>
       </p>
-    </b-container>
+    </div>
   </div>
 </template>
 
