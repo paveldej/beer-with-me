@@ -38,7 +38,7 @@ import { useAuthStore } from '@/stores/AuthStore'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 
-import hamburgerIcon from '@/assets/hamburger.png'
+import hamburgerIcon from '@/images/hamburger.png'
 
 const router = useRouter()
 const AuthStore = useAuthStore()
