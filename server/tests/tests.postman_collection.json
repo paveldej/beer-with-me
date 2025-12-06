@@ -1,11 +1,11 @@
 {
 	"info": {
-		"_postman_id": "d7121d64-3ec6-4add-a4a0-ffdba597c57a",
+		"_postman_id": "5f471014-5386-48c5-8b9e-74be5e7ea726",
 		"name": "tests",
 		"description": "### Welcome to Postman! This is your first collection.\n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests  \n• Test your API in real-world scenarios  \n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "49974504",
-		"_collection_link": "https://dejkoskip-9624995.postman.co/workspace/Pavel-Dejkoski's-Workspace~ad3505ee-0756-4ead-846a-06653ce75240/collection/49974504-d7121d64-3ec6-4add-a4a0-ffdba597c57a?action=share&source=collection_link&creator=49974504"
+		"_exporter_id": "49973359",
+		"_collection_link": "https://filqwerty987-9541122.postman.co/workspace/d0625672-a64d-44ef-8ca6-d3ae8aea4a91/collection/49973359-5f471014-5386-48c5-8b9e-74be5e7ea726?action=share&source=collection_link&creator=49973359"
 	},
 	"item": [
 		{
@@ -600,10 +600,6 @@
 			"request": {
 				"method": "GET",
 				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": " {\n            \"bar_id\": \"1234\",\n            \"creator_id\": \"123455\",\n            \"description\": \"Lorem ipsum\",\n            \"subscribers\": [\"1122\", \"1123\", \"1120\"]\n        }"
-				},
 				"url": {
 					"raw": "http://localhost:3001/api/v1.0/users",
 					"protocol": "http",
@@ -648,10 +644,6 @@
 			"request": {
 				"method": "GET",
 				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": " {\n            \"bar_id\": \"1234\",\n            \"creator_id\": \"123455\",\n            \"description\": \"Lorem ipsum\",\n            \"subscribers\": [\"1122\", \"1123\", \"1120\"]\n        }"
-				},
 				"url": {
 					"raw": "http://localhost:3001/users",
 					"protocol": "http",
@@ -698,10 +690,6 @@
 			"request": {
 				"method": "GET",
 				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": " {\n            \"bar_id\": \"1234\",\n            \"creator_id\": \"123455\",\n            \"description\": \"Lorem ipsum\",\n            \"subscribers\": [\"1122\", \"1123\", \"1120\"]\n        }"
-				},
 				"url": {
 					"raw": "http://localhost:3001/bar/users",
 					"protocol": "http",
@@ -1448,8 +1436,10 @@
 					"script": {
 						"exec": [
 							"let bar = {",
-							"    longitude: 11.2,",
-							"    latitude: 56.7,",
+							"    location: {",
+							"        type: \"Point\",",
+							"        coordinates: [11.2, 56.7] ",
+							"    },",
 							"    name: \"Best Bar\"",
 							"};",
 							"pm.request.body.raw = JSON.stringify(bar); "
@@ -1513,8 +1503,10 @@
 					"script": {
 						"exec": [
 							"let bar = {",
-							"    longitude: 11.2,",
-							"    latitude: 56.7,",
+							"    location: {",
+							"        type: \"Point\",",
+							"        coordinates: [11.2, 56.7]",
+							"    },",
 							"    name: \"Best Bar\",",
 							"    address: {",
 							"        street: \"Andra Langgatan\",",
@@ -1539,8 +1531,9 @@
 							"pm.environment.set(\"barID\", (barID));\r",
 							"pm.test(\"Bar created successfully\", function () {\r",
 							"    pm.expect(response.name).to.eql(\"Best Bar\");\r",
-							"    pm.expect(response.longitude).to.eql(11.2);\r",
-							"    pm.expect(response.latitude).to.eql(56.7);\r",
+							"    pm.expect(response.location.type).to.eql(\"Point\");\r",
+							"    pm.expect(response.location.coordinates[0]).to.eql(11.2);\r",
+							"    pm.expect(response.location.coordinates[1]).to.eql(56.7);\r",
 							"    pm.expect(response.address.street).to.eql(\"Andra Langgatan\");\r",
 							"    pm.expect(response.address.city).to.eql(\"Gothenburg\");\r",
 							"    pm.expect(response.address.house_number).to.eql(\"12\");\r",
@@ -1591,8 +1584,10 @@
 					"script": {
 						"exec": [
 							"let bar = {",
-							"    longitude: 11.2,",
-							"    latitude: 56.7,",
+							"    location: {",
+							"        type: \"Point\",",
+							"        coordinates: [11.2, 56.7]",
+							"    },",
 							"    name: \"Best Bar\",",
 							"    address: {",
 							"        street: \"Andra Langgatan\",",
@@ -2011,8 +2006,10 @@
 					"script": {
 						"exec": [
 							"let bar = {\r",
-							"    longitude: 11.5,\r",
-							"    latitude: 56.9,\r",
+							"    location: {\r",
+							"        type: \"Point\",\r",
+							"        coordinates: [11.2, 56.7]\r",
+							"    },\r",
 							"    name: \"Best Barrrr\",\r",
 							"    address: {\r",
 							"        street: \"Andraaaa Langgatan\",\r",
@@ -2039,8 +2036,9 @@
 							"    pm.expect(response.address.city).to.eql(\"Gothenburggggg\");\r",
 							"    pm.expect(response.address.house_number).to.eql(\"21\");\r",
 							"    pm.expect(response.address.zip_code).to.eql(\"2033\");\r",
-							"    pm.expect(response.longitude).to.eql(11.5);\r",
-							"    pm.expect(response.latitude).to.eql(56.9);\r",
+							"    pm.expect(response.location.coordinates[0]).to.eql(11.2);\r",
+							"    pm.expect(response.location.coordinates[1]).to.eql(56.7);\r",
+							"    pm.expect(response.location.type).to.eql(\"Point\");\r",
 							"})"
 						],
 						"type": "text/javascript",
@@ -2086,8 +2084,10 @@
 					"script": {
 						"exec": [
 							"let bar = {\r",
-							"    longitude: 11.5,\r",
-							"    latitude: 56.9,\r",
+							"    location: {\r",
+							"        type: \"Point\",\r",
+							"        coordinates: [11.2, 56.7]\r",
+							"    },\r",
 							"    name: \"Best Barrrr\",\r",
 							"    address: {\r",
 							"        street: \"Andraaaa Langgatan\",\r",
@@ -2325,8 +2325,10 @@
 					"script": {
 						"exec": [
 							"let bar = {",
-							"    longitude: 11.2,",
-							"    latitude: 56.7,",
+							"    location: {",
+							"        type: \"Point\",",
+							"        coordinates: [11.2, 56.7]",
+							"    },",
 							"    name: \"Best Bar\",",
 							"    address: {",
 							"        street: \"Andra Langgatan\",",
@@ -2351,8 +2353,9 @@
 							"pm.environment.set(\"barID\", (barID));\r",
 							"pm.test(\"Bar created successfully\", function () {\r",
 							"    pm.expect(response.name).to.eql(\"Best Bar\");\r",
-							"    pm.expect(response.longitude).to.eql(11.2);\r",
-							"    pm.expect(response.latitude).to.eql(56.7);\r",
+							"    pm.expect(response.location.coordinates[0]).to.eql(11.2);\r",
+							"    pm.expect(response.location.coordinates[1]).to.eql(56.7);\r",
+							"    pm.expect(response.location.type).to.eql(\"Point\");\r",
 							"    pm.expect(response.address.street).to.eql(\"Andra Langgatan\");\r",
 							"    pm.expect(response.address.city).to.eql(\"Gothenburg\");\r",
 							"    pm.expect(response.address.house_number).to.eql(\"12\");\r",
@@ -4202,7 +4205,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3000/api/v1.0/users/62323324343/reviews/{{reviewID}}",
+					"raw": "http://localhost:3001/api/v1.0/users/1234222/reviews/{{reviewID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
