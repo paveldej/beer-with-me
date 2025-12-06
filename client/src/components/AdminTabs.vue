@@ -1,6 +1,6 @@
 <template>
   <div>
-    <BTabs content-class="mt-3">
+    <BTabs pills justified content-class="mt-3">
       <BTab title="bars" active>
         <BarTableAdmin />
       </BTab>
@@ -24,6 +24,9 @@ import ReviewsTableAdmin from './ReviewsTableAdmin.vue'
 import PostTableAdmin from './PostTableAdmin.vue'
 </script>
 
-<style>
-
+<style scoped>
+.tabs-admin {
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
 </style>
