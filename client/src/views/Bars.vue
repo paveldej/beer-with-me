@@ -66,14 +66,89 @@
     display: flex;
     flex-direction: row
   }
+
+  .input_container {
+    max-width: 30%;
+    min-width: 250px;
+    height: fit-content;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0 auto;
+  }
+
+  .input_field {
+    width: auto;
+    height: 40px;
+    padding: 0 0 0 40px;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid #e5e5e5;
+    filter: drop-shadow(0px 1px 0px #efefef)
+      drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
+    transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+  }
+
+  .input_field:focus {
+    border:1px solid transparent;
+    box-shadow: 0px 0px 0px 2px #242424;
+    background-color: transparent;
+  }
+
+  .filter_button {
+    max-width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid #e5e5e5;
+    filter: drop-shadow(0px 1px 0px #efefef)
+      drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
+    transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+    flex-shrink: 0;
+    position: absolute;
+    left: 16px;
+  }
+
+  .options_bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 80%;
+    padding: 16px;
+  }
+
+  .icon {
+    width: 20px;
+    position: absolute;
+    z-index: 99;
+    left: 12px;
+    bottom: 9px;
+  }
+
 </style>
 <template>
 
   <div>
     <h1 class="display-5 fw-bold">Bars</h1>
-    <b-form-input v-model="barId" placeholder="BarID goes here" class="input_field"></b-form-input>
+    <div class="options_bar">
+      <div class="input_container">
+        <img src="../images/search.svg" class="icon">
+        <b-form-input v-model="barId" placeholder="Search for a bar here" class="input_field"></b-form-input>
+      </div>
+      <button class="filter_button" :pressed="false" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+      <img src="../images/filter.svg" class="icon">
+      </button>
+    </div>
+      <div class="collapse" id="collapseExample">
+        <div class="card card-body">
+          <label for="customRange1" class="form-label">Distance</label>
+          <input type="range" class="form-range" id="customRange1">
+        </div>
+      </div>
       <div class="widget-list">
-        <div v-for="bar in bars" :key="bar._id" class="widget">
+        <div v-for="bar in bars" :key="bar._id" class="widget" @click="goToBarPage(bar._id)">
           <img src="../images/thumbnail.png" class="thumbnail" alt="">
             <div class="bar-title">{{ bar.name }}</div>
             <div class="bar-description">{{ bar.address.city }}</div>
@@ -83,31 +158,13 @@
      <b-button class="btn_message" variant="primary" v-on:click="fetchAllBars()">
         Get All bars from Server
       </b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="removeAllBars()">
-        Delete all bars from Server
-      </b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="fetchBarById(barId)">
-        Get a bar by Id from Server
-      </b-button>
-      <b-button class="btn_message" variant="primary" v-show=hide v-on:click="removeBarById(barId,deletePath)">
-        Delete a bar by Id from Server
-      </b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="addBar(barInfo)">
-        add bar
-      </b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="editBar(barId, barInfo)">
-        edit bar info
-      </b-button>
-
-      <p class="col-xl-9">
-        Message from the server:<br />
-        <pre>{{ message }}</pre>
-      </p>
     </div>
   </div>
 </template>
 
 <script setup>
+import 'bootstrap/dist/js/bootstrap.bundle.min.js'
+import { useRouter } from 'vue-router'
 import { ref } from 'vue'
 import {
   getBarById,
@@ -123,6 +180,12 @@ const barId = ref('')
 const hide = ref(false)
 const deletePath = ref('')
 const bars = ref([])
+const router = useRouter()
+
+const goToBarPage = (barID) => {
+  router.push({ url: `bars/${barID}` })
+  console.log(barID)
+}
 
 const fetchAllBars = () => {
   getAllBars()
