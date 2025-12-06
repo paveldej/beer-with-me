@@ -1,9 +1,5 @@
 <template>
   <div class="home-page">
-    <div class="home-left-text">
-      <h1 v-if="isAuthenticated">Welcome to BeerWithMe, {{ displayName }}!</h1>
-      <h1 v-else>Welcome to BeerWithMe!</h1>
-    </div>
     <div class="home-cards">
       <div class="block-bars">
         <BCard
@@ -13,30 +9,51 @@
           img-top
           tag="article"
           style="max-width: 20rem"
+          class="bar-card"
         >
           <BCardText>
             Find new locations and reviews of others and leave your own feedback
             on visited place
           </BCardText>
-          <BButton href="/bars" variant="primary">View Bars</BButton>
+          <BButton href="/bars" variant="primary" class="card-button"
+            >View Bars</BButton
+          >
         </BCard>
 
-        <div class="block-bars-right">
-          <h2>Nearly x amount of bar locations across Sweden</h2>
+        <div class="nearest-bars">
+          <div class="welcome-text">
+            <h1 v-if="isAuthenticated">
+              Welcome to BeerWithMe, {{ displayName }}!
+            </h1>
+            <h1 v-else>Welcome to BeerWithMe!</h1>
+          </div>
           <div>
+            <h4>Nearest bars to you:</h4>
             <BSpinner v-if="loading" label="Spinning" class="mx-1" />
 
             <div class="bar-list-container" v-else-if="closestBars.length">
-              <div v-for="bar in closestBars" :key="bar._id" class="bar-card">
-                <div class="bar-info">
-                  <h4>{{ bar.name }}</h4>
-                  <p class="address">
-                    {{ bar.address.street }} {{ bar.address.house_number }},
-                    {{ bar.address.city }}
-                  </p>
+              <div
+                v-for="bar in closestBars"
+                :key="bar._id"
+                class="bar-list-item"
+              >
+                <div class="bar-list-item-left">
+                  <div class="bar-info">
+                    <h4>{{ bar.name }}</h4>
+                    <p class="address">
+                      {{ bar.address.street }} {{ bar.address.house_number }},
+                      {{ bar.address.city }}
+                    </p>
+                  </div>
                 </div>
-                <div class="bar-distance">
-                  <strong>{{ bar.distance.toFixed(1) }} km</strong>
+                <div class="bar-list-item-right">
+                  <div class="bar-distance">
+                    <strong>{{ bar.distance.toFixed(1) }} km</strong>
+                  </div>
+                  <div class="bar-ref">
+                    <!-- TODO: add a reference to specific bar page -->
+                    <b-button href="" class="list-button"> View bar </b-button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -54,11 +71,14 @@
           img-top
           tag="article"
           style="max-width: 20rem"
+          class="posts-card"
         >
           <BCardText>
             Create or subscribe to "Beer with me" post and find new friends
           </BCardText>
-          <BButton href="/beer-with-me" variant="primary">Go to Posts</BButton>
+          <BButton href="/beer-with-me" variant="primary" class="card-button"
+            >Go to Posts</BButton
+          >
         </BCard>
       </div>
     </div>
@@ -143,8 +163,9 @@ onMounted(() => {
 <style scoped>
 .home-page {
   display: flex;
-  justify-content: left;
+  justify-content: center;
   flex-direction: column;
+  margin-top: 80px;
 }
 
 .home-cards {
@@ -154,20 +175,79 @@ onMounted(() => {
   margin-left: 10%;
 }
 
+.bar-card,
+.posts-card {
+  color: #b4befe;
+  background-color: rgba(0, 0, 0, 0.6);
+  border: none;
+}
+
+.card-button {
+  color: #B4BEFE;
+  background-color: #202030;
+  border: none;
+}
+
+.card-button:hover {
+  color: #202030;
+  background-color: #B4BEFE;
+  border: none;
+}
+
+/*
+    horisontal block of bar card + nearest bars list
+*/
 .block-bars {
   display: flex;
   flex-direction: row;
+  margin-bottom: 40px;
 }
 
-.block-bars-right {
+.nearest-bars {
+  width: 100%;
   display: flex;
   flex-direction: column;
+  margin-left: 10%;
+  margin-right: 10%;
+  margin-top: 10%;
+  gap: 10%;
 }
 
 .bar-list-container {
   height: 300px;
+  width: 100%;
   overflow-y: auto;
-  border: 1px solid #eee;
+  border: 2px solid #b4befe;
   margin-top: 10px;
+  border-radius: 10px;
+  background-color: rgba(0, 0, 0, 0.3);
 }
+
+.bar-list-item {
+  display: flex;
+  flex-direction: row;
+  margin: 10px;
+  border-top-width: 2px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bar-list-item-right {
+  margin-bottom: 10px;
+}
+
+.list-button {
+  color: #B4BEFE;
+  background-color: #202030;
+  border: none;
+}
+
+.list-button:hover {
+  color: #202030;
+  background-color: #B4BEFE;
+  border: none;
+}
+/*
+    horisontal block of post card + something else(not yet defined)
+*/
 </style>
