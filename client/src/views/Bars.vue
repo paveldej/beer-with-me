@@ -1,12 +1,14 @@
 <style scoped>
-
+  body {
+    padding: 40px;
+  }
   .widget-list{
   max-height: 80vh;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 30px;
+  padding: 15px;
 }
   .widget {
     box-sizing: border-box;
@@ -76,18 +78,20 @@
     flex-direction: column;
     gap: 5px;
     margin: 0 auto;
+    flex: 1;
   }
 
   .input_field {
-    width: auto;
+    width: 100%;
     height: 40px;
     padding: 0 0 0 40px;
-    border-radius: 10px;
+    border-radius: 20px;
     outline: none;
     border: 1px solid #e5e5e5;
     filter: drop-shadow(0px 1px 0px #efefef)
       drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
     transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+    justify-content: center;
   }
 
   .input_field:focus {
@@ -98,6 +102,7 @@
 
   .filter_button {
     max-width: 40px;
+    width: 40px;
     height: 40px;
     border-radius: 10px;
     outline: none;
@@ -105,21 +110,23 @@
     filter: drop-shadow(0px 1px 0px #efefef)
       drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
     transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
-    flex-shrink: 0;
     position: absolute;
-    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
   }
 
   .options_bar {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 12px;
     width: 80%;
     padding: 16px;
+    position: relative;
+    margin: 0 auto;
+    justify-content: flex-start;
   }
 
-  .icon {
+  .input_icon {
     width: 20px;
     position: absolute;
     z-index: 99;
@@ -127,24 +134,42 @@
     bottom: 9px;
   }
 
+  .button_icon {
+    width: 20px;
+    max-width: 40px;
+    z-index: 99;
+    left: 12px;
+    bottom: 9px;
+
+  }
+
+  .filter_options_box {
+    max-height: 80vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
 </style>
 <template>
 
-  <div>
+  <body>
     <h1 class="display-5 fw-bold">Bars</h1>
     <div class="options_bar">
       <div class="input_container">
-        <img src="../images/search.svg" class="icon">
+        <img src="../images/search.svg" class="input_icon">
         <b-form-input v-model="barId" placeholder="Search for a bar here" class="input_field"></b-form-input>
       </div>
       <button class="filter_button" :pressed="false" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
-      <img src="../images/filter.svg" class="icon">
+      <img src="../images/filter.svg" class="button_icon">
       </button>
     </div>
       <div class="collapse" id="collapseExample">
         <div class="card card-body">
           <label for="customRange1" class="form-label">Distance</label>
-          <input type="range" class="form-range" id="customRange1">
+          <input type="range" class="form-range" id="distanceRange" v-model="distance" min="0" max="100">
+          <div id="rangeValue" class="mt-2">{{ distance }} km</div>
         </div>
       </div>
       <div class="widget-list">
@@ -155,30 +180,21 @@
             <div class="bar-description">{{ bar.address.street }}</div>
             <div class="bar-description">{{ bar.address.house_number }}</div>
         </div>
-     <b-button class="btn_message" variant="primary" v-on:click="fetchAllBars()">
-        Get All bars from Server
-      </b-button>
-    </div>
-  </div>
+     </div>
+  </body>
 </template>
 
 <script setup>
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import { useRouter } from 'vue-router'
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import {
-  getBarById,
-  getAllBars,
-  deleteAllBars,
-  deleteBarById,
-  postBar,
-  putBar
+  getAllBars
 } from '@/services/barService'
 
+const distance = ref(50)
 const message = ref('')
 const barId = ref('')
-const hide = ref(false)
-const deletePath = ref('')
 const bars = ref([])
 const router = useRouter()
 
@@ -197,68 +213,12 @@ const fetchAllBars = () => {
       message.value = error.message
     })
 }
-const CreateDeleteButton = (links) => {
-  hide.value = true
-  deletePath.value = links.delete.href
-  console.log(deletePath.value)
-}
 
-const fetchBarById = (barId) => {
-  getBarById(barId)
-    .then((response) => {
-      message.value = JSON.stringify(response, null, 2)
-      console.log(response)
-      CreateDeleteButton(response._links)
-    })
-    .catch((error) => {
-      message.value = error.message
-    })
-}
-
-const removeAllBars = () => {
-  deleteAllBars()
-    .then((response) => {
-      message.value = JSON.stringify(response, null, 2)
-      console.log(response)
-    })
-    .catch((error) => {
-      message.value = error.message
-    })
-}
-
-const removeBarById = (barId, path) => {
-  deleteBarById(barId, path)
-    .then((response) => {
-      message.value = JSON.stringify(response, null, 2)
-      hide.value = false
-    })
-    .catch((error) => {
-      message.value = error.message
-    })
-}
-
-const addBar = (barInfo) => {
-  postBar(barInfo)
-    .then((response) => {
-      message.value = JSON.stringify(response, null, 2)
-      console.log(response)
-    })
-    .catch((error) => {
-      message.value = error.message
-    })
-}
-
-const editBar = (barId, barInfo) => {
-  putBar(barId, barInfo)
-    .then((response) => {
-      message.value = JSON.stringify(response, null, 2)
-      console.log(`bar ${barId} was edited`)
-      console.log(response)
-    })
-    .catch((error) => {
-      message.value = error.message
-    })
-}
+// loads all bars upon page
+// TODO: use pagination and only load in the first 10 or so
+onMounted(() => {
+  fetchAllBars()
+})
 </script>
 
 <style></style>
