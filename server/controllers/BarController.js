@@ -44,10 +44,17 @@ router.put('/:id', authenticate, async (req, res, next) => {
     }
 });
 
-// Get all Bars
+// Get all Bars by name (all if no name is given)
 router.get('/', async (req, res, next) => {
     try {
-        const bars = await Bar.find();
+        let bars;
+        const name = req.query.name;
+        if (name) {
+            // the options 'i' means that its case insensitive
+            bars = await Bar.find({name : { $regex: name , $options: 'i'} });
+        } else {
+            bars = await Bar.find()
+        } 
         res.status(200).json(bars);
     } catch (error) {
         return next(error);

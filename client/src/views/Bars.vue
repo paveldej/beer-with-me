@@ -136,11 +136,6 @@
 
   .button_icon {
     width: 20px;
-    max-width: 40px;
-    z-index: 99;
-    left: 12px;
-    bottom: 9px;
-
   }
 
   .filter_options_box {
@@ -159,7 +154,7 @@
     <div class="options_bar">
       <div class="input_container">
         <img src="../images/search.svg" class="input_icon">
-        <b-form-input v-model="barId" placeholder="Search for a bar here" class="input_field"></b-form-input>
+        <b-form-input v-model="searchTerm" placeholder="Search for a bar here" class="input_field"></b-form-input>
       </div>
       <button class="filter_button" :pressed="false" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
       <img src="../images/filter.svg" class="button_icon">
@@ -187,14 +182,15 @@
 <script setup>
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import { useRouter } from 'vue-router'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import {
-  getAllBars
+  getAllBars,
+  getBarsWithName
 } from '@/services/barService'
 
+const searchTerm = ref('')
 const distance = ref(50)
 const message = ref('')
-const barId = ref('')
 const bars = ref([])
 const router = useRouter()
 
@@ -214,10 +210,29 @@ const fetchAllBars = () => {
     })
 }
 
+const fetchBarsByName = (name) => {
+  getBarsWithName(name)
+    .then((response) => {
+      bars.value = response
+      console.log(response)
+    })
+    .catch((error) => {
+      message.value = error.message
+    })
+}
 // loads all bars upon page
 // TODO: use pagination and only load in the first 10 or so
 onMounted(() => {
   fetchAllBars()
+})
+
+// watches input to the input field, queries backend each time for all bars with a given name
+watch(searchTerm, async (newSearch) => {
+  try {
+    bars.value = await fetchBarsByName(newSearch)
+  } catch (err) {
+    console.error(err)
+  }
 })
 </script>
 

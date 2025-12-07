@@ -9,12 +9,22 @@ export const getAllBars = () => Api.get('/bars')
     throw err
   })
 
+export const getBarsWithName = (name) =>
+  Api.get('/bars', { params: { name } })
+    .then((res) => {
+      return res.data
+    })
+    .catch((err) => {
+      console.log(err, `failed to fetch bar with name: ${name}`)
+      throw err
+    })
+
 export const getBarById = (id) => Api.get(`/bars/${id}`)
   .then((res) => {
     return res.data
   })
   .catch((err) => {
-    console.log(err, `Failed to fetch bar with id: ${id}`)
+    console.log(err, `failed to fetch bar with id: ${id}`)
     throw err
   })
 
