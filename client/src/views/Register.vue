@@ -54,7 +54,7 @@
     margin: 0;
     font-size: 1.25rem;
     font-weight: 700;
-    color: #212121;
+    color: #202030;
   }
 
   .subtitle {
@@ -110,10 +110,10 @@
     width: 100%;
     height: 40px;
     border: 0;
-    background: #115DFC;
+    background: #202030;
     border-radius: 7px;
     outline: none;
-    color: #ffffff;
+    color: #B4BEFE;
     cursor: pointer;
   }
 
@@ -124,13 +124,13 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #ffffff;
+    background: #F38BA8;
     border-radius: 7px;
     outline: none;
-    color: #242424;
-    border: 1px solid #e5e5e5;
-    filter: drop-shadow(0px 1px 0px #efefef)
-      drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
+    color: #202030;
+    border: none;
+    filter: drop-shadow(0px 1px 0px #F38BA8)
+      drop-shadow(0px 1px 0.5px rgba(0, 0, 0, 0.5));
     cursor: pointer;
   }
 

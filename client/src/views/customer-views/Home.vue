@@ -15,7 +15,7 @@
             Find new locations and reviews of others and leave your own feedback
             on visited place
           </BCardText>
-          <BButton href="/bars" variant="primary" class="card-button"
+          <BButton v-on:click="handleBarsRouter()" variant="primary" class="card-button"
             >View Bars</BButton
           >
         </BCard>
@@ -76,7 +76,7 @@
           <BCardText>
             Create or subscribe to "Beer with me" post and find new friends
           </BCardText>
-          <BButton href="/beer-with-me" variant="primary" class="card-button"
+          <BButton v-on:click="handlePostsRouter()" variant="primary" class="card-button"
             >Go to Posts</BButton
           >
         </BCard>
@@ -90,9 +90,11 @@ import { useAuthStore } from '@/stores/AuthStore'
 import { storeToRefs } from 'pinia'
 import { computed, ref, onMounted } from 'vue'
 import { getClosestBars } from '@/services/barService'
+import { useRouter } from 'vue-router'
 
 const AuthStore = useAuthStore()
 const { isAuthenticated, user } = storeToRefs(AuthStore)
+const router = useRouter()
 
 const closestBars = ref([])
 
@@ -158,6 +160,14 @@ onMounted(() => {
     )
   }
 })
+
+const handleBarsRouter = () => {
+  router.push({ name: 'bars' })
+}
+
+const handlePostsRouter = () => {
+  router.push({ name: 'BeerWithMe' })
+}
 </script>
 
 <style scoped>
