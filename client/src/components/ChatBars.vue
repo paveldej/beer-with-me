@@ -1,5 +1,5 @@
 <template>
-  <div class="chat-float">
+  <div class="chat-float" v-if="chats.length > 0">
     <BCard class="chat-wrapper shadow-sm" :class="{ minimized: isMinimized, closed: isClosed }">
       <!-- Header -->
       <BCardHeader class="header d-flex justify-content-between align-items-center bg-dark text-white">
@@ -10,9 +10,6 @@
         </div>
         <BButton variant="secondary" class="minimize-btn" @click="toggleMinimize">
           -
-        </BButton>
-        <BButton variant="secondary" class="exit-btn" @click="toggleExit">
-          x
         </BButton>
       </BCardHeader>
 
@@ -168,10 +165,6 @@ async function refreshChatsList() {
 
   chats.value = await retrieveChats()
 }
-function toggleExit() {
-  isClosed.value = !isClosed.value
-}
-
 async function retrieveChats() {
   const arr = []
   for (const post of filteredPosts.value) {
