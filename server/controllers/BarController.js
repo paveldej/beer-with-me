@@ -50,7 +50,7 @@ router.get('/', async (req, res, next) => {
         let bars;
         let query = {};
         const name = req.query.name;
-        const distance = parseInt(req.query.distance);
+        const distance = parseInt(req.query.distance)*1000;
         const latitude = parseFloat(req.query.lat)
         const longitude = parseFloat(req.query.lng)
 

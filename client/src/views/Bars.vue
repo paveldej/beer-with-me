@@ -163,8 +163,8 @@
       <div class="collapse" id="collapseExample">
         <div class="card card-body">
           <label for="customRange1" class="form-label">Distance</label>
-          <input type="range" class="form-range" id="distanceRange" v-model="distance" min="0" max="100">
-          <div id="rangeValue" class="mt-2">{{ distance }} km</div>
+          <input type="range" class="form-range" id="distanceRange" v-model="distance" min="1" max="50">
+          <div id="rangeValue" class="mt-2"><{{ distance }} km</div>
         </div>
       </div>
       <div class="widget-list">
@@ -190,7 +190,7 @@ import {
 } from '@/services/barService'
 
 const searchTerm = ref('')
-const distance = ref(50)
+const distance = ref(10)
 // coordinates fall back to central Gothenburg
 const clientLongitude = ref(57.700436)
 const clientLatitude = ref(11.973252)
