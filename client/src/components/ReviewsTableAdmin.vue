@@ -3,19 +3,19 @@
     <Alert :message="message" :variant="'info'" @close="message = ''" />
 
     <b-container fluid>
-      <div>
-        <b-button @click="openAddModal"> + Add New Review </b-button>
+      <div class="interaction-elements">
+        <button @click="openAddModal" class="button-add"> + Add New Review </button>
       </div>
 
       <!-- table with actions -->
-      <BTable striped hover responsive :items="reviewItems" :fields="tableFields">
+      <BTable striped hover responsive :items="reviewItems" :fields="tableFields" class="table-reviews">
         <!-- custom content for 'actions' cell -->
         <template #cell(actions)="{ item }">
-          <div>
-            <b-button size="sm" @click="openEditModal(item)"> Edit Description </b-button>
-            <b-button size="sm" @click="handleDeleteById(item._id)">
+          <div class="action-cell">
+            <button @click="openEditModal(item)" class="button-edit"> Edit Description </button>
+            <button @click="handleDeleteById(item._id)" class="button-delete">
               Delete
-            </b-button>
+            </button>
           </div>
         </template>
       </BTable>
@@ -197,4 +197,71 @@ const handleDeleteById = (id) => {
 }
 </script>
 
-<style></style>
+<style scoped>
+:deep(.table-reviews) {
+  border-radius: 10px;
+  background-color: transparent;
+}
+
+:deep(.table-reviews th),
+:deep(.table-reviews td) {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  color: #B4BEFE !important;
+}
+
+:deep(.table-reviews tbody tr:hover td) {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  color: #B4BEFE !important;
+}
+
+.interaction-elements {
+  display: flex;
+  flex-direction: row;
+  justify-content: right;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.button-add,
+.button-edit,
+.button-delete {
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+}
+
+.button-add {
+  background-color: #34eb40;
+  color: #202030;
+}
+
+.button-add:hover {
+  background-color: #2bbd35;
+  color: #202030;
+}
+
+.button-delete {
+  background-color: #eb1a1a;
+}
+
+.button-delete:hover {
+  background-color: #b51212;
+}
+
+.button-edit {
+  background-color: #356df0;
+  padding: 2px 5px;
+}
+
+.button-edit:hover {
+  background-color: #2a56bd;
+}
+
+.action-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+</style>
