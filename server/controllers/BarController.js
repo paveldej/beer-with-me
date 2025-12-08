@@ -44,15 +44,18 @@ router.put('/:id', authenticate, async (req, res, next) => {
     }
 });
 
-// Get all Bars by name, and distance (all if no name is given)
+// Get all Bars with pagination and filtering by name, and distance 
 router.get('/', async (req, res, next) => {
     try {
         let bars;
         let query = {};
         const name = req.query.name;
-        const distance = parseInt(req.query.distance)*1000;
-        const latitude = parseFloat(req.query.lat)
-        const longitude = parseFloat(req.query.lng)
+        const page = parseInt(req.query.page) || 1; // default 1 pages
+        const limit = parseInt(req.query.limit) || 10; // defaut 10 per page
+        const skip = (page - 1) * limit;
+        const distance = parseInt(req.query.distance) * 1000;
+        const latitude = parseFloat(req.query.lat);
+        const longitude = parseFloat(req.query.lng);
 
         if (name) {
             // the options 'i' means that its case insensitive
@@ -73,10 +76,17 @@ router.get('/', async (req, res, next) => {
                         distanceMultiplier: 0.001
                     }
                 },
-                { $match: query}
+                { $match: query },
+                { $sort : { distance : 1} },
+                { $skip: skip },
+                { $limit: limit }
             ]);
         } else {
-            bars = await Bar.find(query)
+            bars =  await Bar.aggregate([
+                { $match: query },
+                { $skip: skip },
+                { $limit: limit }
+            ])
         } 
         res.status(200).json(bars);
     } catch (error) {

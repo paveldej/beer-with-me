@@ -17,7 +17,6 @@
     min-width: 80%;
     height: 160px;
     background: rgba(217, 217, 217, 0.58);
-    border: 1px solid white;
     box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
     backdrop-filter: blur(6px);
     border-radius: 17px;
@@ -28,7 +27,6 @@
     align-items: center;
     justify-content: flex;
     user-select: none;
-    font-weight: bolder;
     color: black;
     flex-direction: row;
     gap: 16px;
@@ -58,7 +56,8 @@
     height: 100px;
     object-fit: cover;
     display: flex;
-    flex-direction: row
+    flex-direction: row;
+    font-weight: bolder;
   }
 
   .bar-description{
@@ -146,6 +145,19 @@
     gap: 10px;
   }
 
+  .pagination_bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 80%;
+    padding: 16px;
+    position: relativee;
+
+    justify-content: center;
+    margin: 0 auto;
+    flex: 1;
+  }
+
 </style>
 <template>
 
@@ -164,7 +176,7 @@
         <div class="card card-body">
           <label for="customRange1" class="form-label">Distance</label>
           <input type="range" class="form-range" id="distanceRange" v-model="distance" min="1" max="50">
-          <div id="rangeValue" class="mt-2"><{{ distance }} km</div>
+          <div id="rangeValue" class="mt-2">{{ distance }} km</div>
         </div>
       </div>
       <div class="widget-list">
@@ -175,7 +187,16 @@
             <div class="bar-description">{{ bar.address.street }}</div>
             <div class="bar-description">{{ bar.address.house_number }}</div>
         </div>
-     </div>
+      </div>
+      <br>
+      <div class="pagination_bar">
+        <BPagination
+          v-model="currentPage"
+          :total-rows="rows"
+          :per-page="limit"
+          first-number
+        />
+      </div>
   </body>
 </template>
 
@@ -189,14 +210,21 @@ import {
   getBarsWithAttribute
 } from '@/services/barService'
 
-const searchTerm = ref('')
-const distance = ref(10)
 // coordinates fall back to central Gothenburg
 const clientLongitude = ref(57.700436)
 const clientLatitude = ref(11.973252)
 const message = ref('')
 const bars = ref([])
 const router = useRouter()
+
+// pagination
+const currentPage = ref(1)
+const limit = ref(10)
+const rows = ref(100)
+
+// filtering
+const searchTerm = ref('')
+const distance = ref(10)
 
 const goToBarPage = (barID) => {
   router.push({ url: `bars/${barID}` })
@@ -274,13 +302,29 @@ watch(searchTerm, async (newSearch) => {
   }
 })
 
-watch(distance, async (newDistance) => {
+watch([distance, searchTerm, currentPage], async (newDistance) => {
   try {
-    bars.value = await fetchBarsWithAttribute(searchTerm.value, clientLongitude.value, clientLatitude.value, newDistance)
+    bars.value = await fetchBarsWithAttribute(
+      searchTerm.value,
+      clientLongitude.value,
+      clientLatitude.value,
+      newDistance,
+      currentPage,
+      limit
+    )
   } catch (err) {
     console.error(err)
   }
 })
+
+watch(currentPage, async (newSearch) => {
+  try {
+    bars.value = await fetchBarsByName(newSearch)
+  } catch (err) {
+    console.error(err)
+  }
+})
+
 </script>
 
 <style></style>
