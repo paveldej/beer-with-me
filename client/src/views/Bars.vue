@@ -52,20 +52,24 @@
 
   .bar-title{
     flex: 1;
-    width: 100px;
-    height: 100px;
-    object-fit: cover;
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: row;
     font-weight: bolder;
+    font-size: 2.8vmin;
   }
 
   .bar-description{
     max-width: 60vh;
     max-height: 20vh;
-    object-fit: cover;
     display: flex;
-    flex-direction: row
+    flex-direction: row;
+    font-size: 2vmin;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 20px;
   }
 
   .input_container {
@@ -183,9 +187,12 @@
         <div v-for="bar in bars" :key="bar._id" class="widget" @click="goToBarPage(bar._id)">
           <img src="../images/thumbnail.png" class="thumbnail" alt="">
             <div class="bar-title">{{ bar.name }}</div>
-            <div class="bar-description">{{ bar.address.city }}</div>
-            <div class="bar-description">{{ bar.address.street }}</div>
-            <div class="bar-description">{{ bar.address.house_number }}</div>
+            <div class="bar-description">
+              <img src="../images/location.svg" class="button_icon">
+              <div>{{ bar.address.city }},</div>
+              <div>{{ bar.address.street }}, </div>
+              <div>{{ bar.address.house_number }}</div>
+            </div>
         </div>
       </div>
       <br>
