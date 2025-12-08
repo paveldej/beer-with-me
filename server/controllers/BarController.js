@@ -44,16 +44,39 @@ router.put('/:id', authenticate, async (req, res, next) => {
     }
 });
 
-// Get all Bars by name (all if no name is given)
+// Get all Bars by name, and distance (all if no name is given)
 router.get('/', async (req, res, next) => {
     try {
         let bars;
+        let query = {};
         const name = req.query.name;
+        const distance = parseInt(req.query.distance);
+        const latitude = parseFloat(req.query.lat)
+        const longitude = parseFloat(req.query.lng)
+
         if (name) {
             // the options 'i' means that its case insensitive
-            bars = await Bar.find({name : { $regex: name , $options: 'i'} });
+            query.name = { $regex: name , $options: 'i'};
+
+        } 
+        if (distance && latitude && longitude) {
+            bars = await Bar.aggregate([
+                {
+                    $geoNear: {
+                        near: { 
+                            type: "Point", 
+                            coordinates: [longitude, latitude]
+                        },
+                        distanceField: "distance",
+                        maxDistance: distance,
+                        spherical: true,
+                        distanceMultiplier: 0.001
+                    }
+                },
+                { $match: query}
+            ]);
         } else {
-            bars = await Bar.find()
+            bars = await Bar.find(query)
         } 
         res.status(200).json(bars);
     } catch (error) {

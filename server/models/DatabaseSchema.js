@@ -36,22 +36,23 @@ reviewSchema.index({ bar_id: 1, creator_id: 1 }, { unique: true });
 //schema for bars and restaurants
 const barSchema = new mongoose.Schema(
     {
-        name: {type: String, required: true, unique: true},
-        longitude: {
-            type:Number, 
-            min: -180,
-            max: 180,
-            required: true},
-        latitude: {
-            type:Number, 
-            min: -90,
-            max: 90,
-            required: true},
-        address:{
-            street: {type: String, required: true},
-            city: {type: String, required: true},
-            house_number:{type: String, required: true},
-            zip_code: {type: String, required: true},
+        name: { type: String, required: true, unique: true },
+            location: {
+                type: {
+                    type: String,
+                    enum: ['Point'],
+                    required: true
+                },
+                coordinates: {
+                    type: [Number],
+                    required: true
+                }
+            },
+        address: {
+            street: { type: String, required: true },
+            city: { type: String, required: true },
+            house_number: { type: String, required: true },
+            zip_code: { type: String, required: true },
         }
     }
 )
@@ -68,6 +69,7 @@ barSchema.index(
         unique: true
     }
 )
+barSchema.index({ location: '2dsphere' });
 
 //this is the schema for a beer with me post
 const beerWithMeSchema = new mongoose.Schema(

@@ -185,11 +185,15 @@ import { useRouter } from 'vue-router'
 import { ref, onMounted, watch } from 'vue'
 import {
   getAllBars,
-  getBarsWithName
+  getBarsWithName,
+  getBarsWithAttribute
 } from '@/services/barService'
 
 const searchTerm = ref('')
 const distance = ref(50)
+// coordinates fall back to central Gothenburg
+const clientLongitude = ref(57.700436)
+const clientLatitude = ref(11.973252)
 const message = ref('')
 const bars = ref([])
 const router = useRouter()
@@ -220,16 +224,59 @@ const fetchBarsByName = (name) => {
       message.value = error.message
     })
 }
+
+const fetchBarsWithAttribute = (name, lng, lat, distance) => {
+  getBarsWithAttribute(name, lng, lat, distance)
+    .then((response) => {
+      bars.value = response
+      console.log(response)
+    })
+    .catch((error) => {
+      message.value = error.message
+    })
+}
+
+// Gets client position from the navigator attribute in the browser (not continuous)
+// TODO: periodically poll location to avoid stale position
+const getClientLocation = () => {
+  if ('geolocation' in navigator) {
+    // Request the user's current position
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        clientLatitude.value = position.coords.latitude
+        clientLongitude.value = position.coords.longitude
+        console.log(clientLatitude.value, clientLongitude.value)
+      },
+      (error) => {
+        message.value = `Error: ${error.message}`
+        console.log(error)
+      }
+    )
+  } else {
+    message.value = 'Geolocation is not supported by your browser.'
+  }
+}
+
 // loads all bars upon page
 // TODO: use pagination and only load in the first 10 or so
 onMounted(() => {
   fetchAllBars()
+  getClientLocation()
 })
 
 // watches input to the input field, queries backend each time for all bars with a given name
+// TODO: make a onSearch function that uses a timeout for typing, to optimize querying
 watch(searchTerm, async (newSearch) => {
   try {
     bars.value = await fetchBarsByName(newSearch)
+  } catch (err) {
+    console.error(err)
+  }
+})
+
+watch(distance, async (newDistance) => {
+  try {
+    bars.value = await fetchBarsWithAttribute(searchTerm.value, clientLongitude.value, clientLatitude.value, newDistance)
   } catch (err) {
     console.error(err)
   }
