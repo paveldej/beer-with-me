@@ -1,5 +1,6 @@
 <template>
   <div id="app">
+    <BackGround />
     <div id="nav">
       <Navbar />
     </div>
@@ -9,6 +10,7 @@
 </template>
 
 <script setup>
+import BackGround from './components/BackGround.vue'
 import Navbar from '@/components/NavBar.vue'
 import { useAuthStore } from './stores/AuthStore'
 import { storeToRefs } from 'pinia'
@@ -40,7 +42,9 @@ onMounted(async () => {
   font-family: 'Avenir', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
+  color: #B4BEFE;
+}
+#nav {
+  margin-bottom: 55px;
 }
 </style>

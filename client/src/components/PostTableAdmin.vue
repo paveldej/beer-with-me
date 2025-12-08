@@ -2,18 +2,20 @@
   <div>
     <Alert :message="message" :variant="'info'" @close="message = ''" />
     <b-container fluid>
-      <div>
-        <b-button @click="openAddModal"> + Add New Post </b-button>
+      <div class="interaction-elements">
+        <button @click="openAddModal" class="button-add">+ Add New Post</button>
+        <div>
+          <input v-model="barId" placeholder="filter by bar id" class="input-barid"/>
+          <button v-on:click="loadPosts" class="button-filter">filter</button>
+        </div>
       </div>
 
-      <!-- table with actions -->
-      <BTable striped hover responsive :items="postItems" :fields="tableFields" id="post-table">
+        <!-- table with actions -->
+        <BTable striped hover responsive :items="postItems" :fields="tableFields" id="post-table" class="table-posts">
         <!-- template for subscribers -->
         <template #cell(subscribers)="{ value }">
           <div>
-            <span v-if="!value || value.length === 0">
-              No subscribers
-            </span>
+            <span v-if="!value || value.length === 0"> No subscribers </span>
             <span v-for="(subId, index) in value" :key="index">
               {{ subId }}
             </span>
@@ -22,28 +24,32 @@
 
         <!-- custom content for 'actions' cell -->
         <template #cell(actions)="{ item }">
-          <div>
-            <b-button size="sm" @click="openEditModal(item)"> Edit </b-button>
-            <b-button size="sm" @click="handleDeleteById(item._id)">
+          <div class="action-cell">
+            <button @click="openEditModal(item)" class="button-edit">
+              Edit
+            </button>
+            <button @click="handleDeleteById(item._id)" class="button-delete">
               Delete
-            </b-button>
+            </button>
           </div>
         </template>
-      </BTable>
+        </BTable>
 
-      <div>
+      <div class="table-filters">
         <!-- pagination component -->
-        <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" aria-controls="post-table" />
-        <input v-model="barId" type="text" placeholder="filter by bar id">
-        <b-button v-on:click="loadPosts">filter</b-button>
-        <h4>items per page</h4>
-        <BFormSelect v-model="perPage" :options="[
-          { item: 1, name: '1' },
-          { item: 2, name: '2' },
-          { item: 4, name: '4' },
-          { item: 8, name: '8' },
-          { item: 20, name: '20' }
-        ]" value-field="item" text-field="name" />
+        <div class="table-filters-left">
+          <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" aria-controls="post-table" class="pagination" />
+        </div>
+        <div class="table-filters-right">
+          items per page:
+          <BFormSelect v-model="perPage" :options="[
+            { item: 1, name: '1' },
+            { item: 2, name: '2' },
+            { item: 4, name: '4' },
+            { item: 8, name: '8' },
+            { item: 20, name: '20' }
+          ]" value-field="item" text-field="name" class="select-perpage" />
+        </div>
       </div>
     </b-container>
 
@@ -258,3 +264,150 @@ const handleDeleteById = (id) => {
     })
 }
 </script>
+
+<style scoped>
+
+:deep(.table-posts) {
+  border-radius: 10px;
+  background-color: transparent;
+}
+
+:deep(.table-posts th),
+:deep(.table-posts td) {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  color: #b4befe !important;
+}
+
+:deep(.table-posts tbody tr:hover td) {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  color: #b4befe !important;
+}
+
+.interaction-elements {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: right;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.button-add,
+.input-barid,
+.button-edit,
+.button-filter,
+.button-delete {
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+}
+
+.input-barid {
+  color: #202030;
+  margin-right: 5px;
+}
+
+.button-add {
+  width: 150px;
+  height: 40px;
+  background-color: #34eb40;
+  color: #202030;
+}
+
+.button-add:hover {
+  background-color: #2bbd35;
+  color: #202030;
+}
+
+.button-delete {
+  background-color: #eb1a1a;
+}
+
+.button-delete:hover {
+  background-color: #b51212;
+}
+
+.button-edit {
+  background-color: #356df0;
+}
+
+.button-edit:hover {
+  background-color: #2a56bd;
+}
+
+.button-filter {
+  color: #202030;
+  background-color: #B4BEFE;
+}
+
+.button-filter:hover {
+  color: #202030;
+  background-color: #7888f0;
+}
+
+.action-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.table-filters {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  margin-left: 5%;
+  margin-right: 5%;
+}
+
+.table-filters-right{
+  width: 30%;
+  display: flex;
+  flex-direction: row;
+  justify-content: right;
+  gap: 5px;
+}
+
+.table-filters-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: left;
+  gap: 5px;
+}
+
+.select-perpage {
+  width: 10px;
+  height: 28px;
+  background-color: #b4befe;
+  color: #202030;
+}
+
+.table-filters-left :deep(.page-link) {
+  background-color: #ffffff;
+  color: #202030;
+  border: none;
+}
+
+.table-filters-left :deep(.page-item.active .page-link) {
+  background-color: #B4BEFE;
+  border-color: #7d83ad;
+  color: #202030;
+}
+
+.table-filters-left :deep(.page-link:hover) {
+  background-color: #353545;
+  color: white;
+}
+
+.table-filters-left :deep(.page-item.disabled .page-link) {
+  background-color: black;
+  color: #B4BEFE;
+  border-color: #7d83ad;
+}
+</style>
