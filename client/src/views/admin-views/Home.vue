@@ -1,13 +1,11 @@
 <template>
   <div>
     <AdminTabs />
-    <ChatBars />
   </div>
 </template>
 
 <script>
 import AdminTabs from '@/components/AdminTabs.vue'
-import ChatBars from '@/components/ChatBars.vue'
 
 // nesessary user info and auth functionality
 import { useAuthStore } from '@/stores/AuthStore'
@@ -18,8 +16,7 @@ export default {
   name: 'home',
 
   components: {
-    AdminTabs,
-    ChatBars
+    AdminTabs
   },
 
   setup() {

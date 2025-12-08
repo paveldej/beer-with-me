@@ -12,7 +12,6 @@
     </div>
 
     <button @click="addBeerWithMeHelper">Add BeerWithMe</button>
-    <button @click="goToChats">Chat</button>
 
     <!-- GET -->
     <h2>Fetch BeerWithMe</h2>
@@ -39,7 +38,6 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
 import {
   getBeerwithme,
   addBeerWithMe,
@@ -56,12 +54,7 @@ const barId = ref('4321')
 const beerWithMeData = ref(null)
 const limit = ref(20)
 const page = ref(1)
-const router = useRouter()
 
-// go to chat
-const goToChats = () => {
-  router.push({ name: 'chat' })
-}
 // ADD (POST)
 const addBeerWithMeHelper = async () => {
   try {
