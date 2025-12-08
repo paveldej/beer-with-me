@@ -388,4 +388,26 @@ const handleDeleteById = (id) => {
   color: #202030;
 }
 
+.table-filters-left :deep(.page-link) {
+  background-color: #ffffff;
+  color: #202030;
+  border: none;
+}
+
+.table-filters-left :deep(.page-item.active .page-link) {
+  background-color: #B4BEFE;
+  border-color: #7d83ad;
+  color: #202030;
+}
+
+.table-filters-left :deep(.page-link:hover) {
+  background-color: #353545;
+  color: white;
+}
+
+.table-filters-left :deep(.page-item.disabled .page-link) {
+  background-color: black;
+  color: #B4BEFE;
+  border-color: #7d83ad;
+}
 </style>
