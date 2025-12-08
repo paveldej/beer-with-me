@@ -1,5 +1,6 @@
 <template>
   <div class="home-page">
+        <ChatBars />
     <div class="home-cards">
       <div class="block-bars">
         <BCard
@@ -91,6 +92,7 @@ import { storeToRefs } from 'pinia'
 import { computed, ref, onMounted } from 'vue'
 import { getClosestBars } from '@/services/barService'
 import { useRouter } from 'vue-router'
+import ChatBars from '@/components/ChatBars.vue'
 
 const AuthStore = useAuthStore()
 const { isAuthenticated, user } = storeToRefs(AuthStore)

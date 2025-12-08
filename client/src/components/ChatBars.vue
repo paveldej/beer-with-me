@@ -45,6 +45,8 @@ import { useAuthStore } from '@/stores/AuthStore'
 import { storeToRefs } from 'pinia'
 import { getBeerWithMes } from '@/services/BeerWithMeServices'
 import { getBarById } from '@/services/barService'
+import { useBeerWithMeStore } from '@/stores/BeerWithMeStore'
+const beerStore = useBeerWithMeStore()
 
 const socket = io('http://localhost:3000')
 
@@ -62,6 +64,12 @@ const AuthStore = useAuthStore()
 const { user } = storeToRefs(AuthStore)
 const filteredPosts = ref([])
 
+watch(() => beerStore.refreshPosts, (newVal) => {
+  if (newVal) {
+    refreshChatsList()
+    beerStore.refreshPosts = false
+  }
+})
 watch(beerWithMePostId, (newId) => {
   console.log('Selected BeerWithMePostId:', newId)
   if (newId) {
@@ -149,7 +157,17 @@ function toggleMinimize() {
     }
   })
 }
+async function refreshChatsList() {
+  const res = await getBeerWithMes()
+  beerWithMePosts.value = res.data.data
 
+  filteredPosts.value = beerWithMePosts.value.filter(i =>
+    i.creator_id === user.value._id ||
+    i.subscribers?.includes(user.value._id)
+  )
+
+  chats.value = await retrieveChats()
+}
 function toggleExit() {
   isClosed.value = !isClosed.value
 }
