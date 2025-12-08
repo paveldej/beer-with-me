@@ -145,7 +145,7 @@
 
   .separator .line {
     display: block;
-    width: 100%;
+    width: 10%;
     height: 1px;
     border: 0;
     background-color: #e8e8e8;
