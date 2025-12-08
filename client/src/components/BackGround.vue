@@ -25,18 +25,6 @@
   width: 100%;
   height: 100%;
 
-  background:
-    radial-gradient(
-      circle at top left,
-      rgba(255, 120, 150, 0.4) 10%,
-      transparent 50%
-    ),
-    radial-gradient(
-      circle at bottom right,
-      rgba(120, 200, 255, 0.4) 10%,
-      transparent 50%
-    );
-
   pointer-events: none;
 }
 </style>
