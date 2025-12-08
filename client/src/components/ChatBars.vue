@@ -2,14 +2,11 @@
   <div class="chat-float">
     <BCard class="chat-wrapper shadow-sm" :class="{ minimized: isMinimized, closed: isClosed }">
       <!-- Header -->
-      <BCardHeader class="d-flex justify-content-between align-items-center bg-dark text-white">
+      <BCardHeader class="header d-flex justify-content-between align-items-center bg-dark text-white">
         <div class="p-4">
           <label for="chatSelect" class="block mb-2 font-semibold"></label>
-          <select id="chatSelect" v-model="beerWithMePostId" class="border rounded p-2 w-full">
-            <option v-for="chat in chats" :key="chat.id" :value="chat.id">
-            {{ chat.label }}
-            </option>
-          </select>
+          <BFormSelect id="chatSelect" v-model="beerWithMePostId"
+            :options="chats.map(chat => ({ value: chat.id, text: chat.label }))" class="w-100" />
         </div>
         <BButton variant="secondary" class="minimize-btn" @click="toggleMinimize">
           -
@@ -113,8 +110,9 @@ onMounted(async () => {
 
       // ensure UI scrolls to bottom after messages are set
       nextTick(() => {
-        if (messagesArea.value) {
-          messagesArea.value.scrollTo({ top: messagesArea.value.scrollHeight })
+        const el = messagesArea.value?.$el || messagesArea.value
+        if (el) {
+          el.scrollTop = el.scrollHeight
         }
       })
     })
@@ -130,6 +128,12 @@ onMounted(async () => {
         from: msg.from
       }
       messages.value.push(helperMessage)
+      nextTick(() => {
+        const el = messagesArea.value?.$el || messagesArea.value
+        if (el) {
+          el.scrollTop = el.scrollHeight
+        }
+      })
     })
   } catch (err) {
     console.error('Failed to load:', err)
@@ -138,6 +142,12 @@ onMounted(async () => {
 
 function toggleMinimize() {
   isMinimized.value = !isMinimized.value
+  nextTick(() => {
+    const el = messagesArea.value?.$el || messagesArea.value
+    if (el) {
+      el.scrollTop = el.scrollHeight
+    }
+  })
 }
 
 function toggleExit() {
@@ -180,21 +190,27 @@ async function retrieveChats() {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  width: 280px;
-  max-width: 90vw;
+  width: 320px;
+  max-width: 95vw;
   z-index: 9999;
 }
 
 /* Chat card */
 .chat-wrapper {
   display: flexbox;
-  height: 380px;
+  height: 450px;
+  width: 100%;
   background: #1e1e26;
   border-radius: 16px;
-  overflow-x: hidden;
-  white-space: nowrap;
-  overflow: visible;
+  overflow: hidden;
+}
 
+.header {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
 }
 
 .minimize-btn {
@@ -285,6 +301,11 @@ async function retrieveChats() {
     transform: scale(1);
     opacity: 1;
   }
+}
+
+.chat-wrapper .b-card-header {
+  display: flexbox;
+  flex-wrap: wrap;
 }
 
 @media (max-width: 480px) {
