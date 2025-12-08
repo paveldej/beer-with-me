@@ -8,7 +8,7 @@
       </div>
 
       <!-- table with actions -->
-      <BTable striped hover responsive :items="barItems" :fields="tableFields">
+      <BTable striped hover responsive :items="barItems" :fields="tableFields" class="table-bars">
         <!-- custom content for 'actions' cell -->
         <template #cell(actions)="{ item }">
           <div>
@@ -16,6 +16,20 @@
             <b-button size="sm" @click="handleDeleteById(item._id)">
               Delete
             </b-button>
+          </div>
+        </template>
+
+        <template #cell(location)="{ value }">
+          <div>
+            <span>
+              Lng: {{ value.coordinates[0] }}
+            </span>
+          </div>
+
+          <div>
+            <span>
+              Lat: {{ value.coordinates[1] }}
+            </span>
           </div>
         </template>
       </BTable>
@@ -46,11 +60,11 @@
         </div>
         <div class="mb-3">
           <label class="form-label">Longitude</label>
-          <input class="form-control" v-model="formData.longitude" required />
+          <input class="form-control" v-model="formData.location.coordinates[0]" required />
         </div>
         <div class="mb-3">
           <label class="form-label">Latitude</label>
-          <input class="form-control" v-model="formData.latitude" required />
+          <input class="form-control" v-model="formData.location.coordinates[1]" required />
         </div>
       </form>
     </BModal>
@@ -81,8 +95,7 @@ const tableFields = [
   { key: 'address.street', label: 'Street' },
   { key: 'address.house_number', label: 'House number' },
   { key: 'address.zip_code', label: 'Zip code' },
-  { key: 'longitude', label: 'Longitude' },
-  { key: 'latitude', label: 'Latitude' },
+  { key: 'location', label: 'Location' },
   { key: 'actions', label: 'Actions' }
 ]
 
@@ -95,8 +108,10 @@ const formData = reactive({
     zip_code: '',
     house_number: ''
   },
-  longitude: '',
-  latitude: ''
+  location: {
+    type: 'Point',
+    coordinates: new Array(2)
+  }
 })
 
 onMounted(() => {
@@ -126,8 +141,10 @@ const openAddModal = () => {
   formData._id = null
   formData.name = ''
   formData.address = { city: '', street: '', zip_code: '', house_number: '' }
-  formData.longitude = ''
-  formData.latitude = ''
+  formData.location = {
+    type: 'Point',
+    coordinates: new Array(2)
+  }
   showModal.value = true
 }
 
@@ -141,8 +158,9 @@ const openEditModal = (item) => {
     formData.address = item.address
   }
 
-  formData.longitude = item.longitude
-  formData.latitude = item.latitude
+  if (item.location) {
+    formData.location = item.location
+  }
   showModal.value = true
 }
 
@@ -165,8 +183,7 @@ const handleSave = () => {
     const payload = {
       name: formData.name,
       address: formData.address,
-      longitude: formData.longitude,
-      latitude: formData.latitude
+      location: formData.location
     }
 
     postBar(payload)
@@ -225,4 +242,7 @@ const handleDeleteAll = () => {
 </script>
 
 <style>
+.table-bars {
+  border-radius: 10px;
+}
 </style>

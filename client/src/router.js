@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import UserHome from './views/Home.vue'
+import UserHome from './views/customer-views/Home.vue'
 import { useAuthStore } from './stores/AuthStore'
 import BarReviews from './views/BarReviews.vue'
 import Register from './views/Register.vue'

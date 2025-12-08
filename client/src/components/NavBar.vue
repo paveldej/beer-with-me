@@ -1,20 +1,30 @@
 <template>
   <div>
-    <BNavbar v-b-color-mode="'dark'" toggleable="sm" variant="primary">
-      <BNavbarBrand v-if="!isAdmin" href="/">BeerWithMe</BNavbarBrand>
-      <BNavbarBrand v-else href="/admin/home">BeerWithMe Admin</BNavbarBrand>
+    <BNavbar toggleable="sm" class="nav-bar" fixed="top">
+      <BNavbarBrand v-if="!isAdmin" href="/" class="nav-brand">BeerWithMe</BNavbarBrand>
+      <BNavbarBrand v-else href="/admin/home" class="nav-brand">BeerWithMe Admin</BNavbarBrand>
 
-      <BNavbarToggle target="nav-collapse" />
-      <!-- wrapper to make navbar responsive -->
+      <BNavbarToggle target="nav-collapse" class="custom-toggler border-0">
+        <template #default>
+          <img :src="hamburgerIcon" alt="Menu" class="hamburger-img" />
+        </template>
+      </BNavbarToggle>
+
       <BCollapse id="nav-collapse" is-nav>
-        <BNavbarNav class="userDropDown">
+        <BNavbarNav class="ms-auto">
           <!-- <BNavText>{{ displayName }}</BNavText> -->
           <BNavItemDropdown :text="displayName" right>
             <!-- TODO: add profile handler-->
-            <BDropdownItem v-if="isAuthenticated">Profile</BDropdownItem>
-            <BDropdownItem v-if="isAuthenticated" v-on:click="handleLogout()">Sign Out</BDropdownItem>
-            <BDropdownItem v-if="!isAuthenticated" v-on:click="handleLogin()">Log in</BDropdownItem>
-            <BDropdownItem v-if="!isAuthenticated" v-on:click="handleRegister()">Sign up</BDropdownItem>
+            <BDropdownItem v-if="isAuthenticated" class="dropdown-item">Profile</BDropdownItem>
+
+            <BDropdownItem v-if="isAuthenticated" v-on:click="handleLogout()" class="dropdown-item">Sign Out
+            </BDropdownItem>
+
+            <BDropdownItem v-if="!isAuthenticated" v-on:click="handleLogin()" class="dropdown-item">Log in
+            </BDropdownItem>
+
+            <BDropdownItem v-if="!isAuthenticated" v-on:click="handleRegister()" class="dropdown-item">Sign up
+            </BDropdownItem>
           </BNavItemDropdown>
         </BNavbarNav>
       </BCollapse>
@@ -27,6 +37,8 @@ import { ref, computed } from 'vue'
 import { useAuthStore } from '@/stores/AuthStore'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
+
+import hamburgerIcon from '@/images/hamburger.png'
 
 const router = useRouter()
 const AuthStore = useAuthStore()
@@ -67,4 +79,42 @@ const handleLogout = () => {
 }
 </script>
 
-<style></style>
+<style scoped>
+.nav-bar {
+  background-color: #1e1f30 !important;
+  border-bottom: 1px solid #333;
+}
+
+.nav-brand {
+  color: #b4befe !important;
+}
+
+:deep(.nav-link) {
+  color: #b4befe !important;
+}
+
+:deep(.dropdown-menu) {
+  background-color: #b4befe !important;
+  border: 1px solid #444;
+}
+
+:deep(.dropdown-item) {
+  background-color: transparent !important;
+  color: #1E1E30 !important;
+}
+
+:deep(.dropdown-item:hover),
+:deep(.dropdown-item:focus) {
+  background-color: #b4befe !important;
+  color: #BF49DA !important;
+}
+
+.hamburger-img {
+  width: 30px;
+  height: 30px;
+}
+
+.custom-toggler:focus {
+  box-shadow: none !important;
+}
+</style>
