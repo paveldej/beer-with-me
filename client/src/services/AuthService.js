@@ -5,11 +5,11 @@ const register = (credentials) => {
 }
 
 const login = (credentials) => {
-  return Api.post('/auth/login', credentials)
+  return Api.post('/auth/createSession', credentials)
 }
 
 const logout = () => {
-  return Api.post('/auth/logout')
+  return Api.post('/auth/endSession')
 }
 
 const getMe = () => {

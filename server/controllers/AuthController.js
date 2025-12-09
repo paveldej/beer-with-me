@@ -12,7 +12,7 @@ const UserModel = mongoose.model("User", userSchema);
 
 const AuthRouter = express.Router();
 
-AuthRouter.post('/login', async (req, res, next) => {
+AuthRouter.post('/createSession', async (req, res, next) => {
     try {
         if (!req.body.email || !req.body.password) {
             return next(new AppError("Please provide email and password.", 400));
@@ -84,7 +84,7 @@ AuthRouter.post("/register", async (req, res, next) => {
     }
 });
 
-AuthRouter.post("/logout", (req, res) => {
+AuthRouter.post("/endSession", (req, res) => {
     res.clearCookie("authToken");
     res.status(201).json({message: "logged out successfully"});
 })

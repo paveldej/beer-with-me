@@ -242,7 +242,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/auth/login",
+					"raw": "http://localhost:3001/api/v1.0/auth/createSession",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -252,7 +252,7 @@
 						"api",
 						"v1.0",
 						"auth",
-						"login"
+						"createSession"
 					]
 				}
 			},
@@ -303,7 +303,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/auth/login",
+					"raw": "http://localhost:3001/api/v1.0/auth/createSession",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -313,7 +313,7 @@
 						"api",
 						"v1.0",
 						"auth",
-						"login"
+						"createSession"
 					]
 				}
 			},
@@ -364,7 +364,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/auth/login",
+					"raw": "http://localhost:3001/api/v1.0/auth/createSession",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -374,7 +374,7 @@
 						"api",
 						"v1.0",
 						"auth",
-						"login"
+						"createSession"
 					]
 				}
 			},
