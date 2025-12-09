@@ -21,7 +21,7 @@ import globalErrorHandler from "./middleware/ErrorHandler.js"
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/BeerWithMeDB';
 var port = process.env.PORT || 3000;
-var vers = "v1.0";
+var vers = "v2";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 

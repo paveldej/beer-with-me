@@ -2,7 +2,7 @@
 import axios from 'axios'
 
 const Api = axios.create({
-  baseURL: import.meta.env.VITE_API_ENDPOINT || 'http://localhost:3000/api/v1.0',
+  baseURL: import.meta.env.VITE_API_ENDPOINT || 'http://localhost:3000/api/v2',
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json'
