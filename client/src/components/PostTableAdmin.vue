@@ -14,7 +14,7 @@
         <BTable striped hover responsive :items="postItems" :fields="tableFields" id="post-table" class="table-posts">
         <!-- template for subscribers -->
         <template #cell(subscribers)="{ value }">
-          <div>
+          <div class="subscriber-cell">
             <span v-if="!value || value.length === 0"> No subscribers </span>
             <span v-for="(subId, index) in value" :key="index">
               {{ subId }}
@@ -346,6 +346,7 @@ const handleDeleteById = (id) => {
   background-color: #7888f0;
 }
 
+.subscriber-cell,
 .action-cell {
   display: flex;
   flex-direction: column;
