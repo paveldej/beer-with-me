@@ -12,9 +12,8 @@ const Review = mongoose.model("Review", reviewSchema);
 
 const UserRouter = express.Router();
 
-UserRouter.use(authenticate);
 
-UserRouter.get("/", async (req, res, next) => {
+UserRouter.get("/",authenticate, async (req, res, next) => {
     try {
         const users = await UserModel.find();
         res.status(200).json({users: users});
@@ -23,7 +22,7 @@ UserRouter.get("/", async (req, res, next) => {
     }
 });
 
-UserRouter.get("/:id", async (req, res, next) => {
+UserRouter.get("/:id",authenticate, async (req, res, next) => {
     try {
         const user = await UserModel.findById(req.params.id);
         console.log(user);
@@ -45,7 +44,7 @@ UserRouter.get("/:id", async (req, res, next) => {
     }
 });
 
-UserRouter.delete("/:id", async (req, res, next) => {
+UserRouter.delete("/:id",authenticate, async (req, res, next) => {
     try {
         const user = await UserModel.findByIdAndDelete(req.params.id);
         if (user == null) {
@@ -58,25 +57,32 @@ UserRouter.delete("/:id", async (req, res, next) => {
     }
 });
 
-UserRouter.post('/', async (req, res, next) => {
+UserRouter.post("/", async (req, res, next) => {
     try {
+        console.log(req.body);
+        if (!req.body.email || !req.body.password || !req.body.phone_number || !req.body.name) {
+            return next(new AppError("Please provide all the information", 400));
+        }
+
         //change original password with its hash value
         const passwordHash = await bcrypt.hash(
             req.body.password,
             parseInt(process.env.SALT_ROUNDS) || 10
         );
         req.body.password = passwordHash; 
+        if (req.body.is_admin === undefined)
+            req.body.is_admin = false;
 
         const user = new UserModel(req.body);
-        
+
         await user.save();
         res.status(201).json({
-            message: "User was created",
+            message: "User was successfully registered",
             user: {
+                id: user._id,
                 name: user.name,
                 email: user.email,
-                _id: user._id,
-                phone_number:user.phone_number
+                phone_number: user.phone_number
             }
         });
     } catch (error) {
@@ -84,7 +90,7 @@ UserRouter.post('/', async (req, res, next) => {
     }
 });
 
-UserRouter.put("/:id", async (req, res, next) => {
+UserRouter.put("/:id",authenticate, async (req, res, next) => {
     try {
         const user = await UserModel.findByIdAndUpdate(req.params.id, req.body, {new: true});
         if (user == null) {
@@ -96,7 +102,7 @@ UserRouter.put("/:id", async (req, res, next) => {
     }
 });
 
-UserRouter.patch("/:id", async (req, res, next) => {
+UserRouter.patch("/:id",authenticate, async (req, res, next) => {
     try {
         const user = await UserModel.findById(req.params.id);
         if (user == null) {
@@ -118,7 +124,7 @@ UserRouter.patch("/:id", async (req, res, next) => {
 });
 
 // get all reviews for a user
-UserRouter.get("/:id/reviews", async (req, res, next) => {
+UserRouter.get("/:id/reviews",authenticate, async (req, res, next) => {
     try {
         const reviews = await Review.find({
             creator_id: req.params.id,
@@ -136,7 +142,7 @@ UserRouter.get("/:id/reviews", async (req, res, next) => {
 
 
 // get a specific for a user
-UserRouter.get('/:id/reviews/:review_id', async (req, res, next) => {
+UserRouter.get('/:id/reviews/:review_id',authenticate, async (req, res, next) => {
     try {
         const review = await Review.findById(req.params.review_id);
         const user = await UserModel.findById(req.params.id);

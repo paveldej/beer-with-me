@@ -55,35 +55,6 @@ AuthRouter.post('/createSession', async (req, res, next) => {
     }
 });
 
-AuthRouter.post("/register", async (req, res, next) => {
-    try {
-        if (!req.body.email || !req.body.password || !req.body.phone_number || !req.body.name) {
-            return next(new AppError("Please provide all the information", 400));
-        }
-
-        //change original password with its hash value
-        const passwordHash = await bcrypt.hash(
-            req.body.password,
-            parseInt(process.env.SALT_ROUNDS) || 10
-        );
-        req.body.password = passwordHash; 
-        req.body.is_admin = false;
-
-        const user = new UserModel(req.body);
-
-        await user.save();
-        res.status(201).json({
-            message: "User was successfully registered",
-            user: {
-                name: user.name,
-                email: user.email
-            }
-        });
-    } catch (error) {
-        return next(error);
-    }
-});
-
 AuthRouter.post("/endSession", (req, res) => {
     res.clearCookie("authToken");
     res.status(201).json({message: "logged out successfully"});

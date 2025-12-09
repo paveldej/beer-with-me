@@ -1,7 +1,7 @@
 import Api from '../Api.js'
 
 const register = (credentials) => {
-  return Api.post('/auth/register', credentials)
+  return Api.post('/users', credentials)
 }
 
 const login = (credentials) => {
