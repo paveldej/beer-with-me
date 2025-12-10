@@ -237,9 +237,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import { useRouter } from 'vue-router'
 import { ref, onMounted, watch } from 'vue'
 import {
-  getAllBars,
-  getBarsWithName,
-  getBarsWithAttribute
+  getAllBars
 } from '@/services/barService'
 
 // coordinates fall back to central Gothenburg
@@ -263,29 +261,14 @@ const goToBarPage = (barID) => {
 }
 
 const fetchAllBars = () => {
-  getAllBars()
-    .then((response) => {
-      bars.value = response
-      console.log(response)
-    })
-    .catch((error) => {
-      message.value = error.message
-    })
-}
-
-const fetchBarsByName = (name) => {
-  getBarsWithName(name)
-    .then((response) => {
-      bars.value = response
-      console.log(response)
-    })
-    .catch((error) => {
-      message.value = error.message
-    })
-}
-
-const fetchBarsWithAttribute = (name, lng, lat, distance, page, limit) => {
-  getBarsWithAttribute(name, lng, lat, distance, page, limit)
+  getAllBars(
+    name.value,
+    clientLongitude.value,
+    clientLatitude.value,
+    distance,
+    currentPage.value,
+    limit.value
+  )
     .then((response) => {
       bars.value = response
       console.log(response)
@@ -297,9 +280,9 @@ const fetchBarsWithAttribute = (name, lng, lat, distance, page, limit) => {
 
 // Shows the next 'limit' amount of results
 const nextPage = () => {
-  currentPage.value++
   if (bars.value.length >= limit.value) {
-    fetchBarsWithAttribute(
+    currentPage.value++
+    fetchAllBars(
       searchTerm.value,
       clientLongitude.value,
       clientLatitude.value,
@@ -312,9 +295,9 @@ const nextPage = () => {
 
 // Jumps back to the previous batch of result
 const backPage = () => {
-  currentPage.value--
   if (currentPage.value > 1) {
-    fetchBarsWithAttribute(
+    currentPage.value--
+    fetchAllBars(
       searchTerm.value,
       clientLongitude.value,
       clientLatitude.value,
@@ -347,25 +330,15 @@ const getClientLocation = () => {
 }
 
 // loads all bars upon page
-// TODO: use pagination and only load in the first 10 or so
 onMounted(() => {
   fetchAllBars()
   getClientLocation()
 })
 
-// watches input to the input field, queries backend each time for all bars with a given name
 // TODO: make a onSearch function that uses a timeout for typing, to optimize querying
-watch(searchTerm, async (newSearch) => {
-  try {
-    bars.value = await fetchBarsByName(newSearch)
-  } catch (err) {
-    console.error(err)
-  }
-})
-
 watch([distance, searchTerm, currentPage], async () => {
   try {
-    bars.value = await fetchBarsWithAttribute(
+    bars.value = await fetchAllBars(
       searchTerm.value,
       clientLongitude.value,
       clientLatitude.value,
@@ -377,15 +350,6 @@ watch([distance, searchTerm, currentPage], async () => {
     console.error(err)
   }
 })
-
-watch(currentPage, async (newSearch) => {
-  try {
-    bars.value = await fetchBarsByName(newSearch)
-  } catch (err) {
-    console.error(err)
-  }
-})
-
 </script>
 
 <style></style>
