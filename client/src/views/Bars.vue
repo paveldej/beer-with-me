@@ -198,7 +198,7 @@
     <div class="options_bar">
       <div class="input_container">
         <img src="../images/search.svg" class="input_icon">
-        <b-form-input v-model="searchTerm" v-on:change="fetchAllBars()" placeholder="Search for a bar here" class="input_field"></b-form-input>
+        <b-form-input v-model="searchTerm" placeholder="Search for a bar here" class="input_field"></b-form-input>
       </div>
       <button class="filter_button" :pressed="false" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
       <img src="../images/filter.svg" class="button_icon">
@@ -207,13 +207,14 @@
       <div class="collapse" id="collapseExample">
         <div class="card card-body">
           <label for="customRange1" class="form-label">Distance</label>
-          <input type="range" class="form-range" id="distanceRange" @change="fetchAllBars()" v-model="distance" min="1" max="50">
+          <input type="range" class="form-range" id="distanceRange" v-model="distance" min="1" max="50">
           <div id="rangeValue" class="mt-2">{{ distance }} km</div>
         </div>
       </div>
       <div class="widget-list">
         <div v-for="bar in bars" :key="bar._id" class="widget" @click="goToBarPage(bar._id)">
-          <img src="../images/thumbnail.png" class="thumbnail" alt="">
+          <img v-if="bar.image_url" :src="bar.image_url" class="thumbnail" />
+          <img v-else src="../images/bwm.png" class="thumbnail" />
             <div class="bar-title">{{ bar.name }}</div>
             <div class="bar-description">
               <img src="../images/location.svg" class="button_icon">
@@ -261,10 +262,10 @@ const goToBarPage = (barID) => {
 
 const fetchAllBars = () => {
   getAllBars(
-    name.value,
+    searchTerm.value,
     clientLongitude.value,
     clientLatitude.value,
-    distance,
+    distance.value,
     currentPage.value,
     limit.value
   )
@@ -280,14 +281,7 @@ const fetchAllBars = () => {
 const nextPage = () => {
   if (bars.value.length >= limit.value) {
     currentPage.value++
-    fetchAllBars(
-      searchTerm.value,
-      clientLongitude.value,
-      clientLatitude.value,
-      distance.value,
-      currentPage.value,
-      limit.value
-    )
+    fetchAllBars()
   }
 }
 
@@ -295,19 +289,11 @@ const nextPage = () => {
 const backPage = () => {
   if (currentPage.value > 1) {
     currentPage.value--
-    fetchAllBars(
-      searchTerm.value,
-      clientLongitude.value,
-      clientLatitude.value,
-      distance.value,
-      currentPage.value,
-      limit.value
-    )
+    fetchAllBars()
   }
 }
 
-// Gets client position from the navigator attribute in the browser (not continuous)
-// TODO: periodically poll location to avoid stale position
+// Gets client position from the navigator attribute in the browser
 const getClientLocation = () => {
   if ('geolocation' in navigator) {
     // Request the user's current position
@@ -329,10 +315,12 @@ const getClientLocation = () => {
 onMounted(() => {
   fetchAllBars()
   getClientLocation()
+  // poll location every 60 seconds
+  setInterval(getClientLocation, 60_000)
 })
 
 // TODO: make a onSearch function that uses a timeout for typing, to optimize querying
-watch([searchTerm], async () => {
+watch([searchTerm, distance], async () => {
   try {
     bars.value = await fetchAllBars(
       searchTerm.value,

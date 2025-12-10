@@ -53,7 +53,8 @@ const barSchema = new mongoose.Schema(
             city: { type: String, required: true },
             house_number: { type: String, required: true },
             zip_code: { type: String, required: true },
-        }
+        },
+        image_url: { type: String, required: false, unique: false }
     }
 )
 
