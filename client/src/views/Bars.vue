@@ -198,7 +198,7 @@
     <div class="options_bar">
       <div class="input_container">
         <img src="../images/search.svg" class="input_icon">
-        <b-form-input v-model="searchTerm" placeholder="Search for a bar here" class="input_field"></b-form-input>
+        <b-form-input v-model="searchTerm" v-on:change="fetchAllBars()" placeholder="Search for a bar here" class="input_field"></b-form-input>
       </div>
       <button class="filter_button" :pressed="false" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
       <img src="../images/filter.svg" class="button_icon">
@@ -207,7 +207,7 @@
       <div class="collapse" id="collapseExample">
         <div class="card card-body">
           <label for="customRange1" class="form-label">Distance</label>
-          <input type="range" class="form-range" id="distanceRange" v-model="distance" min="1" max="50">
+          <input type="range" class="form-range" id="distanceRange" @change="fetchAllBars()" v-model="distance" min="1" max="50">
           <div id="rangeValue" class="mt-2">{{ distance }} km</div>
         </div>
       </div>
@@ -257,7 +257,6 @@ const distance = ref(10)
 
 const goToBarPage = (barID) => {
   router.push({ url: `bars/${barID}` })
-  console.log(barID)
 }
 
 const fetchAllBars = () => {
@@ -271,7 +270,6 @@ const fetchAllBars = () => {
   )
     .then((response) => {
       bars.value = response
-      console.log(response)
     })
     .catch((error) => {
       message.value = error.message
@@ -317,11 +315,9 @@ const getClientLocation = () => {
       (position) => {
         clientLatitude.value = position.coords.latitude
         clientLongitude.value = position.coords.longitude
-        console.log(clientLatitude.value, clientLongitude.value)
       },
       (error) => {
         message.value = `Error: ${error.message}`
-        console.log(error)
       }
     )
   } else {
@@ -336,7 +332,7 @@ onMounted(() => {
 })
 
 // TODO: make a onSearch function that uses a timeout for typing, to optimize querying
-watch([distance, searchTerm, currentPage], async () => {
+watch([searchTerm], async () => {
   try {
     bars.value = await fetchAllBars(
       searchTerm.value,
