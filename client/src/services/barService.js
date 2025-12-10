@@ -19,8 +19,8 @@ export const getBarsWithName = (name) =>
       throw err
     })
 
-export const getBarsWithAttribute = (name, lng, lat, distance) =>
-  Api.get('/bars', { params: { name, lng, lat, distance } })
+export const getBarsWithAttribute = (name, lng, lat, distance, page, limit) =>
+  Api.get('/bars', { params: { name, lng, lat, distance, page, limit } })
     .then((res) => {
       return res.data
     })

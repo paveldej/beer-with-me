@@ -155,11 +155,39 @@
     gap: 12px;
     width: 80%;
     padding: 16px;
-    position: relativee;
+    position: relative;
 
     justify-content: center;
     margin: 0 auto;
     flex: 1;
+  }
+
+  .page_number_container {
+    min-width: 30px;
+    min-height: 30px;
+    border-radius: 50%;
+    border: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background-color: #fff;
+  }
+
+  .page_navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 80%;
+    padding: 16px;
+    margin: 0 auto;
+  }
+
+  .nav_button {
+    max-width: 30%;
+    min-width: 15%;
+    max-height: 15%;
+    min-height: 10%;
   }
 
 </style>
@@ -196,13 +224,10 @@
         </div>
       </div>
       <br>
-      <div class="pagination_bar">
-        <BPagination
-          v-model="currentPage"
-          :total-rows="rows"
-          :per-page="limit"
-          first-number
-        />
+      <div class="page_navbar">
+        <b-button class="nav_button" @click="backPage()">Back</b-button>
+        <div class="page_number_container">{{currentPage}}</div>
+        <b-button class="nav_button" @click="nextPage()">Next</b-button>
       </div>
   </body>
 </template>
@@ -226,8 +251,7 @@ const router = useRouter()
 
 // pagination
 const currentPage = ref(1)
-const limit = ref(10)
-const rows = ref(100)
+const limit = ref(2)
 
 // filtering
 const searchTerm = ref('')
@@ -260,8 +284,8 @@ const fetchBarsByName = (name) => {
     })
 }
 
-const fetchBarsWithAttribute = (name, lng, lat, distance) => {
-  getBarsWithAttribute(name, lng, lat, distance)
+const fetchBarsWithAttribute = (name, lng, lat, distance, page, limit) => {
+  getBarsWithAttribute(name, lng, lat, distance, page, limit)
     .then((response) => {
       bars.value = response
       console.log(response)
@@ -269,6 +293,36 @@ const fetchBarsWithAttribute = (name, lng, lat, distance) => {
     .catch((error) => {
       message.value = error.message
     })
+}
+
+// Shows the next 'limit' amount of results
+const nextPage = () => {
+  currentPage.value++
+  if (bars.value.length >= limit.value) {
+    fetchBarsWithAttribute(
+      searchTerm.value,
+      clientLongitude.value,
+      clientLatitude.value,
+      distance.value,
+      currentPage.value,
+      limit.value
+    )
+  }
+}
+
+// Jumps back to the previous batch of result
+const backPage = () => {
+  currentPage.value--
+  if (currentPage.value > 1) {
+    fetchBarsWithAttribute(
+      searchTerm.value,
+      clientLongitude.value,
+      clientLatitude.value,
+      distance.value,
+      currentPage.value,
+      limit.value
+    )
+  }
 }
 
 // Gets client position from the navigator attribute in the browser (not continuous)
@@ -309,15 +363,15 @@ watch(searchTerm, async (newSearch) => {
   }
 })
 
-watch([distance, searchTerm, currentPage], async (newDistance) => {
+watch([distance, searchTerm, currentPage], async () => {
   try {
     bars.value = await fetchBarsWithAttribute(
       searchTerm.value,
       clientLongitude.value,
       clientLatitude.value,
-      newDistance,
-      currentPage,
-      limit
+      distance.value,
+      currentPage.value,
+      limit.value
     )
   } catch (err) {
     console.error(err)
