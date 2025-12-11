@@ -6,7 +6,6 @@ export function getUser(userId) {
   return Api.get(`/users/${userId}`)
 }
 export function getUsers(params) {
-  console.log(params)
   return Api.get('/users', { params })
 }
 

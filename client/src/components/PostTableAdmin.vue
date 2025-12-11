@@ -72,12 +72,12 @@
     <BModal v-model="showModal" :title="isEditing ? 'Edit Post' : 'Add New Post'" @ok="handleSave" @cancel="loadPosts" ok-title="Save">
       <form ref="form" @submit.stop.prevent="handleSave">
         <div class="mb-3">
-          <label class="form-label">Bar ID</label>
+          <label class="form-label">Bar Name</label>
           <input class="form-control" v-model="formData.bar.name" required />
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Creator ID</label>
+          <label class="form-label">Creator Email</label>
           <input class="form-control" v-model="formData.creator.email" required />
         </div>
 
@@ -115,7 +115,7 @@ import {
 
 import { ref, onMounted, reactive, watch } from 'vue'
 import Alert from './Alert.vue'
-import { getUser, getUsers } from '@/services/UsersServices'
+import { getUsers } from '@/services/UsersServices'
 import { getAllBars } from '@/services/barService'
 
 const postItems = ref([])
