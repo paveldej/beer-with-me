@@ -215,7 +215,7 @@
     <div class="options_bar">
       <div class="input_container">
         <img src="../images/search.svg" class="input_icon">
-        <b-form-input v-model="searchTerm" placeholder="Search for a bar here" class="input_field"></b-form-input>
+        <b-form-input v-model="searchTerm" @keydown.enter.prevent="fetchAllBars" placeholder="Search for a bar here" class="input_field"></b-form-input>
       </div>
       <button class="filter_button" :pressed="false" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
       <img src="../images/filter.svg" class="button_icon">
@@ -224,7 +224,7 @@
       <div class="collapse" id="collapseExample">
         <div class="card card-body">
           <label for="customRange1" class="form-label">Distance</label>
-          <input type="range" class="form-range" id="distanceRange" v-model="distance" min="1" max="50">
+          <input type="range" class="form-range" id="distanceRange" v-model="distance" @click.stop="fetchAllBars"  min="1" max="50">
           <div id="rangeValue" class="mt-2">{{ distance }} km</div>
         </div>
       </div>
@@ -259,14 +259,14 @@
 <script setup>
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import { useRouter } from 'vue-router'
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted } from 'vue'
 import {
   getAllBars
 } from '@/services/barService'
 
 // coordinates fall back to central Gothenburg
-const clientLongitude = ref(57.700436)
-const clientLatitude = ref(11.973252)
+const clientLatitude = ref(57.700436)
+const clientLongitude = ref(11.973252)
 const message = ref('')
 const bars = ref([])
 const router = useRouter()
@@ -342,20 +342,4 @@ onMounted(() => {
   setInterval(getClientLocation, 60_000)
 })
 
-// TODO: make a onSearch function that uses a timeout for typing, to optimize querying
-watch([searchTerm, distance], async () => {
-  try {
-    bars.value = await fetchAllBars(
-      searchTerm.value,
-      clientLongitude.value,
-      clientLatitude.value,
-      distance.value,
-      currentPage.value,
-      limit.value
-    )
-  } catch (err) {
-    console.error(err)
-  }
-})
 </script>
-
