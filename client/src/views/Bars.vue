@@ -207,6 +207,22 @@
     display: block;
     margin: 0 auto;
   }
+
+  @media only screen and (max-width: 600px) {
+    .filter_button {
+      max-width: 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      outline: none;
+      border: 1px solid #e5e5e5;
+      filter: drop-shadow(0px 1px 0px #efefef)
+        drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
+      transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+      position: relative;
+      transform: translateX(-30%);
+      }
+    }
 </style>
 <template>
 
