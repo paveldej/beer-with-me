@@ -1,6 +1,6 @@
 import Api from '../Api'
 
-export const getAllBars = () => Api.get('/bars')
+export const getAllBars = (params) => Api.get('/bars', { params })
   .then((res) => {
     return res.data
   })

@@ -82,7 +82,9 @@ router.put('/:id', authenticate, async (req, res, next) => {
 // Get all Bars
 router.get('/', async (req, res, next) => {
     try {
-        const bars = await Bar.find();
+        const { name } = req.query;
+
+        const bars = name ? await Bar.find({name: name}) : await Bar.find();
         res.status(200).json(bars);
     } catch (error) {
         return next(error);
