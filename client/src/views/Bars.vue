@@ -181,6 +181,7 @@
     width: 80%;
     padding: 16px;
     margin: 0 auto;
+    bottom: 0;
   }
 
   .nav_button {
@@ -190,6 +191,22 @@
     min-height: 10%;
   }
 
+  .no_result {
+    max-height: 80vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .icon {
+    height: auto;
+    max-height: 300px;
+    max-width: 300px;
+    display: block;
+    margin: 0 auto;
+  }
 </style>
 <template>
 
@@ -211,8 +228,10 @@
           <div id="rangeValue" class="mt-2">{{ distance }} km</div>
         </div>
       </div>
+
       <div class="widget-list">
         <div v-for="bar in bars" :key="bar._id" class="widget" @click="goToBarPage(bar._id)">
+
           <img v-if="bar.image_url" :src="bar.image_url" class="thumbnail" />
           <img v-else src="../images/bwm.png" class="thumbnail" />
             <div class="bar-title">{{ bar.name }}</div>
@@ -223,6 +242,10 @@
               <div>{{ bar.address.house_number }}</div>
             </div>
         </div>
+      </div>
+      <div v-if="!bars.length" class="no_result">
+        <img src="../images/spill.png" class="icon">
+        <span>No bars found.</span>
       </div>
       <br>
       <div class="page_navbar">
@@ -336,4 +359,3 @@ watch([searchTerm, distance], async () => {
 })
 </script>
 
-<style></style>
