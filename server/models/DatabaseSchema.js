@@ -3,30 +3,31 @@ import mongoose, { now } from "mongoose";
 const userSchema = new mongoose.Schema(
     {
         name: {
-            first_name: {type: String, required: true},
-            last_name: {type: String, required: true},
+            first_name: { type: String, required: true },
+            last_name: { type: String, required: true },
         },
-        email: {type: String, required: true, unique:true},
-        phone_number: {type: String, required: true, unique:true},
-        password: {type: String, required: true, unique:false}, //to be hashed / encrypted, now its just plaintext
-        is_admin: {type: Boolean, required: true}
+        email: { type: String, required: true, unique: true },
+        phone_number: { type: String, required: true, unique: true },
+        password: { type: String, required: true, unique: false }, //to be hashed / encrypted, now its just plaintext
+        is_admin: { type: Boolean, required: true }
     }
-); 
+);
 
 const reviewSchema = new mongoose.Schema(
     {
         //bar_id is a 'foreign key', rsudo chown -R $(whoami):$(whoami) .eferencing the Bar schemas objectID
-        bar_id: {type: mongoose.Schema.Types.ObjectId, required:true, ref: 'Bar'},
-        creator_id: {type: mongoose.Schema.Types.ObjectId, required:true, ref: 'User'},
+        bar_id: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'Bar' },
+        creator_id: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'User' },
 
         //we only accept integer values between 1-5 
         rating: {
-            type: Number, 
-            min: 1, 
-            max: 5, 
-            validate: {validator: Number.isInteger},
-            required: false},
-        description: {type: String, required:false},
+            type: Number,
+            min: 1,
+            max: 5,
+            validate: { validator: Number.isInteger },
+            required: false
+        },
+        description: { type: String, required: false },
     }
 )
 
@@ -61,10 +62,10 @@ const barSchema = new mongoose.Schema(
 //make the compbination of all address fields unique
 barSchema.index(
     {
-        'address.city':1,
-        'address.street':1,
-        'address.house_number':1,
-        'address.zip_code':1
+        'address.city': 1,
+        'address.street': 1,
+        'address.house_number': 1,
+        'address.zip_code': 1
     },
     {
         unique: true
@@ -75,23 +76,23 @@ barSchema.index({ location: '2dsphere' });
 //this is the schema for a beer with me post
 const beerWithMeSchema = new mongoose.Schema(
     {
-        bar_id: {type:String, required: true, ref: 'Bar'},
-        creator_id: {type:String, required: true, ref: "User"},
-        description: {type:String, required: true},
+        bar_id: { type: String, required: true, ref: 'Bar' },
+        creator_id: { type: String, required: true, ref: "User" },
+        description: { type: String, required: true },
         //this is an array of subscriber User Object Id's
-        subscribers: {type:[mongoose.Schema.Types.ObjectId], required: true, ref: 'User'}
+        subscribers: { type: [mongoose.Schema.Types.ObjectId], required: true, ref: 'User' }
     }
 )
 beerWithMeSchema.index({ bar_id: 1, creator_id: 1 }, { unique: true });
 
 const chatroomSchema = new mongoose.Schema(
     {
-        post_id: {type:mongoose.Schema.Types.ObjectId, required: true, unique: true, ref: 'Post'},
-        
+        post_id: { type: mongoose.Schema.Types.ObjectId, required: true, unique: true, ref: 'Post' },
+
         //note: use $addToSet: {message_id: ObjectId("xyz")} 
         //to prevent duplicate values when adding a message to the chatroom
         messages: {
-            type:[mongoose.Schema.Types.ObjectId], 
+            type: [mongoose.Schema.Types.ObjectId],
             required: true,
             ref: 'Message',
         }
@@ -100,17 +101,17 @@ const chatroomSchema = new mongoose.Schema(
 
 const messageSchema = new mongoose.Schema(
     {
-        timestamp: {type: Date, default: Date.now},
-        sender_id: {type:mongoose.Schema.Types.ObjectId, required: true, ref: 'User'},
-        text: {type:String, required: true, max: 1000},
+        timestamp: { type: Date, default: Date.now },
+        sender_id: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'User' },
+        text: { type: String, required: true, max: 1000 },
 
     }
-    
+
 )
 
 
 //test for creating schemas and ensuring rules
-async function testCreateCollections(){
+async function testCreateCollections() {
     //waits for mongodb to respond, creates the BeerWithMe database
     await mongoose.connect("mongodb://127.0.0.1:27017/BeerWithMeDB")
 
@@ -124,16 +125,16 @@ async function testCreateCollections(){
 
     //filling it up with dummy data
     const testUser = await userInstance.create({
-        name: {first_name: "Máté", last_name: "Stier"},
+        name: { first_name: "Máté", last_name: "Stier" },
         phone_number: "+46XXXXXXXXX",
         email: "matt1234@gmail.com",
         password: "1234",
         is_admin: true
     })
 
-        //filling it up with dummy data
+    //filling it up with dummy data
     const testSubscriber = await userInstance.create({
-        name: {first_name: "John", last_name: "Doe"},
+        name: { first_name: "John", last_name: "Doe" },
         phone_number: "+36XXXXXXXXX",
         email: "johndoe@beerwithme.com",
         password: "2025",
@@ -169,13 +170,13 @@ async function testCreateCollections(){
             sender_id: testUser._id,
             text: "Hello World!"
         }
-    ) 
+    )
     const testChatroom = await chatroomInstance.create(
         {
             post_id: testPost._id,
-            messages: [testMessage._id, testMessage._id] 
+            messages: [testMessage._id, testMessage._id]
         }
-    ) 
+    )
 
     const testReview = await reviewInstance.create(
         {
@@ -202,4 +203,4 @@ async function testCreateCollections(){
 //run test
 //testCreateCollections()
 
-export { beerWithMeSchema, reviewSchema, userSchema, barSchema, chatroomSchema, messageSchema}; 
+export { beerWithMeSchema, reviewSchema, userSchema, barSchema, chatroomSchema, messageSchema }; 

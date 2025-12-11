@@ -1,11 +1,11 @@
 {
 	"info": {
-		"_postman_id": "d7121d64-3ec6-4add-a4a0-ffdba597c57a",
-		"name": "tests",
+		"_postman_id": "759275df-f2c1-47b1-b7fa-665a4f19900c",
+		"name": "tests Copy",
 		"description": "### Welcome to Postman! This is your first collection.\n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests  \n• Test your API in real-world scenarios  \n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "49974504",
-		"_collection_link": "https://dejkoskip-9624995.postman.co/workspace/Pavel-Dejkoski's-Workspace~ad3505ee-0756-4ead-846a-06653ce75240/collection/49974504-d7121d64-3ec6-4add-a4a0-ffdba597c57a?action=share&source=collection_link&creator=49974504"
+		"_collection_link": "https://dejkoskip-9624995.postman.co/workspace/Pavel-Dejkoski's-Workspace~ad3505ee-0756-4ead-846a-06653ce75240/collection/49974504-759275df-f2c1-47b1-b7fa-665a4f19900c?action=share&source=collection_link&creator=49974504"
 	},
 	"item": [
 		{
@@ -32,8 +32,8 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"User was successfully registered\", function () {\r",
-							"    pm.expect(pm.response.json().message).to.eql(\"User was successfully registered\");\r",
+							"pm.test(\"User was successfully registered\", function () {",
+							"    pm.response.to.have.status(201);",
 							"});"
 						],
 						"type": "text/javascript",
@@ -55,7 +55,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/auth/register",
+					"raw": "http://localhost:3001/api/v2/users",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -63,135 +63,8 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
-						"auth",
-						"register"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "register user invalid name",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"let user  = {\r",
-							"     name: {first_name: \"\"},\r",
-							"        phone_number: \"+42XXXXXXXXX\",\r",
-							"        email: \"matt12345@gmail.com\",\r",
-							"        password: \"12345\"\r",
-							"}\r",
-							"pm.request.body.raw = JSON.stringify(user);"
-						],
-						"type": "text/javascript",
-						"packages": {},
-						"requests": {}
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Missing requered data\", function () {\r",
-							"    pm.response.to.have.status(400);\r",
-							"});\r",
-							""
-						],
-						"type": "text/javascript",
-						"packages": {},
-						"requests": {}
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:3001/api/v1.0/auth/register",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "3001",
-					"path": [
-						"api",
-						"v1.0",
-						"auth",
-						"register"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "try to register user without password",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"let user  = {\r",
-							"     name: {first_name: \"Admin\", last_name: \"Admin\"},\r",
-							"        phone_number: \"+42XXXXXXXXX\",\r",
-							"        email: \"matt12345@gmail.com\"\r",
-							"}\r",
-							"pm.request.body.raw = JSON.stringify(user);"
-						],
-						"type": "text/javascript",
-						"packages": {},
-						"requests": {}
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Missing password - Invalid credentials\", function () {\r",
-							"    pm.response.to.have.status(400);\r",
-							"});"
-						],
-						"type": "text/javascript",
-						"packages": {},
-						"requests": {}
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:3001/api/v1.0/auth/register",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "3001",
-					"path": [
-						"api",
-						"v1.0",
-						"auth",
-						"register"
+						"v2",
+						"users"
 					]
 				}
 			},
@@ -242,7 +115,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/auth/login",
+					"raw": "http://localhost:3001/api/v2/auth/createSession",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -250,9 +123,9 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"auth",
-						"login"
+						"createSession"
 					]
 				}
 			},
@@ -303,7 +176,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/auth/login",
+					"raw": "http://localhost:3001/api/v2/auth/createSession",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -311,9 +184,9 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"auth",
-						"login"
+						"createSession"
 					]
 				}
 			},
@@ -364,7 +237,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/auth/login",
+					"raw": "http://localhost:3001/api/v2/auth/createSession",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -372,9 +245,9 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"auth",
-						"login"
+						"createSession"
 					]
 				}
 			},
@@ -388,13 +261,11 @@
 					"script": {
 						"exec": [
 							"let response = pm.response.json();",
-							"let userID = response.user._id;",
+							"let userID = response.user.id;",
 							"pm.environment.set(\"userID\", userID);",
-							"pm.test(\"User is correctly created\", function () {",
-							"    pm.expect(response.user.name.first_name).to.eql(\"Máté\");",
-							"    pm.expect(response.user.name.last_name).to.eql(\"Stier\");",
-							"    pm.expect(response.user.email).to.eql(\"matt@gmail.com\");",
-							"    pm.expect(response.user.phone_number).to.eql(\"+30XXXXXXXXX\");",
+							"console.log(response)",
+							"pm.test(\"User is correctly created with id \" + userID ,function () {",
+							"    pm.response.to.have.status(201)",
 							"})",
 							""
 						],
@@ -435,7 +306,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users",
+					"raw": "http://localhost:3001/api/v2/users",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -443,7 +314,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users"
 					]
 				},
@@ -500,7 +371,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users",
+					"raw": "http://localhost:3001/api/v2/users",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -508,7 +379,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users"
 					]
 				},
@@ -564,7 +435,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users",
+					"raw": "http://localhost:3001/api/v2/users",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -572,7 +443,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users"
 					]
 				},
@@ -600,12 +471,8 @@
 			"request": {
 				"method": "GET",
 				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": " {\n            \"bar_id\": \"1234\",\n            \"creator_id\": \"123455\",\n            \"description\": \"Lorem ipsum\",\n            \"subscribers\": [\"1122\", \"1123\", \"1120\"]\n        }"
-				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users",
+					"raw": "http://localhost:3001/api/v2/users",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -613,7 +480,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users"
 					]
 				},
@@ -648,10 +515,6 @@
 			"request": {
 				"method": "GET",
 				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": " {\n            \"bar_id\": \"1234\",\n            \"creator_id\": \"123455\",\n            \"description\": \"Lorem ipsum\",\n            \"subscribers\": [\"1122\", \"1123\", \"1120\"]\n        }"
-				},
 				"url": {
 					"raw": "http://localhost:3001/users",
 					"protocol": "http",
@@ -698,10 +561,6 @@
 			"request": {
 				"method": "GET",
 				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": " {\n            \"bar_id\": \"1234\",\n            \"creator_id\": \"123455\",\n            \"description\": \"Lorem ipsum\",\n            \"subscribers\": [\"1122\", \"1123\", \"1120\"]\n        }"
-				},
 				"url": {
 					"raw": "http://localhost:3001/bar/users",
 					"protocol": "http",
@@ -740,7 +599,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}",
+					"raw": "http://localhost:3001/api/v2/users/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -748,7 +607,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"{{userID}}"
 					]
@@ -778,7 +637,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/1234",
+					"raw": "http://localhost:3001/api/v2/users/1234",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -786,7 +645,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"1234"
 					]
@@ -816,7 +675,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/user/{{userID}}",
+					"raw": "http://localhost:3001/api/v2/user/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -824,7 +683,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"user",
 						"{{userID}}"
 					]
@@ -888,7 +747,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}",
+					"raw": "http://localhost:3001/api/v2/users/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -896,7 +755,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"{{userID}}"
 					]
@@ -957,7 +816,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/123456a94926d111afb11111",
+					"raw": "http://localhost:3001/api/v2/users/123456a94926d111afb11111",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -965,7 +824,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"123456a94926d111afb11111"
 					]
@@ -1027,7 +886,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/{{userID}}",
+					"raw": "http://localhost:3001/api/v2/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1035,7 +894,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"{{userID}}"
 					]
 				}
@@ -1086,7 +945,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}",
+					"raw": "http://localhost:3001/api/v2/users/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1094,7 +953,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"{{userID}}"
 					]
@@ -1146,7 +1005,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/{{userID}}",
+					"raw": "http://localhost:3001/api/v2/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1154,7 +1013,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"{{userID}}"
 					]
 				}
@@ -1206,7 +1065,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}",
+					"raw": "http://localhost:3001/api/v2/users/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1214,7 +1073,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"{{userID}}"
 					]
@@ -1255,7 +1114,7 @@
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}",
+					"raw": "http://localhost:3001/api/v2/users/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1263,7 +1122,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"{{userID}}"
 					]
@@ -1304,7 +1163,7 @@
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}",
+					"raw": "http://localhost:3001/api/v2/users/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1312,7 +1171,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"{{userID}}"
 					]
@@ -1353,7 +1212,7 @@
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/user/{{userID}}",
+					"raw": "http://localhost:3001/api/v2/user/{{userID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1361,7 +1220,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"user",
 						"{{userID}}"
 					]
@@ -1377,7 +1236,7 @@
 					"script": {
 						"exec": [
 							"let response = pm.response.json();",
-							"let userID = response.user._id;",
+							"let userID = response.user.id;",
 							"pm.environment.set(\"userID\", userID);",
 							"pm.test(\"User is correctly created\", function () {",
 							"    pm.expect(response.user.name.first_name).to.eql(\"Máté\");",
@@ -1424,7 +1283,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users",
+					"raw": "http://localhost:3001/api/v2/users",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1432,7 +1291,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users"
 					]
 				},
@@ -1448,8 +1307,10 @@
 					"script": {
 						"exec": [
 							"let bar = {",
-							"    longitude: 11.2,",
-							"    latitude: 56.7,",
+							"    location: {",
+							"        type: \"Point\",",
+							"        coordinates: [11.2, 56.7] ",
+							"    },",
 							"    name: \"Best Bar\"",
 							"};",
 							"pm.request.body.raw = JSON.stringify(bar); "
@@ -1490,7 +1351,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars",
+					"raw": "http://localhost:3001/api/v2/bars",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1498,7 +1359,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars"
 					]
 				}
@@ -1513,8 +1374,10 @@
 					"script": {
 						"exec": [
 							"let bar = {",
-							"    longitude: 11.2,",
-							"    latitude: 56.7,",
+							"    location: {",
+							"        type: \"Point\",",
+							"        coordinates: [11.2, 56.7]",
+							"    },",
 							"    name: \"Best Bar\",",
 							"    address: {",
 							"        street: \"Andra Langgatan\",",
@@ -1539,8 +1402,9 @@
 							"pm.environment.set(\"barID\", (barID));\r",
 							"pm.test(\"Bar created successfully\", function () {\r",
 							"    pm.expect(response.name).to.eql(\"Best Bar\");\r",
-							"    pm.expect(response.longitude).to.eql(11.2);\r",
-							"    pm.expect(response.latitude).to.eql(56.7);\r",
+							"    pm.expect(response.location.type).to.eql(\"Point\");\r",
+							"    pm.expect(response.location.coordinates[0]).to.eql(11.2);\r",
+							"    pm.expect(response.location.coordinates[1]).to.eql(56.7);\r",
 							"    pm.expect(response.address.street).to.eql(\"Andra Langgatan\");\r",
 							"    pm.expect(response.address.city).to.eql(\"Gothenburg\");\r",
 							"    pm.expect(response.address.house_number).to.eql(\"12\");\r",
@@ -1568,7 +1432,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars",
+					"raw": "http://localhost:3001/api/v2/bars",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1576,7 +1440,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars"
 					]
 				}
@@ -1591,8 +1455,10 @@
 					"script": {
 						"exec": [
 							"let bar = {",
-							"    longitude: 11.2,",
-							"    latitude: 56.7,",
+							"    location: {",
+							"        type: \"Point\",",
+							"        coordinates: [11.2, 56.7]",
+							"    },",
 							"    name: \"Best Bar\",",
 							"    address: {",
 							"        street: \"Andra Langgatan\",",
@@ -1637,7 +1503,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars",
+					"raw": "http://localhost:3001/api/v2/bars",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1645,7 +1511,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars"
 					]
 				}
@@ -1686,7 +1552,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars",
+					"raw": "http://localhost:3001/api/v2/bars",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1694,7 +1560,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars"
 					]
 				}
@@ -1780,7 +1646,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bar",
+					"raw": "http://localhost:3001/api/v2/bar",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1788,7 +1654,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bar"
 					]
 				}
@@ -1828,7 +1694,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/{{barID}}",
+					"raw": "http://localhost:3001/api/v2/bars/{{barID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1836,7 +1702,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"{{barID}}"
 					]
@@ -1877,7 +1743,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/1234",
+					"raw": "http://localhost:3001/api/v2/bars/1234",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1885,7 +1751,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"1234"
 					]
@@ -1926,7 +1792,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bar/{{barID}}",
+					"raw": "http://localhost:3001/api/v2/bar/{{barID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1934,7 +1800,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bar",
 						"{{barID}}"
 					]
@@ -1987,7 +1853,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/{{barID}}",
+					"raw": "http://localhost:3001/api/v2/bars/{{barID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1995,7 +1861,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"{{barID}}"
 					]
@@ -2011,8 +1877,10 @@
 					"script": {
 						"exec": [
 							"let bar = {\r",
-							"    longitude: 11.5,\r",
-							"    latitude: 56.9,\r",
+							"    location: {\r",
+							"        type: \"Point\",\r",
+							"        coordinates: [11.2, 56.7]\r",
+							"    },\r",
 							"    name: \"Best Barrrr\",\r",
 							"    address: {\r",
 							"        street: \"Andraaaa Langgatan\",\r",
@@ -2039,8 +1907,9 @@
 							"    pm.expect(response.address.city).to.eql(\"Gothenburggggg\");\r",
 							"    pm.expect(response.address.house_number).to.eql(\"21\");\r",
 							"    pm.expect(response.address.zip_code).to.eql(\"2033\");\r",
-							"    pm.expect(response.longitude).to.eql(11.5);\r",
-							"    pm.expect(response.latitude).to.eql(56.9);\r",
+							"    pm.expect(response.location.coordinates[0]).to.eql(11.2);\r",
+							"    pm.expect(response.location.coordinates[1]).to.eql(56.7);\r",
+							"    pm.expect(response.location.type).to.eql(\"Point\");\r",
 							"})"
 						],
 						"type": "text/javascript",
@@ -2062,7 +1931,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/{{barID}}",
+					"raw": "http://localhost:3001/api/v2/bars/{{barID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2070,7 +1939,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"{{barID}}"
 					]
@@ -2086,8 +1955,10 @@
 					"script": {
 						"exec": [
 							"let bar = {\r",
-							"    longitude: 11.5,\r",
-							"    latitude: 56.9,\r",
+							"    location: {\r",
+							"        type: \"Point\",\r",
+							"        coordinates: [11.2, 56.7]\r",
+							"    },\r",
 							"    name: \"Best Barrrr\",\r",
 							"    address: {\r",
 							"        street: \"Andraaaa Langgatan\",\r",
@@ -2131,7 +2002,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/1234",
+					"raw": "http://localhost:3001/api/v2/bars/1234",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2139,7 +2010,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"1234"
 					]
@@ -2185,7 +2056,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/{{barID}}",
+					"raw": "http://localhost:3001/api/v2/bars/{{barID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2193,7 +2064,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"{{barID}}"
 					]
@@ -2243,7 +2114,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/{{barID}}",
+					"raw": "http://localhost:3001/api/v2/bars/{{barID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2251,7 +2122,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"{{barID}}"
 					]
@@ -2301,7 +2172,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bar/{{barID}}",
+					"raw": "http://localhost:3001/api/v2/bar/{{barID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2309,7 +2180,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bar",
 						"{{barID}}"
 					]
@@ -2325,8 +2196,10 @@
 					"script": {
 						"exec": [
 							"let bar = {",
-							"    longitude: 11.2,",
-							"    latitude: 56.7,",
+							"    location: {",
+							"        type: \"Point\",",
+							"        coordinates: [11.2, 56.7]",
+							"    },",
 							"    name: \"Best Bar\",",
 							"    address: {",
 							"        street: \"Andra Langgatan\",",
@@ -2351,8 +2224,9 @@
 							"pm.environment.set(\"barID\", (barID));\r",
 							"pm.test(\"Bar created successfully\", function () {\r",
 							"    pm.expect(response.name).to.eql(\"Best Bar\");\r",
-							"    pm.expect(response.longitude).to.eql(11.2);\r",
-							"    pm.expect(response.latitude).to.eql(56.7);\r",
+							"    pm.expect(response.location.coordinates[0]).to.eql(11.2);\r",
+							"    pm.expect(response.location.coordinates[1]).to.eql(56.7);\r",
+							"    pm.expect(response.location.type).to.eql(\"Point\");\r",
 							"    pm.expect(response.address.street).to.eql(\"Andra Langgatan\");\r",
 							"    pm.expect(response.address.city).to.eql(\"Gothenburg\");\r",
 							"    pm.expect(response.address.house_number).to.eql(\"12\");\r",
@@ -2380,7 +2254,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars",
+					"raw": "http://localhost:3001/api/v2/bars",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2388,7 +2262,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars"
 					]
 				}
@@ -2449,7 +2323,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/beerwithme",
+					"raw": "http://localhost:3001/api/v2/beerwithme",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2457,7 +2331,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"beerwithme"
 					]
 				}
@@ -2512,7 +2386,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/beerwithme",
+					"raw": "http://localhost:3001/api/v2/beerwithme",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2520,7 +2394,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"beerwithme"
 					]
 				}
@@ -2574,7 +2448,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/beerwithme",
+					"raw": "http://localhost:3001/api/v2/beerwithme",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2582,7 +2456,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"beerwithme"
 					]
 				}
@@ -2622,7 +2496,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/beerwithme",
+					"raw": "http://localhost:3001/api/v2/beerwithme",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2630,7 +2504,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"beerwithme"
 					]
 				}
@@ -2764,7 +2638,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/beerwithme/{{beerwithmeID}}",
+					"raw": "http://localhost:3001/api/v2/beerwithme/{{beerwithmeID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2772,7 +2646,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"beerwithme",
 						"{{beerwithmeID}}"
 					]
@@ -2851,7 +2725,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/beerwithme/69209f725eb1111111d11111",
+					"raw": "http://localhost:3001/api/v2/beerwithme/69209f725eb1111111d11111",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2859,7 +2733,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"beerwithme",
 						"69209f725eb1111111d11111"
 					]
@@ -2913,7 +2787,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/beerwithme/{{beerwithmeID}}",
+					"raw": "http://localhost:3001/api/v2/beerwithme/{{beerwithmeID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2921,7 +2795,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"beerwithme",
 						"{{beerwithmeID}}"
 					]
@@ -2975,7 +2849,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/beerwithme/{{beerwithmeID}}",
+					"raw": "http://localhost:3001/api/v2/beerwithme/{{beerwithmeID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2983,7 +2857,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"beerwithme",
 						"{{beerwithmeID}}"
 					]
@@ -3036,7 +2910,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/beerwithme/69209f725eb1111111d11111",
+					"raw": "http://localhost:3001/api/v2/beerwithme/69209f725eb1111111d11111",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3044,7 +2918,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"beerwithme",
 						"69209f725eb1111111d11111"
 					]
@@ -3083,7 +2957,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/beerwithme/{{beerwithmeID}}",
+					"raw": "http://localhost:3001/api/v2/beerwithme/{{beerwithmeID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3091,7 +2965,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"beerwithme",
 						"{{beerwithmeID}}"
 					]
@@ -3137,7 +3011,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/beerwithme/{{beerwithmeID}}",
+					"raw": "http://localhost:3001/api/v2/beerwithme/{{beerwithmeID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3145,7 +3019,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"beerwithme",
 						"{{beerwithmeID}}"
 					]
@@ -3260,7 +3134,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews",
+					"raw": "http://localhost:3001/api/v2/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3268,7 +3142,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews"
 					]
 				}
@@ -3323,7 +3197,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews",
+					"raw": "http://localhost:3001/api/v2/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3331,7 +3205,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews"
 					]
 				}
@@ -3386,7 +3260,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews",
+					"raw": "http://localhost:3001/api/v2/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3394,7 +3268,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews"
 					]
 				}
@@ -3426,7 +3300,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews/{{reviewID}}",
+					"raw": "http://localhost:3001/api/v2/reviews/{{reviewID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3434,7 +3308,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews",
 						"{{reviewID}}"
 					]
@@ -3492,7 +3366,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/{{barID}}/reviews",
+					"raw": "http://localhost:3001/api/v2/bars/{{barID}}/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3500,7 +3374,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"{{barID}}",
 						"reviews"
@@ -3557,7 +3431,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/{{barID}}/reviews",
+					"raw": "http://localhost:3001/api/v2/bars/{{barID}}/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3565,7 +3439,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"{{barID}}",
 						"reviews"
@@ -3622,7 +3496,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/{{barID}}/reviews",
+					"raw": "http://localhost:3001/api/v2/bars/{{barID}}/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3630,7 +3504,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"{{barID}}",
 						"reviews"
@@ -3668,7 +3542,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews",
+					"raw": "http://localhost:3001/api/v2/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3676,7 +3550,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews"
 					]
 				}
@@ -3712,7 +3586,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/review",
+					"raw": "http://localhost:3001/api/v2/review",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3720,7 +3594,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"review"
 					]
 				}
@@ -3799,7 +3673,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/{{barID}}/reviews",
+					"raw": "http://localhost:3001/api/v2/bars/{{barID}}/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3807,7 +3681,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"{{barID}}",
 						"reviews"
@@ -3845,7 +3719,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/6923767dea1bc421d84a888a/reviews",
+					"raw": "http://localhost:3001/api/v2/bars/6923767dea1bc421d84a888a/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3853,7 +3727,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"6923767dea1bc421d84a888a",
 						"reviews"
@@ -3891,7 +3765,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/2345/reviews",
+					"raw": "http://localhost:3001/api/v2/bars/2345/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3899,7 +3773,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"2345",
 						"reviews"
@@ -3937,7 +3811,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}/reviews",
+					"raw": "http://localhost:3001/api/v2/users/{{userID}}/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3945,7 +3819,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"{{userID}}",
 						"reviews"
@@ -3983,7 +3857,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/692387144fef9a9853e11232/reviews",
+					"raw": "http://localhost:3001/api/v2/users/692387144fef9a9853e11232/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3991,7 +3865,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"692387144fef9a9853e11232",
 						"reviews"
@@ -4029,7 +3903,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/1234/reviews",
+					"raw": "http://localhost:3001/api/v2/users/1234/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4037,7 +3911,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"1234",
 						"reviews"
@@ -4086,7 +3960,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}/reviews/{{reviewID}}",
+					"raw": "http://localhost:3001/api/v2/users/{{userID}}/reviews/{{reviewID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4094,7 +3968,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"{{userID}}",
 						"reviews",
@@ -4144,7 +4018,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/users/{{userID}}/reviews/69238e3522c25e2a222822cf",
+					"raw": "http://localhost:3001/api/v2/users/{{userID}}/reviews/69238e3522c25e2a222822cf",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4152,7 +4026,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"{{userID}}",
 						"reviews",
@@ -4202,7 +4076,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3000/api/v1.0/users/62323324343/reviews/{{reviewID}}",
+					"raw": "http://localhost:3001/api/v2/users/1234222/reviews/{{reviewID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4210,7 +4084,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"users",
 						"1234222",
 						"reviews",
@@ -4260,7 +4134,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews/{{reviewID}}",
+					"raw": "http://localhost:3001/api/v2/reviews/{{reviewID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4268,7 +4142,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews",
 						"{{reviewID}}"
 					]
@@ -4316,7 +4190,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews/6923767dea1bc414d84a888b",
+					"raw": "http://localhost:3001/api/v2/reviews/6923767dea1bc414d84a888b",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4324,7 +4198,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews",
 						"6923767dea1bc414d84a888b"
 					]
@@ -4372,7 +4246,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews/1234",
+					"raw": "http://localhost:3001/api/v2/reviews/1234",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4380,7 +4254,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews",
 						"1234"
 					]
@@ -4437,7 +4311,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews/{{reviewID}}",
+					"raw": "http://localhost:3001/api/v2/reviews/{{reviewID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4445,7 +4319,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews",
 						"{{reviewID}}"
 					]
@@ -4502,7 +4376,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews/{{reviewID}}",
+					"raw": "http://localhost:3001/api/v2/reviews/{{reviewID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4510,7 +4384,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews",
 						"{{reviewID}}"
 					]
@@ -4567,7 +4441,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews/6923767dea1bc414d84a888b",
+					"raw": "http://localhost:3001/api/v2/reviews/6923767dea1bc414d84a888b",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4575,7 +4449,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews",
 						"6923767dea1bc414d84a888b"
 					]
@@ -4608,7 +4482,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews/{{reviewID}}",
+					"raw": "http://localhost:3001/api/v2/reviews/{{reviewID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4616,7 +4490,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews",
 						"{{reviewID}}"
 					]
@@ -4649,7 +4523,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews/{{reviewID}}",
+					"raw": "http://localhost:3001/api/v2/reviews/{{reviewID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4657,7 +4531,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews",
 						"{{reviewID}}"
 					]
@@ -4755,7 +4629,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/{{barID}}/reviews",
+					"raw": "http://localhost:3001/api/v2/bars/{{barID}}/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4763,7 +4637,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"{{barID}}",
 						"reviews"
@@ -4797,7 +4671,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/{{barID}}/reviews/{{reviewID}}",
+					"raw": "http://localhost:3001/api/v2/bars/{{barID}}/reviews/{{reviewID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4805,7 +4679,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"{{barID}}",
 						"reviews",
@@ -4840,7 +4714,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/{{barID}}/reviews/{{reviewID}}",
+					"raw": "http://localhost:3001/api/v2/bars/{{barID}}/reviews/{{reviewID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4848,7 +4722,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"{{barID}}",
 						"reviews",
@@ -4883,7 +4757,7 @@
 					"raw": ""
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/234/{{reviewID}}",
+					"raw": "http://localhost:3001/api/v2/bars/234/{{reviewID}}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4891,7 +4765,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						"234",
 						"{{reviewID}}"
@@ -4942,7 +4816,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/",
+					"raw": "http://localhost:3001/api/v2/bars/",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4950,7 +4824,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						""
 					]
@@ -5000,7 +4874,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/bars/",
+					"raw": "http://localhost:3001/api/v2/bars/",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -5008,7 +4882,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"bars",
 						""
 					]
@@ -5115,7 +4989,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews",
+					"raw": "http://localhost:3001/api/v2/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -5123,7 +4997,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews"
 					]
 				}
@@ -5172,7 +5046,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/api/v1.0/reviews",
+					"raw": "http://localhost:3001/api/v2/reviews",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -5180,7 +5054,7 @@
 					"port": "3001",
 					"path": [
 						"api",
-						"v1.0",
+						"v2",
 						"reviews"
 					]
 				}

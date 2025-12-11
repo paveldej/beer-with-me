@@ -289,7 +289,7 @@ const router = useRouter()
 
 // pagination
 const currentPage = ref(1)
-const limit = ref(2)
+const limit = ref(5)
 
 // filtering
 const searchTerm = ref('')

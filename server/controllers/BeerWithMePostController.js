@@ -29,28 +29,9 @@ router.patch("/:id", authenticate, async (req, res, next) => {
             return next(new AppError("beerWithMe not found", 404));
         }
 
-        const updates = req.body;
-        for (let key in updates) {
-            if (key == "subscribers") {
-                if (!updates[key]) continue;
-                if (!Array.isArray(beer.subscribers)) {
-                    beer.subscribers = [];
-                }
-                if (Array.isArray(updates[key])) {
-                    updates[key].forEach((sub) => {
-                        if (!beer.subscribers.includes(sub)) {
-                            beer.subscribers.push(sub);
-                        }
-                    });
-                } else {
-                    if (!beer.subscribers.includes(updates[key])) {
-                        beer.subscribers.push(updates[key]);
-                    }
-                }
-            } else if (updates[key] !== undefined) {
-                beer[key] = updates[key];
-            }
-        }
+        beer.description = (req.body.description || beer.description)
+        beer.subscribers = (req.body.subscribers || beer.subscribers) 
+
         await beer.save();
         res.status(200).json(beer);
     } catch (error) {
