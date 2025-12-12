@@ -11,7 +11,14 @@ const router = express.Router();
 // Get all Reviews
 router.get("/", async (req, res, next) => {
     try {
-        const review = await Review.find();
+        const { expand } = req.query;
+
+        let querry = Review.find();
+        if (expand === "true") {
+            querry = querry.populate("bar_id", "name").populate("creator_id", "email");
+        }
+
+        const review = await querry;
         res.status(200).json(review);
     } catch (error) {
         return next(error);

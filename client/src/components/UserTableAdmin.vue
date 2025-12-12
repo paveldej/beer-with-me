@@ -3,15 +3,24 @@
     <Alert :message="message" :variant="'info'" @close="message = ''" />
     <b-container fluid>
       <div class="interaction-elements">
-        <button @click="openAddModal" class="button-add"> + Add New User </button>
+        <button @click="openAddModal" class="button-add">+ Add New User</button>
       </div>
 
       <!-- table with actions -->
-      <BTable striped hover responsive :items="userItems" :fields="tableFields" class="table-users">
+      <BTable
+        striped
+        hover
+        responsive
+        :items="userItems"
+        :fields="tableFields"
+        class="table-users"
+      >
         <!-- custom content for 'actions' cell -->
         <template #cell(actions)="{ item }">
           <div class="action-cell">
-            <button @click="openEditModal(item)" class="button-edit"> Edit </button>
+            <button @click="openEditModal(item)" class="button-edit">
+              Edit
+            </button>
             <button @click="handleDeleteById(item._id)" class="button-delete">
               Delete
             </button>
@@ -56,15 +65,18 @@
             required
           />
         </div>
-        <div class="mb-3">
+        <div v-if="!isEditing" class="mb-3">
           <label class="form-label">Password</label>
           <input class="form-control" v-model="formData.password" required />
         </div>
-        <div class="mb-3">
+        <div v-if="!isEditing" class="mb-3">
           <label class="form-label">Is Admin</label>
           <BFormSelect
             v-model="formData.is_admin"
-            :options="[{item: true, name: 'yes'}, {item: false, name: 'no'}]"
+            :options="[
+              { item: true, name: 'yes' },
+              { item: false, name: 'no' }
+            ]"
             class="mb-3"
             value-field="item"
             text-field="name"
@@ -96,7 +108,6 @@ const tableFields = [
   { key: 'name.last_name', label: 'Last Name', sortable: true },
   { key: 'email', label: 'Email', sortable: true },
   { key: 'phone_number', label: 'Phone Number', sortable: true },
-  { key: 'password', label: 'Password' },
   { key: 'is_admin', label: 'Is Admin', sortable: true },
   { key: 'actions', label: 'Actions' }
 ]
@@ -155,16 +166,19 @@ const openEditModal = (item) => {
   }
 
   formData.email = item.email
-  formData.password = item.password
   formData.phone_number = item.phone_number
-  formData.is_admin = item.is_admin
   showModal.value = true
 }
 
 // handle udtade and create
 const handleSave = () => {
   if (isEditing.value) {
-    putUser(formData._id, formData)
+    // update user
+    putUser(formData._id, {
+      name: formData.name,
+      email: formData.email,
+      phone_number: formData.phone_number
+    })
       .then(() => {
         message.value = 'User updated successfully'
         // refresh table
@@ -176,17 +190,14 @@ const handleSave = () => {
         message.value = 'Failed to update a user'
       })
   } else {
-    // create a body for request
-    const payload = {
+    // create user
+    addUser({
       name: formData.name,
-
       email: formData.email,
       password: formData.password,
       phone_number: formData.phone_number,
       is_admin: formData.is_admin
-    }
-
-    addUser(payload)
+    })
       .then(() => {
         message.value = 'User created successfully'
         loadUsers() // Refresh table
@@ -227,12 +238,12 @@ const handleDeleteById = (id) => {
 :deep(.table-users th),
 :deep(.table-users td) {
   background-color: rgba(0, 0, 0, 0.5) !important;
-  color: #B4BEFE !important;
+  color: #b4befe !important;
 }
 
 :deep(.table-users tbody tr:hover td) {
   background-color: rgba(0, 0, 0, 0.7) !important;
-  color: #B4BEFE !important;
+  color: #b4befe !important;
 }
 
 .interaction-elements {

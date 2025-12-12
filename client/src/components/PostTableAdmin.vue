@@ -12,12 +12,27 @@
 
         <!-- table with actions -->
         <BTable striped hover responsive :items="postItems" :fields="tableFields" id="post-table" class="table-posts">
-        <!-- template for subscribers -->
+        <template #cell(bar_id)="{ value }">
+          <div>
+            <span>
+              {{ value.name }}
+            </span>
+          </div>
+        </template>
+
+        <template #cell(creator_id)="{ value }">
+          <div>
+            <span>
+              {{ value.email }}
+            </span>
+          </div>
+        </template>
+
         <template #cell(subscribers)="{ value }">
           <div class="subscriber-cell">
             <span v-if="!value || value.length === 0"> No subscribers </span>
-            <span v-for="(subId, index) in value" :key="index">
-              {{ subId }}
+            <span v-for="(sub, index) in value" :key="index">
+              {{ sub.email }}
             </span>
           </div>
         </template>
@@ -54,16 +69,16 @@
     </b-container>
 
     <!-- add/edit modal(popup) -->
-    <BModal v-model="showModal" :title="isEditing ? 'Edit Post' : 'Add New Post'" @ok="handleSave" ok-title="Save">
+    <BModal v-model="showModal" :title="isEditing ? 'Edit Post' : 'Add New Post'" @ok="handleSave" @cancel="loadPosts" ok-title="Save">
       <form ref="form" @submit.stop.prevent="handleSave">
         <div class="mb-3">
-          <label class="form-label">Bar ID</label>
-          <input class="form-control" v-model="formData.bar_id" required />
+          <label class="form-label">Bar Name</label>
+          <input class="form-control" v-model="formData.bar.name" required />
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Creator ID</label>
-          <input class="form-control" v-model="formData.creator_id" required />
+          <label class="form-label">Creator Email</label>
+          <input class="form-control" v-model="formData.creator.email" required />
         </div>
 
         <div class="mb-3">
@@ -75,7 +90,7 @@
           <label class="form-label">Subscribers</label>
 
           <div v-for="(_, index) in formData.subscribers" :key="index">
-            <input class="form-control" v-model="formData.subscribers[index]" required />
+            <input class="form-control" v-model="formData.subscribers[index].email" required />
             <b-button variant="outline-danger" @click="removeSubscriber(index)">
               Delete
             </b-button>
@@ -100,15 +115,19 @@ import {
 
 import { ref, onMounted, reactive, watch } from 'vue'
 import Alert from './Alert.vue'
+import { getUsers } from '@/services/UsersServices'
+import { getAllBars } from '@/services/barService'
 
 const postItems = ref([])
+
 const message = ref('')
+
 const showModal = ref(false)
 const isEditing = ref(false)
 
 const tableFields = [
-  { key: 'bar_id', label: 'Bar ID', sortable: true },
-  { key: 'creator_id', label: 'Creator ID', sortable: true },
+  { key: 'bar_id', label: 'Bar', sortable: true },
+  { key: 'creator_id', label: 'Creator', sortable: true },
   { key: 'description', label: 'Description' },
   { key: 'subscribers', label: 'Subscribers' },
   { key: 'actions', label: 'Actions' }
@@ -121,10 +140,10 @@ const barId = ref('')
 
 const formData = reactive({
   _id: null,
-  bar_id: '',
-  creator_id: '',
+  bar: {},
+  creator: {},
   description: '',
-  subscribers: []
+  subscribers: [{ email: '' }]
 })
 
 onMounted(() => {
@@ -146,7 +165,8 @@ const loadPosts = () => {
   const params = {
     page: currentPage.value,
     limit: perPage.value,
-    barId: barId.value
+    barId: barId.value,
+    expand: true
   }
 
   getBeerWithMes(params)
@@ -172,7 +192,7 @@ const loadPosts = () => {
 
 // helper function for subscriber input
 const addSubscriber = () => {
-  formData.subscribers.push('')
+  formData.subscribers.push({ email: '' })
 }
 
 // helper function for subscriber input
@@ -185,8 +205,8 @@ const openAddModal = () => {
   isEditing.value = false
   // Reset form data
   formData._id = null
-  formData.creator_id = ''
-  formData.bar_id = ''
+  formData.creator = {}
+  formData.bar = {}
   formData.description = ''
   formData.subscribers = []
   showModal.value = true
@@ -196,53 +216,70 @@ const openAddModal = () => {
 const openEditModal = (item) => {
   isEditing.value = true
   formData._id = item._id
-  formData.creator_id = item.creator_id
-  formData.bar_id = item.bar_id
+  formData.creator = item.creator_id
+  formData.bar = item.bar_id
   formData.description = item.description
   if (Array.isArray(item.subscribers)) {
-    formData.subscribers = [...item.subscribers]
+    formData.subscribers = item.subscribers
   } else {
     formData.subscribers = []
   }
   showModal.value = true
 }
 
-// handle udtade and create
-const handleSave = () => {
-  const cleanSubscribers = formData.subscribers.filter(
-    (id) => id && id.trim() !== ''
-  )
+const handleSave = async () => {
+  const cleanSubscribers = formData.subscribers
+    .filter(sub => sub.email && sub.email.trim() !== '')
+    .map(sub => ({ ...sub, email: sub.email.trim() }))
 
   const payload = {
-    bar_id: formData.bar_id,
-    creator_id: formData.creator_id,
     description: formData.description,
-    subscribers: cleanSubscribers
+    subscribers: []
   }
 
-  if (isEditing.value) {
-    editBeerWithMe(formData._id, payload)
-      .then(() => {
-        message.value = 'Post updated successfully'
-        // refresh table
-        loadPosts()
-        showModal.value = false
-      })
-      .catch((err) => {
-        console.error(err)
-        message.value = 'Failed to update a post'
-      })
-  } else {
-    addBeerWithMe(payload)
-      .then(() => {
-        message.value = 'Post created successfully'
-        loadPosts() // Refresh table
-        showModal.value = false
-      })
-      .catch((err) => {
-        console.error(err)
-        message.value = 'Failed to add a post'
-      })
+  try {
+    const subscriberPromises = cleanSubscribers.map(async (sub) => {
+      const response = await getUsers({ email: sub.email })
+
+      if (!response.data || !response.data.users || response.data.users.length === 0) {
+        console.error(`User with email ${sub.email} doesn't exist`)
+        return ''
+      }
+
+      return response.data.users[0]._id
+    })
+
+    const subscriberIds = await Promise.all(subscriberPromises)
+
+    payload.subscribers = subscriberIds
+
+    if (isEditing.value) {
+      await editBeerWithMe(formData._id, payload)
+      message.value = 'Post updated successfully'
+    } else {
+      // find creator id from email
+      const creatorResponse = await getUsers({ email: formData.creator.email })
+      if (!creatorResponse.data || !creatorResponse.data.users || creatorResponse.data.users.length === 0) {
+        console.error(`User with email ${formData.creator.email} doesn't exist`)
+      }
+      payload.creator_id = creatorResponse.data.users[0]._id
+
+      // find bar id from name
+      const barData = await getAllBars({ name: formData.bar.name })
+      if (!barData || barData.length === 0) {
+        console.error(`bar with name ${formData.bar.name} doesn't exist`)
+      }
+      payload.bar_id = barData[0]._id
+
+      await addBeerWithMe(payload)
+      message.value = 'Post created successfully'
+    }
+
+    loadPosts()
+    showModal.value = false
+  } catch (err) {
+    console.error(err)
+    message.value = err.message || 'An error occurred'
   }
 }
 

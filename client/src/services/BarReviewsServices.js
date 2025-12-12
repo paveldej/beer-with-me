@@ -11,8 +11,8 @@ export function addBarReview(barID, data) {
   return Api.post(`/bars/${barID}/reviews`, data)
 }
 
-export function getReviews() {
-  return Api.get('/reviews')
+export function getReviews(params) {
+  return Api.get('/reviews', { params })
 }
 
 export function deleteReview(id) {

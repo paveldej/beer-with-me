@@ -232,7 +232,7 @@ const handleLogin = () => {
       if (error.response && error.response.status === 401) {
         errorMessage.value = 'Incorrect password'
       } else if (error.response && error.response.status === 404) {
-        errorMessage.value = 'User not found'
+        errorMessage.value = 'invalid email or password'
       } else {
         errorMessage.value = 'An unexpected error occurred.'
       }

@@ -179,7 +179,7 @@
       <div class="input_container">
         <label class="input_label" for="password_field">Password</label>
           <img src="../images/password.svg" class="icon">
-        <input placeholder="Password" title="Password" v-mmdel="password" name="input-name" type="password" class="input_field" id="password_field" required>
+        <input placeholder="Password" title="Password" v-model="password" name="input-name" type="password" class="input_field" id="password_field" required>
       </div>
       <div class="input_container">
         <label class="input_label" for="email_field">First Name</label>
@@ -238,7 +238,6 @@ const handleRegister = () => {
   errorMessage.value = ''
   const normalizedPhoneNumber = normalize(phoneNumber.value)
 
-  console.log('Name: ', name.value)
   const firstNameTrimmed = firstName.value.trim()
   const lastNameTrimmed = lastName.value.trim()
 
