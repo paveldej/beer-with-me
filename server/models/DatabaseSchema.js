@@ -38,23 +38,24 @@ reviewSchema.index({ bar_id: 1, creator_id: 1 }, { unique: true });
 const barSchema = new mongoose.Schema(
     {
         name: { type: String, required: true, unique: true },
-        location: {
-            type: {
-                type: String,
-                enum: ['Point'],
-                required: true
+            location: {
+                type: {
+                    type: String,
+                    enum: ['Point'],
+                    required: true
+                },
+                coordinates: {
+                    type: [Number],
+                    required: true
+                }
             },
-            coordinates: {
-                type: [Number],
-                required: true
-            }
-        },
         address: {
             street: { type: String, required: true },
             city: { type: String, required: true },
             house_number: { type: String, required: true },
             zip_code: { type: String, required: true },
-        }
+        },
+        image_url: { type: String, required: false, unique: false }
     }
 )
 
