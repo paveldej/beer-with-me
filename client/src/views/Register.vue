@@ -1,17 +1,9 @@
 <style scoped>
-  body {
-    margin: 0;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-image: url("../images/bar.avif");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
+
   .form_container {
     width: 400px;
+    max-width: 90vw;
+    min-width: 300px;
     height: fit-content;
     display: flex;
     flex-direction: column;
@@ -25,6 +17,8 @@
       0px 7px 15px rgba(0, 0, 0, 0.1), 0px 0px 0px rgba(0, 0, 0, 0.1);
     border-radius: 20px;
     font-family: "Inter", sans-serif;
+    margin-top: 30vh;
+    margin: 0 auto;
   }
 
   .logo_container {
@@ -41,7 +35,8 @@
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-}
+  }
+
   .title_container {
     display: flex;
     flex-direction: column;
@@ -92,7 +87,7 @@
     width: auto;
     height: 40px;
     padding: 0 0 0 40px;
-    border-radius: 7px;
+    border-radius: 20px;
     outline: none;
     border: 1px solid #e5e5e5;
     filter: drop-shadow(0px 1px 0px #efefef)
@@ -156,13 +151,63 @@
     color: #8B8E98;
     text-decoration: underline;
   }
+
+  @media only screen and (max-height: 900px) {
+
+    .subtitle {
+      display: none;
+    }
+
+    .title_container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo_container {
+      box-sizing: border-box;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(180deg, rgba(248, 248, 248, 0) 50%, #F8F8F888 100%);
+      border: 1px solid #F7F7F8;
+      filter: drop-shadow(0px 0.5px 0.5px #EFEFEF) drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
+      border-radius: 11px;
+    }
+
+    .form_container {
+      width: 400px;
+      max-width: 90vw;
+      min-width: 300px;
+      height: fit-content;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 5px 40px 30px 40px;
+      background-color: #ffffff;
+      box-shadow: 0px 106px 42px rgba(0, 0, 0, 0.01),
+        0px 59px 36px rgba(0, 0, 0, 0.05), 0px 26px 26px rgba(0, 0, 0, 0.09),
+        0px 7px 15px rgba(0, 0, 0, 0.1), 0px 0px 0px rgba(0, 0, 0, 0.1);
+      border-radius: 20px;
+      font-family: "Inter", sans-serif;
+      margin-top: 30vh;
+      margin: 0 auto;
+    }
+
+    .registered_popup {
+
+    }
+  }
+
 </style>
 
 <template>
-  <body>
   <div>
-    <Alert :message="errorMessage" :variant="'danger'" @close="errorMessage = ''" />
     <form @submit.prevent="handleRegister" class="form_container">
+      <Alert :message="errorMessage" :variant="'danger'" @close="errorMessage = ''" />
+      <Alert :message="successMessage" :variant="'success'" @close="successMessage = ''" />
       <div class="logo_container">
         <img src="../images/bwm.png" alt="Logo" class="logo">
       </div>
@@ -211,7 +256,6 @@
       </button>
     </form>
   </div>
-  </body>
 </template>
 <script setup>
 
@@ -227,6 +271,8 @@ const lastName = ref('')
 const phoneNumber = ref('+46 ')
 
 const isLoading = ref(false)
+const successMessage = ref('Registration successful')
+
 const errorMessage = ref('')
 
 // stores the nesessary information about user, such as isAuthenticated and user info
@@ -284,8 +330,10 @@ const handleRegister = () => {
     password: password.value
   })
     .then(() => {
-      // push to login page after user registered
-      router.push({ name: 'login' })
+      // push to login page 2 seconds after user registered
+      setTimeout(() => {
+        router.push({ name: 'login' })
+      }, 2000)
     })
     .catch((error) => {
       console.error(error)

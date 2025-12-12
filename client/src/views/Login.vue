@@ -1,18 +1,9 @@
 <style scoped>
 
-  body {
-    margin: 0;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-image: url("../images/bar.avif");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
   .form_container {
     width: 400px;
+    max-width: 90vw;
+    min-width: 300px;
     height: fit-content;
     display: flex;
     flex-direction: column;
@@ -26,6 +17,7 @@
       0px 7px 15px rgba(0, 0, 0, 0.1), 0px 0px 0px rgba(0, 0, 0, 0.1);
     border-radius: 20px;
     font-family: "Inter", sans-serif;
+    margin: 0 auto;
   }
 
   .logo_container {
@@ -93,7 +85,7 @@
     width: auto;
     height: 40px;
     padding: 0 0 0 40px;
-    border-radius: 7px;
+    border-radius: 20px;
     outline: none;
     border: 1px solid #e5e5e5;
     filter: drop-shadow(0px 1px 0px #efefef)
@@ -160,15 +152,14 @@
 </style>
 
 <template>
-  <body>
   <div>
-    <Alert :message="errorMessage" :variant="'danger'" @close="errorMessage = ''" />
     <form @submit.prevent="handleLogin" class="form_container">
+      <Alert :message="errorMessage" :variant="'danger'" @close="errorMessage = ''" />
       <div class="logo_container">
         <img src="../images/bwm.png" alt="Logo" class="logo">
       </div>
       <div class="title_container">
-        <p class="title">Login to your Account</p>
+        <p class="title">Log in to your Account</p>
         <span class="subtitle">Welcome back!<br>Log in to continue.</span>
       </div>
       <br>
@@ -195,7 +186,6 @@
       </button>
     </form>
   </div>
-  </body>
 </template>
 <script setup>
 import { ref } from 'vue'
@@ -229,10 +219,9 @@ const handleLogin = () => {
       }
     })
     .catch((error) => {
-      if (error.response && error.response.status === 401) {
-        errorMessage.value = 'Incorrect password'
-      } else if (error.response && error.response.status === 404) {
-        errorMessage.value = 'invalid email or password'
+      const err = error.response
+      if (err && (err.status === 404 || err.status === 401)) {
+        errorMessage.value = 'Invalid credentials.'
       } else {
         errorMessage.value = 'An unexpected error occurred.'
       }
