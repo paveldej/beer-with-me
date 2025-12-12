@@ -357,6 +357,7 @@ body {
 <template>
 
   <body>
+    <ChatBars />
     <div class="showPosts" v-if="showPosts">
       <div class="popupBox">
         <div class="showPosts" v-if="showPosts">
@@ -443,6 +444,7 @@ import PostComponent from '@/components/ViewPostComponent.vue'
 import { getBeerWithMes, addBeerWithMe } from '@/services/BeerWithMeServices'
 import { BButton } from 'bootstrap-vue-next'
 import { useAuthStore } from '@/stores/AuthStore'
+import ChatBars from '@/components/ChatBars.vue'
 const UserStore = useAuthStore()
 // coordinates fall back to central Gothenburg
 const clientLatitude = ref(57.700436)
