@@ -361,10 +361,10 @@ body {
       <div class="popupBox">
         <div class="showPosts" v-if="showPosts">
           <div class="postsListHorizontal">
-            <PostComponent v-for="post in posts" :key="post._id" :beerWithMeId="post._id" />
+            <PostComponent v-for="post in posts" :key="post._id" :beerWithMeId="post._id"  @refreshPosts="refreshPosts"/>
           </div>
           <div class="popupButtons">
-            <BButton variant="secondary" @click="showPosts = false, showCreatePost = true">Create Post</BButton>
+            <BButton variant="secondary" :disabled= "allowCreate" @click="showPosts = false, showCreatePost = true">Create Post</BButton>
             <BButton variant="secondary" @click="closePosts()">Close Posts</BButton>
           </div>
         </div>
@@ -409,7 +409,7 @@ body {
         <img v-else src="../images/bwm.png" class="thumbnail" />
         <div class="bar-title">{{ bar.name }}</div>
         <div class="bar-beer-with-me">
-          <b-button variant="primary" @click.stop="openBeerWithMes(bar._id)">Open Beer With Me</b-button>
+          <b-button variant="secondary" @click.stop="openBeerWithMes(bar._id)">Open Beer With Me</b-button>
         </div>
         <div class="bar-description">
           <img src="../images/location.svg" class="button_icon">
@@ -435,7 +435,7 @@ body {
 <script setup>
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import { useRouter } from 'vue-router'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import {
   getAllBars
 } from '@/services/barService'
@@ -463,6 +463,18 @@ const distance = ref(10)
 const posts = ref([])
 const barId = ref('')
 const description = ref('')
+const allowCreate = computed(() => {
+  return posts.value.map(p => p.creator_id).includes(UserStore.user?._id)
+})
+const refreshPosts = async () => {
+  if (!barId.value) return
+  try {
+    const res = await getBeerWithMes({ barId: barId.value })
+    posts.value = res.data?.data || []
+  } catch (err) {
+    console.error(err)
+  }
+}
 
 const closeCreatePost = () => {
   showCreatePost.value = false
