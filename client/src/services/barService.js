@@ -1,12 +1,12 @@
 import Api from '../Api'
 
-export const getAllBars = (name, lng, lat, distance, page, limit) =>
-  Api.get('/bars', { params: { name, lng, lat, distance, page, limit } })
+export const getAllBars = (params) =>
+  Api.get('/bars', { params })
     .then((res) => {
       return res.data
     })
     .catch((err) => {
-      console.log(err, `failed to fetch bar with name: ${name}`)
+      console.log(err, `failed to fetch bar with name: ${params.name}`)
       throw err
     })
 

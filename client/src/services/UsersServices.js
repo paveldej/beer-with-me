@@ -5,9 +5,10 @@ export function getUser(userId) {
   console.log(meta)
   return Api.get(`/users/${userId}`)
 }
-export function getUsers() {
-  return Api.get('/users')
+export function getUsers(params) {
+  return Api.get('/users', { params })
 }
+
 export function addUser(data) {
   return Api.post('/users', data)
 }

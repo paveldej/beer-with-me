@@ -35,7 +35,7 @@ export const useAuthStore = defineStore('auth', {
         this.user = response.data.user
         console.log('logged in!')
       } catch (error) {
-        console.error('login failed', error.response?.data?.message)
+        console.error('login failed')
         throw error
       } finally {
         this.loading = false
@@ -49,7 +49,7 @@ export const useAuthStore = defineStore('auth', {
         console.log('user registrated')
         return true
       } catch (error) {
-        console.error('registration failed', error.response?.data?.messeage)
+        console.error('registration failed')
         return false
       }
     },

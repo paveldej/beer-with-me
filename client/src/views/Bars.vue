@@ -300,14 +300,14 @@ const goToBarPage = (barID) => {
 }
 
 const fetchAllBars = () => {
-  getAllBars(
-    searchTerm.value,
-    clientLongitude.value,
-    clientLatitude.value,
-    distance.value,
-    currentPage.value,
-    limit.value
-  )
+  getAllBars({
+    name: searchTerm.value,
+    lng: clientLongitude.value,
+    lat: clientLatitude.value,
+    distance: distance.value,
+    page: currentPage.value,
+    limit: limit.value
+  })
     .then((response) => {
       bars.value = response
     })

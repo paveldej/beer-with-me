@@ -39,11 +39,11 @@ router.patch("/:id", authenticate, async (req, res, next) => {
     }
 });
 
-// Get all beerWithMe posts, you can paginate and filter posts by bars
+// Get all beerWithMe posts, you can paginate and filter posts by bars 
+// and expand by joining with related collections
 router.get("/", async (req, res, next) => {
     try {
-        console.log(req.query);
-        const { page = 1, limit = 20, barId } = req.query;
+        const { page = 1, limit = 20, expand, barId } = req.query;
 
         const filter = {};
 
@@ -53,16 +53,28 @@ router.get("/", async (req, res, next) => {
 
         const skip = (parseInt(page) - 1) * parseInt(limit);
 
+        // prepare a querry for database
+        let querry = BeerWithMe.find(filter);
+        // check if expanded param is set 
+        if (expand === "true") {
+            querry = querry
+                .populate("bar_id", "name")
+                .populate("creator_id", "email")
+                .populate("subscribers", "email");
+
+        }
+        querry = querry
+            .skip(skip)
+            .limit(parseInt(limit))
+            .sort({ createdAt: -1, _id: -1 });
+
         const [beerWithMe, total] = await Promise.all([
-            BeerWithMe.find(filter)
-                .skip(skip)
-                .limit(parseInt(limit))
-                .sort({ createdAt: -1, _id: -1 }),
+            querry,
 
             BeerWithMe.countDocuments(filter),
         ]);
 
-        // 5. Return Data + Meta Information
+        // Return Data + Meta Information
         res.status(201).json({
             data: beerWithMe,
             meta: {

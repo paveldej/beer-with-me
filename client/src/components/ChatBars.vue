@@ -43,9 +43,12 @@ import { storeToRefs } from 'pinia'
 import { getBeerWithMes } from '@/services/BeerWithMeServices'
 import { getBarById } from '@/services/barService'
 import { useBeerWithMeStore } from '@/stores/BeerWithMeStore'
+
+const chatUrl = import.meta.env.VITE_CHAT_URL
+
 const beerStore = useBeerWithMeStore()
 
-const socket = io('http://localhost:3000')
+const socket = io(chatUrl || 'http://localhost:3000')
 
 const messages = ref([])
 const chats = ref([])
