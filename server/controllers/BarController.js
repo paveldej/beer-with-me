@@ -79,12 +79,50 @@ router.put('/:id', authenticate, async (req, res, next) => {
     }
 });
 
-// Get all Bars
+// Get all Bars with pagination and filtering by name, and distance 
 router.get('/', async (req, res, next) => {
     try {
-        const { name } = req.query;
+        let bars;
+        let query = {};
+        const name = req.query.name;
+        const page = parseInt(req.query.page) || 1; // default 1 pages
+        const limit = parseInt(req.query.limit) || 10; // defaut 10 per page
+        const skip = (page - 1) * limit;
+        const distance = parseInt(req.query.distance) * 1000;
+        const latitude = parseFloat(req.query.lat);
+        const longitude = parseFloat(req.query.lng);
 
-        const bars = name ? await Bar.find({name: name}) : await Bar.find();
+        if (name) {
+            // the options 'i' means that its case insensitive
+            query.name = { $regex: name , $options: 'i'};
+
+        } 
+        if (distance && latitude && longitude) {
+            bars = await Bar.aggregate([
+                {
+                    $geoNear: {
+                        near: { 
+                            type: "Point", 
+                            coordinates: [longitude, latitude]
+                        },
+                        distanceField: "distance",
+                        maxDistance: distance,
+                        spherical: true,
+                        distanceMultiplier: 0.001
+                    }
+                },
+                { $match: query },
+                { $sort : { distance : 1} },
+                { $skip: skip },
+                { $limit: limit }
+            ]);
+        } else {
+            bars =  await Bar.aggregate([
+                { $match: query },
+                { $skip: skip },
+                { $limit: limit }
+            ])
+        } 
         res.status(200).json(bars);
     } catch (error) {
         return next(error);
