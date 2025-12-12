@@ -13,6 +13,8 @@
 }
   .form_container {
     width: 400px;
+    max-width: 90vw;
+    min-width: 300px;
     height: fit-content;
     display: flex;
     flex-direction: column;

@@ -9,9 +9,12 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-}
+  }
+
   .form_container {
     width: 400px;
+    max-width: 90vw;
+    min-width: 300px;
     height: fit-content;
     display: flex;
     flex-direction: column;
@@ -41,7 +44,8 @@
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-}
+  }
+
   .title_container {
     display: flex;
     flex-direction: column;
