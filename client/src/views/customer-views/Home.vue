@@ -63,25 +63,6 @@
           </div>
         </div>
       </div>
-
-      <div class="block-posts">
-        <BCard
-          title="Meet new people with BwMe"
-          img-src="https://images.unsplash.com/photo-1568644396922-5c3bfae12521?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          img-alt="bar-image"
-          img-top
-          tag="article"
-          style="max-width: 20rem"
-          class="posts-card"
-        >
-          <BCardText>
-            Create or subscribe to "Beer with me" post and find new friends
-          </BCardText>
-          <BButton v-on:click="handlePostsRouter()" variant="primary" class="card-button"
-            >Go to Posts</BButton
-          >
-        </BCard>
-      </div>
     </div>
   </div>
 </template>
@@ -167,9 +148,6 @@ const handleBarsRouter = () => {
   router.push({ name: 'bars' })
 }
 
-const handlePostsRouter = () => {
-  router.push({ name: 'BeerWithMe' })
-}
 </script>
 
 <style scoped>
@@ -187,8 +165,7 @@ const handlePostsRouter = () => {
   margin-left: 10%;
 }
 
-.bar-card,
-.posts-card {
+.bar-card {
   color: #b4befe;
   background-color: rgba(0, 0, 0, 0.6);
   border: none;
@@ -259,7 +236,4 @@ const handlePostsRouter = () => {
   background-color: #B4BEFE;
   border: none;
 }
-/*
-    horisontal block of post card + something else(not yet defined)
-*/
 </style>
