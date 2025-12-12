@@ -195,6 +195,10 @@
       margin-top: 30vh;
       margin: 0 auto;
     }
+
+    .registered_popup {
+
+    }
   }
 
 </style>
@@ -203,6 +207,7 @@
   <div>
     <form @submit.prevent="handleRegister" class="form_container">
       <Alert :message="errorMessage" :variant="'danger'" @close="errorMessage = ''" />
+      <Alert :message="successMessage" :variant="'success'" @close="successMessage = ''" />
       <div class="logo_container">
         <img src="../images/bwm.png" alt="Logo" class="logo">
       </div>
@@ -266,6 +271,8 @@ const lastName = ref('')
 const phoneNumber = ref('+46 ')
 
 const isLoading = ref(false)
+const successMessage = ref('Registration successful')
+
 const errorMessage = ref('')
 
 // stores the nesessary information about user, such as isAuthenticated and user info
@@ -324,8 +331,10 @@ const handleRegister = () => {
     password: password.value
   })
     .then(() => {
-      // push to login page after user registered
-      router.push({ name: 'login' })
+      // push to login page 2 seconds after user registered
+      setTimeout(() => {
+        router.push({ name: 'login' })
+      }, 2000)
     })
     .catch((error) => {
       console.error(error)

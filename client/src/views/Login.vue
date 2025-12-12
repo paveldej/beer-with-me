@@ -219,7 +219,8 @@ const handleLogin = () => {
       }
     })
     .catch((error) => {
-      if (error.response) {
+      const err = error.response
+      if (err && (err.status === 404 || err.status === 401)) {
         errorMessage.value = 'Invalid credentials.'
       } else {
         errorMessage.value = 'An unexpected error occurred.'
