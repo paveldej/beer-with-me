@@ -2,15 +2,18 @@
   <div class="beer-card" v-if="beerWithMeData">
     <p>{{ beerWithMeData.description }}</p>
     <p>Subscribers: {{ beerWithMeData.subscribers.length }}</p>
-    <button @click="subscribe" :disabled="isSubscribed">
-      {{ isSubscribed ? 'Subscribed' : 'Subscribe' }}
+    <button @click="subscribe" v-if = "beerWithMeData.creator_id != userId">
+      {{ isSubscribed ? 'Unsubscribe' : 'Subscribe' }}
+    </button>
+    <button @click="deleteBeerWithMeHelper" v-if="beerWithMeData.creator_id == userId">
+      Delete Post
     </button>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
-import { getBeerwithme, editBeerWithMe } from '@/services/BeerWithMeServices.js'
+import { getBeerwithme, editBeerWithMe, deleteBeerWithMe } from '@/services/BeerWithMeServices.js'
 import { useAuthStore } from '@/stores/AuthStore'
 
 // Receive the ID as a prop
@@ -31,16 +34,50 @@ const beerWithMeData = ref({ description: 'Loading...', subscribers: [], _id: ''
 const isSubscribed = computed(() => {
   return beerWithMeData.value.subscribers.includes(userId.value)
 })
+// Delete post
+const deleteBeerWithMeHelper = async () => {
+  if (!beerWithMeData.value._id) return
+  try {
+    await deleteBeerWithMe(beerWithMeData.value._id)
+    beerWithMeData.value = null
+  } catch (err) {
+    console.error(err)
+  }
+}
 
 // Subscribe user
 const subscribe = async () => {
-  if (!beerWithMeData.value._id || isSubscribed.value) return
-  try {
-    const payload = { subscribers: [...beerWithMeData.value.subscribers, userId.value] }
-    await editBeerWithMe(beerWithMeData.value._id, payload)
-    beerWithMeData.value.subscribers.push(userId.value)
-  } catch (err) {
-    console.error(err)
+  if (!beerWithMeData.value._id) return
+
+  const currentSubs = beerWithMeData.value.subscribers || []
+
+  if (isSubscribed.value) {
+    // UNSUBSCRIBE
+    try {
+      const updated = currentSubs.filter(id => id !== userId.value)
+
+      await editBeerWithMe(beerWithMeData.value._id, { subscribers: updated })
+
+      beerWithMeData.value.subscribers = updated
+      isSubscribed.value = false
+    } catch (err) {
+      console.error(err)
+    }
+  } else {
+    // SUBSCRIBE
+    try {
+      // avoid duplicates
+      const updated = currentSubs.includes(userId.value)
+        ? currentSubs
+        : [...currentSubs, userId.value]
+
+      await editBeerWithMe(beerWithMeData.value._id, { subscribers: updated })
+
+      beerWithMeData.value.subscribers = updated
+      isSubscribed.value = true
+    } catch (err) {
+      console.error(err)
+    }
   }
 }
 
