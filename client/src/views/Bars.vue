@@ -17,7 +17,8 @@ body {
   width: 100vh;
   max-width: 100%;
   min-width: 80%;
-  height: 160px;
+  min-height: 160px;
+  height: fit-content;
   background: rgba(217, 217, 217, 0.58);
   box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
   backdrop-filter: blur(6px);
@@ -254,6 +255,7 @@ body {
   gap: 50px;
   padding: 20px;
 }
+
 .postsListHorizontal {
   display: flex;
   flex-direction: row;
@@ -265,17 +267,19 @@ body {
   padding-bottom: 10px;
   scroll-behavior: smooth;
 }
+
 .popupButtons {
   width: 80%;
-  position: absolute; /* fixes buttons at the bottom */
-  bottom: 10px; /* distance from bottom */
-  left: 50%; /* center horizontally */
-  transform: translateX(-50%); /* exact center */
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   justify-content: center;
   gap: 10px;
   align-items: center;
 }
+
 @keyframes popupIn {
   from {
     transform: scale(0.93);
@@ -339,7 +343,6 @@ body {
   }
 }
 
-/* Optional: hide default scrollbar for cleaner look */
 .postsListHorizontal::-webkit-scrollbar {
   height: 8px;
 }
@@ -351,6 +354,14 @@ body {
 
 .postsListHorizontal::-webkit-scrollbar-track {
   background: transparent;
+}
+
+.review_list {
+
+}
+
+.review {
+
 }
 
 </style>
@@ -404,7 +415,11 @@ body {
     </div>
 
     <div class="widget-list">
-      <div v-for="bar in bars" :key="bar._id" class="widget" @click="goToBarPage(bar._id)">
+      <div v-for="bar in bars"
+        :key="bar._id"
+        class="widget" @click.stop="fetchReviews(bar._id)"
+        :data-bs-target="'#collapse-' + bar._id"
+        data-bs-toggle="collapse">
 
         <img v-if="bar.image_url" :src="bar.image_url" class="thumbnail" />
         <img v-else src="../images/bwm.png" class="thumbnail" />
@@ -417,6 +432,17 @@ body {
           <div>{{ bar.address.city }},</div>
           <div>{{ bar.address.street }}, </div>
           <div>{{ bar.address.house_number }}</div>
+        </div>
+        <div :id="'collapse-' + bar._id" class="collapse extra-content">
+          <div v-if="reviews && reviews.length" class="card card-body">
+            <div v-for="review in reviews" :key="review._id" class="review">
+              <strong>{{ review.creator_id.name.first_name }} {{review.creator_id.name.last_name}}</strong>
+              <p>"{{ review.description }}"</p>
+            </div>
+          </div>
+          <div v-else class="card card-body">
+            <p>No reviews yet.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -442,16 +468,20 @@ import {
 } from '@/services/barService'
 import PostComponent from '@/components/ViewPostComponent.vue'
 import { getBeerWithMes, addBeerWithMe } from '@/services/BeerWithMeServices'
+import { getBarReviews } from '@/services/BarReviewsServices'
 import { BButton } from 'bootstrap-vue-next'
 import { useAuthStore } from '@/stores/AuthStore'
 import ChatBars from '@/components/ChatBars.vue'
 const UserStore = useAuthStore()
+
 // coordinates fall back to central Gothenburg
 const clientLatitude = ref(57.700436)
 const clientLongitude = ref(11.973252)
 const message = ref('')
 const bars = ref([])
-const router = useRouter()
+
+// reviews of an inspected bar
+const reviews = ref([])
 
 // pagination
 const currentPage = ref(1)
@@ -465,9 +495,11 @@ const distance = ref(10)
 const posts = ref([])
 const barId = ref('')
 const description = ref('')
+
 const allowCreate = computed(() => {
   return posts.value.map(p => p.creator_id).includes(UserStore.user?._id)
 })
+
 const refreshPosts = async () => {
   if (!barId.value) return
   try {
@@ -478,10 +510,17 @@ const refreshPosts = async () => {
   }
 }
 
+const openBeerWithMes = async (barID) => {
+  const res = await getBeerWithMes({ barId: barID })
+  posts.value = res.data.data || []
+  barId.value = barID
+  showPosts.value = true
+
 const closeCreatePost = () => {
   showCreatePost.value = false
   description.value = ''
 }
+
 const createPost = () => {
   addBeerWithMe({
     description: description.value,
@@ -503,14 +542,16 @@ const closePosts = () => {
   barId.value = ''
 }
 
-const goToBarPage = (barID) => {
-  router.push({ url: `bars/${barID}` })
-}
-const openBeerWithMes = async (barID) => {
-  const res = await getBeerWithMes({ barId: barID })
-  posts.value = res.data.data || []
-  barId.value = barID
-  showPosts.value = true
+const fetchReviews = (barID) => {
+  getBarReviews(barID)
+    .then((response) => {
+      reviews.value = response.data
+      console.log(barID, response.data)
+    })
+    .catch((error) => {
+      message.value = error.message
+      console.log(error.message)
+    })
 }
 
 const fetchAllBars = () => {

@@ -1,4 +1,4 @@
-import mongoose, { now } from "mongoose";
+import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
     {
@@ -8,14 +8,14 @@ const userSchema = new mongoose.Schema(
         },
         email: { type: String, required: true, unique: true },
         phone_number: { type: String, required: true, unique: true },
-        password: { type: String, required: true, unique: false }, //to be hashed / encrypted, now its just plaintext
+        password: { type: String, required: true, unique: false }, 
         is_admin: { type: Boolean, required: true }
     }
 );
 
 const reviewSchema = new mongoose.Schema(
     {
-        //bar_id is a 'foreign key', rsudo chown -R $(whoami):$(whoami) .eferencing the Bar schemas objectID
+        //bar_id is a 'foreign key', referencing the Bar schemas objectID
         bar_id: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'Bar' },
         creator_id: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'User' },
 

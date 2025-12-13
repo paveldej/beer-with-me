@@ -195,7 +195,8 @@ router.get("/:id/reviews", async (req, res, next) => {
     try {
         const reviews = await Review
             .find({ bar_id: req.params.id})
-            .populate("bar_id", "name");
+            .populate("bar_id", "name")
+            .populate("creator_id", "name");
         if (reviews.length === 0) {
             return next(new AppError("Review not found", 404));
         }
