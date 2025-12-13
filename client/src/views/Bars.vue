@@ -4,7 +4,7 @@ body {
 }
 
 .widget-list {
-  max-height: 80vh;
+  height: fit-content;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -53,7 +53,7 @@ body {
 
 }
 
-.bar-title {
+.title {
   flex: 1;
   width: 100%;
   height: 100%;
@@ -61,6 +61,7 @@ body {
   flex-direction: row;
   font-weight: bolder;
   font-size: 2.8vmin;
+  top: 0;
 }
 
 .bar-description {
@@ -356,14 +357,24 @@ body {
   background: transparent;
 }
 
-.review_list {
-
+.review_content{
+  border-radius: 20px;
+  border: #ccc solid 1px;
+  padding: 10px;
+  font-size: 1.2vw;
+  margin: 0 20px
 }
 
-.review {
-
+.review_poster{
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  font-weight: bolder;
+  font-size: 2vmin;
+  top: 0;
 }
-
 </style>
 <template>
 
@@ -423,7 +434,7 @@ body {
 
         <img v-if="bar.image_url" :src="bar.image_url" class="thumbnail" />
         <img v-else src="../images/bwm.png" class="thumbnail" />
-        <div class="bar-title">{{ bar.name }}</div>
+        <div class="title">{{ bar.name }}</div>
         <div class="bar-beer-with-me">
           <b-button variant="secondary" @click.stop="openBeerWithMes(bar._id)">Open Beer With Me</b-button>
         </div>
@@ -433,11 +444,13 @@ body {
           <div>{{ bar.address.street }}, </div>
           <div>{{ bar.address.house_number }}</div>
         </div>
-        <div :id="'collapse-' + bar._id" class="collapse extra-content">
+        <div v-if="selectedBar === bar._id" :id="'collapse-' + bar._id" class="collapse extra-content">
           <div v-if="reviews && reviews.length" class="card card-body">
             <div v-for="review in reviews" :key="review._id" class="review">
-              <strong>{{ review.creator_id.name.first_name }} {{review.creator_id.name.last_name}}</strong>
-              <p>"{{ review.description }}"</p>
+              <div class="review_poster">{{ review.creator_id.name.first_name }} {{review.creator_id.name.last_name}}</div>
+              <div class="review_content">"{{ review.description }}"</div>
+              <span style="font-size: 1.3vw">{{ review.rating }}/5</span>
+              <hr style="border: none; border-top: 2px solid #bbb; margin: 1em 0;">
             </div>
           </div>
           <div v-else class="card card-body">
@@ -461,7 +474,6 @@ body {
 
 <script setup>
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
-import { useRouter } from 'vue-router'
 import { ref, onMounted, computed } from 'vue'
 import {
   getAllBars
@@ -482,6 +494,8 @@ const bars = ref([])
 
 // reviews of an inspected bar
 const reviews = ref([])
+// the bar that is currently selected
+const selectedBar = ref('')
 
 // pagination
 const currentPage = ref(1)
@@ -515,6 +529,7 @@ const openBeerWithMes = async (barID) => {
   posts.value = res.data.data || []
   barId.value = barID
   showPosts.value = true
+}
 
 const closeCreatePost = () => {
   showCreatePost.value = false
@@ -546,11 +561,13 @@ const fetchReviews = (barID) => {
   getBarReviews(barID)
     .then((response) => {
       reviews.value = response.data
-      console.log(barID, response.data)
+      selectedBar.value = barID
+      console.log(selectedBar.value)
     })
     .catch((error) => {
+      reviews.value = []
+      selectedBar.value = barID
       message.value = error.message
-      console.log(error.message)
     })
 }
 
