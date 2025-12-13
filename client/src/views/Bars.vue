@@ -27,11 +27,10 @@ body {
   cursor: pointer;
   transition: all 0.5s;
   display: flex;
-  align-items: center;
   justify-content: flex;
   user-select: none;
   color: black;
-  flex-direction: row;
+  flex-direction: column;
   gap: 16px;
   padding: 16px
 }
@@ -45,12 +44,11 @@ body {
 }
 
 .thumbnail {
-  max-width: 40%;
-  min-width: 20%;
+  width: 20%;
+  min-width: 100px;
   height: 130px;
   border-radius: 16px;
   object-fit: cover;
-
 }
 
 .title {
@@ -357,6 +355,10 @@ body {
   background: transparent;
 }
 
+.review {
+  overflow-y: auto;
+}
+
 .review_content{
   border-radius: 20px;
   border: #ccc solid 1px;
@@ -375,6 +377,7 @@ body {
   font-size: 2vmin;
   top: 0;
 }
+
 </style>
 <template>
 
@@ -444,6 +447,8 @@ body {
           <div>{{ bar.address.street }}, </div>
           <div>{{ bar.address.house_number }}</div>
         </div>
+        <!--We truncate the bars' distance to two digits-->
+        <p>{{ Math.round(bar.distance * 100) / 100}} km</p>
         <div v-if="selectedBar === bar._id" :id="'collapse-' + bar._id" class="collapse extra-content">
           <div v-if="reviews && reviews.length" class="card card-body">
             <div v-for="review in reviews" :key="review._id" class="review">
