@@ -24,7 +24,6 @@ body {
   backdrop-filter: blur(6px);
   border-radius: 17px;
   text-align: center;
-  cursor: pointer;
   transition: all 0.5s;
   display: flex;
   justify-content: flex;
@@ -37,10 +36,6 @@ body {
 
 .widget:hover {
   transform: scale(1.02);
-}
-
-.widget:active {
-  transform: scale(0.98);
 }
 
 .thumbnail {
@@ -378,6 +373,13 @@ body {
   top: 0;
 }
 
+.dropdown_bar{
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 16px;
+}
+
 </style>
 <template>
 
@@ -431,35 +433,48 @@ body {
     <div class="widget-list">
       <div v-for="bar in bars"
         :key="bar._id"
-        class="widget" @click.stop="fetchReviews(bar._id)"
-        :data-bs-target="'#collapse-' + bar._id"
-        data-bs-toggle="collapse">
+        class="widget">
 
         <img v-if="bar.image_url" :src="bar.image_url" class="thumbnail" />
         <img v-else src="../images/bwm.png" class="thumbnail" />
         <div class="title">{{ bar.name }}</div>
-        <div class="bar-beer-with-me">
-          <b-button variant="secondary" @click.stop="openBeerWithMes(bar._id)">Open Beer With Me</b-button>
-        </div>
-        <div class="bar-description">
-          <img src="../images/location.svg" class="button_icon">
-          <div>{{ bar.address.city }},</div>
-          <div>{{ bar.address.street }}, </div>
-          <div>{{ bar.address.house_number }}</div>
+                  <div class="bar-beer-with-me">
+            <button class="filter_button" @click.stop="openBeerWithMes(bar._id)">
+              <img src="../images/mug.svg" class="button_icon">
+            </button>
+          </div>
+          <div class="bar-description">
+            <img src="../images/location.svg" class="button_icon">
+            <div>{{ bar.address.city }},</div>
+            <div>{{ bar.address.street }}, </div>
+            <div>{{ bar.address.house_number }}</div>
         </div>
         <!--We truncate the bars' distance to two digits-->
         <p>{{ Math.round(bar.distance * 100) / 100}} km</p>
+        <div class="dropdown_bar">
+          <Chevron
+            :data-bs-target="'#collapse-' + bar._id"
+            @click.stop="fetchReviews(bar._id)"
+            data-bs-toggle="collapse"/>
+        </div>
         <div v-if="selectedBar === bar._id" :id="'collapse-' + bar._id" class="collapse extra-content">
           <div v-if="reviews && reviews.length" class="card card-body">
             <div v-for="review in reviews" :key="review._id" class="review">
               <div class="review_poster">{{ review.creator_id.name.first_name }} {{review.creator_id.name.last_name}}</div>
+              <span style="font-size: 0.9vw">{{ review.timestamp }}</span>
               <div class="review_content">"{{ review.description }}"</div>
               <span style="font-size: 1.3vw">{{ review.rating }}/5</span>
               <hr style="border: none; border-top: 2px solid #bbb; margin: 1em 0;">
             </div>
+            <input type="text" v-model="review_text" @keydown.enter.prevent="postReview(selectedBar,review_text)" placeholder="Write something about this bar" class="input_field">
+
           </div>
           <div v-else class="card card-body">
             <p>No reviews yet.</p>
+            <div class=input-container>
+              <b-form-textarea type="text" v-model="review_text" @keydown.enter.prevent="postReview(selectedBar,review_text)" placeholder="Write something about this bar" rows="4">
+              </b-form-textarea>
+            </div>
           </div>
         </div>
       </div>
@@ -485,10 +500,11 @@ import {
 } from '@/services/barService'
 import PostComponent from '@/components/ViewPostComponent.vue'
 import { getBeerWithMes, addBeerWithMe } from '@/services/BeerWithMeServices'
-import { getBarReviews } from '@/services/BarReviewsServices'
+import { getBarReviews, addBarReview } from '@/services/BarReviewsServices'
 import { BButton } from 'bootstrap-vue-next'
 import { useAuthStore } from '@/stores/AuthStore'
 import ChatBars from '@/components/ChatBars.vue'
+import Chevron from '@/components/Chevron.vue'
 const UserStore = useAuthStore()
 
 // coordinates fall back to central Gothenburg
@@ -560,6 +576,16 @@ const closePosts = () => {
   showPosts.value = false
   posts.value = []
   barId.value = ''
+}
+
+const postReview = (barID, data) => {
+  addBarReview(selectedBar.value, data.value)
+    .then((response) => {
+      console.log(selectedBar.value)
+    })
+    .catch((error) => {
+      message.value = error.message
+    })
 }
 
 const fetchReviews = (barID) => {
