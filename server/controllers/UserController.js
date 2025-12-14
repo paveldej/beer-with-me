@@ -114,7 +114,15 @@ UserRouter.patch("/:id",authenticate, async (req, res, next) => {
         } 
         user.email = (req.body.email || user.email);
         user.phone_number = (req.body.phone_number || user.phone_number);
-        
+
+        if (req.body.password) {
+            //change original password with its hash value
+            const passwordHash = await bcrypt.hash(
+                req.body.password,
+                parseInt(process.env.SALT_ROUNDS) || 10
+            );
+            user.password = passwordHash;
+        }
 
         await user.save();
         res.status(200).json({message: "user information was updated"});
