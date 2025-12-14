@@ -1,136 +1,575 @@
-<template>
-  <div>
-    <b-container fluid>
-      <h1 class="display-5 fw-bold">Bars</h1>
-      <p class="fs-4">Bars</p>
-      <b-button class="btn_message" variant="primary" v-on:click="fetchAllBars()">
-        Get All bars from Server
-      </b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="removeAllBars()">
-        Delete all bars from Server
-      </b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="fetchBarById(barId)">
-        Get a bar by Id from Server
-      </b-button>
-      <b-button class="btn_message" variant="primary" v-show=hide v-on:click="removeBarById(barId,deletePath)">
-        Delete a bar by Id from Server
-      </b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="addBar(barInfo)">
-        add bar
-      </b-button>
-      <b-button class="btn_message" variant="primary" v-on:click="editBar(barId, barInfo)">
-        edit bar info
-      </b-button>
+<style scoped>
+body {
+  padding: 40px;
+}
 
-      <b-form-input v-model="barId" placeholder="BarID goes here" class="input_field"></b-form-input>
-      <p class="col-xl-9">
-        Message from the server:<br />
-        <pre>{{ message }}</pre>
-      </p>
-    </b-container>
-  </div>
+.widget-list {
+  max-height: 80vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+}
+
+.widget {
+  box-sizing: border-box;
+  width: 100vh;
+  max-width: 100%;
+  min-width: 80%;
+  height: 160px;
+  background: rgba(217, 217, 217, 0.58);
+  box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(6px);
+  border-radius: 17px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.5s;
+  display: flex;
+  align-items: center;
+  justify-content: flex;
+  user-select: none;
+  color: black;
+  flex-direction: row;
+  gap: 16px;
+  padding: 16px
+}
+
+.widget:hover {
+  transform: scale(1.02);
+}
+
+.widget:active {
+  transform: scale(0.98);
+}
+
+.thumbnail {
+  max-width: 40%;
+  min-width: 20%;
+  height: 130px;
+  border-radius: 16px;
+  object-fit: cover;
+
+}
+
+.bar-title {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  font-weight: bolder;
+  font-size: 2.8vmin;
+}
+
+.bar-description {
+  max-width: 60vh;
+  max-height: 20vh;
+  display: flex;
+  flex-direction: row;
+  font-size: 2vmin;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 20px;
+}
+
+.input_container {
+  max-width: 30%;
+  min-width: 250px;
+  height: fit-content;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0 auto;
+  flex: 1;
+}
+
+.input_field {
+  width: 100%;
+  height: 40px;
+  padding: 0 0 0 40px;
+  border-radius: 20px;
+  outline: none;
+  border: 1px solid #e5e5e5;
+  filter: drop-shadow(0px 1px 0px #efefef) drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
+  transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+  justify-content: center;
+}
+
+.input_field:focus {
+  border: 1px solid transparent;
+  box-shadow: 0px 0px 0px 2px #242424;
+  background-color: transparent;
+}
+
+.filter_button {
+  max-width: 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  outline: none;
+  border: 1px solid #e5e5e5;
+  filter: drop-shadow(0px 1px 0px #efefef) drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
+  transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.options_bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 80%;
+  padding: 16px;
+  position: relative;
+  margin: 0 auto;
+  justify-content: flex-start;
+}
+
+.input_icon {
+  width: 20px;
+  position: absolute;
+  z-index: 99;
+  left: 12px;
+  bottom: 9px;
+}
+
+.button_icon {
+  width: 20px;
+}
+
+.filter_options_box {
+  max-height: 80vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pagination_bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 80%;
+  padding: 16px;
+  position: relative;
+
+  justify-content: center;
+  margin: 0 auto;
+  flex: 1;
+}
+
+.page_number_container {
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 50%;
+  border: 1px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-color: #fff;
+}
+
+.page_navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 80%;
+  padding: 16px;
+  margin: 0 auto;
+  bottom: 0;
+}
+
+.nav_button {
+  max-width: 30%;
+  min-width: 15%;
+  max-height: 15%;
+  min-height: 10%;
+}
+
+.no_result {
+  max-height: 80vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+}
+
+.icon {
+  height: auto;
+  max-height: 300px;
+  max-width: 300px;
+  display: block;
+  margin: 0 auto;
+}
+
+@media only screen and (max-width: 600px) {
+  .filter_button {
+    max-width: 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid #e5e5e5;
+    filter: drop-shadow(0px 1px 0px #efefef) drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
+    transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+    position: relative;
+    transform: translateX(-30%);
+  }
+}
+
+.showPosts,
+.createPost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 20, 20, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9998;
+  padding: 20px;
+}
+
+.popupBox {
+   position: relative;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 450px;
+  min-height: 450px;
+  animation: popupIn 0.25s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  padding: 20px;
+}
+.postsListHorizontal {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  justify-content: flex-start;
+  align-items: center;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+.popupButtons {
+  width: 80%;
+  position: absolute; /* fixes buttons at the bottom */
+  bottom: 10px; /* distance from bottom */
+  left: 50%; /* center horizontally */
+  transform: translateX(-50%); /* exact center */
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+}
+@keyframes popupIn {
+  from {
+    transform: scale(0.93);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.popupBox .input_field {
+  width: 100%;
+  height: 45px;
+  border-radius: 14px;
+  font-size: 15px;
+  padding-left: 14px;
+  border: 1px solid #e5e5e5;
+  filter: drop-shadow(0px 1px 0px #efefef) drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
+  transition: all 0.25s ease;
+}
+
+.popupBox .input_field:focus {
+  border-color: transparent;
+  box-shadow: 0px 0px 0px 2px #242424;
+}
+
+.popupBox button {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 16px;
+  margin-top: 6px;
+  transition: 0.2s ease;
+}
+
+.popupBox button:hover {
+  transform: scale(1.03);
+}
+
+.popupBox button:active {
+  transform: scale(0.97);
+}
+
+@media only screen and (max-width: 600px) {
+  .popupBox {
+    padding: 18px;
+    max-width: 90%;
+    gap: 12px;
+  }
+
+  .popupBox button {
+    height: 40px;
+    font-size: 15px;
+  }
+
+  .popupBox .input_field {
+    height: 40px;
+    font-size: 14px;
+  }
+}
+
+/* Optional: hide default scrollbar for cleaner look */
+.postsListHorizontal::-webkit-scrollbar {
+  height: 8px;
+}
+
+.postsListHorizontal::-webkit-scrollbar-thumb {
+  background: rgba(100, 100, 100, 0.5);
+  border-radius: 4px;
+}
+
+.postsListHorizontal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+</style>
+<template>
+
+  <body>
+    <ChatBars />
+    <div class="showPosts" v-if="showPosts">
+      <div class="popupBox">
+        <div class="showPosts" v-if="showPosts">
+          <div class="postsListHorizontal">
+            <PostComponent v-for="post in posts" :key="post._id" :beerWithMeId="post._id"  @refreshPosts="refreshPosts"/>
+          </div>
+          <div class="popupButtons">
+            <BButton variant="secondary" :disabled= "allowCreate" @click="showPosts = false, showCreatePost = true">Create Post</BButton>
+            <BButton variant="secondary" @click="closePosts()">Close Posts</BButton>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="createPost" v-if="showCreatePost">
+      <div class="popupBox">
+        <div class="createPost" v-if="showCreatePost">
+          <input type="text" v-model="description" placeholder="Describe your post here" class="input_field" />
+          <div class="popupButtons">
+            <BButton variant="secondary" @click="createPost()">Submit</BButton>
+            <BButton variant="secondary" @click="closeCreatePost()">Close</BButton>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h1 class="display-5 fw-bold">Bars</h1>
+    <div class="options_bar">
+      <div class="input_container">
+        <img src="../images/search.svg" class="input_icon">
+        <b-form-input v-model="searchTerm" @keydown.enter.prevent="fetchAllBars" placeholder="Search for a bar here"
+          class="input_field"></b-form-input>
+      </div>
+      <button class="filter_button" :pressed="false" data-bs-toggle="collapse" data-bs-target="#collapseExample"
+        aria-expanded="false" aria-controls="collapseExample">
+        <img src="../images/filter.svg" class="button_icon">
+      </button>
+    </div>
+    <div class="collapse" id="collapseExample">
+      <div class="card card-body">
+        <label for="customRange1" class="form-label">Distance</label>
+        <input type="range" class="form-range" id="distanceRange" v-model="distance" @click.stop="fetchAllBars" min="1"
+          max="50">
+        <div id="rangeValue" class="mt-2">{{ distance }} km</div>
+      </div>
+    </div>
+
+    <div class="widget-list">
+      <div v-for="bar in bars" :key="bar._id" class="widget" @click="goToBarPage(bar._id)">
+
+        <img v-if="bar.image_url" :src="bar.image_url" class="thumbnail" />
+        <img v-else src="../images/bwm.png" class="thumbnail" />
+        <div class="bar-title">{{ bar.name }}</div>
+        <div class="bar-beer-with-me">
+          <b-button variant="secondary" @click.stop="openBeerWithMes(bar._id)">Open Beer With Me</b-button>
+        </div>
+        <div class="bar-description">
+          <img src="../images/location.svg" class="button_icon">
+          <div>{{ bar.address.city }},</div>
+          <div>{{ bar.address.street }}, </div>
+          <div>{{ bar.address.house_number }}</div>
+        </div>
+      </div>
+    </div>
+    <div v-if="!bars.length" class="no_result">
+      <img src="../images/spill.png" class="icon">
+      <span>No bars found.</span>
+    </div>
+    <br>
+    <div class="page_navbar">
+      <b-button class="nav_button" @click="backPage()">Back</b-button>
+      <div class="page_number_container">{{ currentPage }}</div>
+      <b-button class="nav_button" @click="nextPage()">Next</b-button>
+    </div>
+  </body>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import 'bootstrap/dist/js/bootstrap.bundle.min.js'
+import { useRouter } from 'vue-router'
+import { ref, onMounted, computed } from 'vue'
 import {
-  getBarById,
-  getAllBars,
-  deleteAllBars,
-  deleteBarById,
-  postBar,
-  putBar
+  getAllBars
 } from '@/services/barService'
-
+import PostComponent from '@/components/ViewPostComponent.vue'
+import { getBeerWithMes, addBeerWithMe } from '@/services/BeerWithMeServices'
+import { BButton } from 'bootstrap-vue-next'
+import { useAuthStore } from '@/stores/AuthStore'
+import ChatBars from '@/components/ChatBars.vue'
+const UserStore = useAuthStore()
+// coordinates fall back to central Gothenburg
+const clientLatitude = ref(57.700436)
+const clientLongitude = ref(11.973252)
 const message = ref('')
+const bars = ref([])
+const router = useRouter()
+
+// pagination
+const currentPage = ref(1)
+const limit = ref(5)
+const showPosts = ref(false)
+const showCreatePost = ref(false)
+
+// filtering
+const searchTerm = ref('')
+const distance = ref(10)
+const posts = ref([])
 const barId = ref('')
-const hide = ref(false)
-const deletePath = ref('')
-// hardcoded value, should be removed later
-const barInfo = ref({
-  name: 'some new bar',
-  longitude: 10.4640,
-  latitude: 30.4949,
-  address: {
-    street: 'La Rambla',
-    city: 'paris',
-    house_number: '4',
-    zip_code: '30953'
-  }
+const description = ref('')
+const allowCreate = computed(() => {
+  return posts.value.map(p => p.creator_id).includes(UserStore.user?._id)
 })
+const refreshPosts = async () => {
+  if (!barId.value) return
+  try {
+    const res = await getBeerWithMes({ barId: barId.value })
+    posts.value = res.data?.data || []
+  } catch (err) {
+    console.error(err)
+  }
+}
+
+const closeCreatePost = () => {
+  showCreatePost.value = false
+  description.value = ''
+}
+const createPost = () => {
+  addBeerWithMe({
+    description: description.value,
+    bar_id: barId.value,
+    creator_id: UserStore.user?._id || '',
+    subscribers: []
+  }).then((response) => {
+    closeCreatePost()
+    openBeerWithMes(barId.value)
+    console.log('Post created:', response)
+  }).catch((error) => {
+    console.error('Error creating post:', error)
+  })
+}
+
+const closePosts = () => {
+  showPosts.value = false
+  posts.value = []
+  barId.value = ''
+}
+
+const goToBarPage = (barID) => {
+  router.push({ url: `bars/${barID}` })
+}
+const openBeerWithMes = async (barID) => {
+  const res = await getBeerWithMes({ barId: barID })
+  posts.value = res.data.data || []
+  barId.value = barID
+  showPosts.value = true
+}
 
 const fetchAllBars = () => {
-  getAllBars()
+  getAllBars({
+    name: searchTerm.value,
+    lng: clientLongitude.value,
+    lat: clientLatitude.value,
+    distance: distance.value,
+    page: currentPage.value,
+    limit: limit.value
+  })
     .then((response) => {
-      message.value = JSON.stringify(response, null, 2)
-      console.log(response)
-    })
-    .catch((error) => {
-      message.value = error.message
-    })
-}
-const CreateDeleteButton = (links) => {
-  hide.value = true
-  deletePath.value = links.delete.href
-  console.log(deletePath.value)
-}
-
-const fetchBarById = (barId) => {
-  getBarById(barId)
-    .then((response) => {
-      message.value = JSON.stringify(response, null, 2)
-      console.log(response)
-      CreateDeleteButton(response._links)
+      bars.value = response
     })
     .catch((error) => {
       message.value = error.message
     })
 }
 
-const removeAllBars = () => {
-  deleteAllBars()
-    .then((response) => {
-      message.value = JSON.stringify(response, null, 2)
-      console.log(response)
-    })
-    .catch((error) => {
-      message.value = error.message
-    })
+// Shows the next 'limit' amount of results
+const nextPage = () => {
+  if (bars.value.length >= limit.value) {
+    currentPage.value++
+    fetchAllBars()
+  }
 }
 
-const removeBarById = (barId, path) => {
-  deleteBarById(barId, path)
-    .then((response) => {
-      message.value = JSON.stringify(response, null, 2)
-      hide.value = false
-    })
-    .catch((error) => {
-      message.value = error.message
-    })
+// Jumps back to the previous batch of result
+const backPage = () => {
+  if (currentPage.value > 1) {
+    currentPage.value--
+    fetchAllBars()
+  }
 }
 
-const addBar = (barInfo) => {
-  postBar(barInfo)
-    .then((response) => {
-      message.value = JSON.stringify(response, null, 2)
-      console.log(response)
-    })
-    .catch((error) => {
-      message.value = error.message
-    })
+// Gets client position from the navigator attribute in the browser
+const getClientLocation = () => {
+  if ('geolocation' in navigator) {
+    // Request the user's current position
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        clientLatitude.value = position.coords.latitude
+        clientLongitude.value = position.coords.longitude
+      },
+      (error) => {
+        message.value = `Error: ${error.message}`
+      }
+    )
+  } else {
+    message.value = 'Geolocation is not supported by your browser.'
+  }
 }
 
-const editBar = (barId, barInfo) => {
-  putBar(barId, barInfo)
-    .then((response) => {
-      message.value = JSON.stringify(response, null, 2)
-      console.log(`bar ${barId} was edited`)
-      console.log(response)
-    })
-    .catch((error) => {
-      message.value = error.message
-    })
-}
+// loads all bars upon page
+onMounted(() => {
+  fetchAllBars()
+  getClientLocation()
+  // poll location every 60 seconds
+  setInterval(getClientLocation, 60_000)
+})
+
 </script>
-
-<style></style>

@@ -9,7 +9,23 @@
 
       <!-- table with actions -->
       <BTable striped hover responsive :items="reviewItems" :fields="tableFields" class="table-reviews">
+        <template #cell(bar_id)="{ value }">
+          <div>
+            <span>
+              {{ value.name }}
+            </span>
+          </div>
+        </template>
+
+        <template #cell(creator_id)="{ value }">
+          <div>
+            <span>
+              {{ value.email }}
+            </span>
+          </div>
+        </template>
         <!-- custom content for 'actions' cell -->
+
         <template #cell(actions)="{ item }">
           <div class="action-cell">
             <button @click="openEditModal(item)" class="button-edit"> Edit Description </button>
@@ -26,23 +42,24 @@
       v-model="showModal"
       :title="isEditing ? 'Edit Review' : 'Add New Review'"
       @ok="handleSave"
+      @cancel="loadReviews"
       ok-title="Save"
     >
       <form ref="form" @submit.stop.prevent="handleSave">
         <div class="mb-3">
-          <label class="form-label">Bar ID</label>
+          <label class="form-label">Bar Name</label>
           <input
             class="form-control"
-            v-model="formData.bar_id"
+            v-model="formData.bar.name"
             required
           />
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Creator ID</label>
+          <label class="form-label">Creator Email</label>
           <input
             class="form-control"
-            v-model="formData.creator_id"
+            v-model="formData.creator.email"
             required
           />
         </div>
@@ -75,6 +92,8 @@
 
 <script setup>
 import { getReviews, deleteReview, updateReview, addBarReview } from '@/services/BarReviewsServices'
+import { getAllBars } from '@/services/barService'
+import { getUsers } from '@/services/UsersServices'
 import { ref, onMounted, reactive } from 'vue'
 import Alert from './Alert.vue'
 
@@ -84,8 +103,8 @@ const showModal = ref(false)
 const isEditing = ref(false)
 
 const tableFields = [
-  { key: 'bar_id', label: 'Bar ID', sortable: true },
-  { key: 'creator_id', label: 'Creator ID', sortable: true },
+  { key: 'bar_id', label: 'Bar', sortable: true },
+  { key: 'creator_id', label: 'Creator', sortable: true },
   { key: 'rating', label: 'Rating', sortable: true },
   { key: 'description', label: 'Description' },
   { key: 'actions', label: 'Actions' }
@@ -93,8 +112,8 @@ const tableFields = [
 
 const formData = reactive({
   _id: null,
-  bar_id: '',
-  creator_id: '',
+  bar: {},
+  creator: {},
   rating: 1,
   description: false
 })
@@ -105,7 +124,7 @@ onMounted(() => {
 
 // fetch reviews
 const loadReviews = () => {
-  getReviews()
+  getReviews({ expand: true })
     .then((response) => {
       if (Array.isArray(response.data)) {
         reviewItems.value = response.data
@@ -124,8 +143,8 @@ const openAddModal = () => {
   isEditing.value = false
   // Reset form data
   formData._id = null
-  formData.bar_id = ''
-  formData.creator_id = ''
+  formData.bar = {}
+  formData.creator = {}
   formData.rating = ''
   formData.description = ''
   showModal.value = true
@@ -135,46 +154,48 @@ const openAddModal = () => {
 const openEditModal = (item) => {
   isEditing.value = true
   formData._id = item._id
-  formData.bar_id = item.bar_id
-  formData.creator_id = item.creator_id
+  formData.bar = item.bar_id
+  formData.creator = item.creator_id
   formData.rating = item.rating
   formData.description = item.description
   showModal.value = true
 }
 
 // handle uptade and create
-const handleSave = () => {
-  if (isEditing.value) {
-    updateReview(formData._id, formData)
-      .then(() => {
-        message.value = 'Review updated successfully'
-        // refresh table
-        loadReviews()
-        showModal.value = false
-      })
-      .catch((err) => {
-        console.error(err)
-        message.value = 'Failed to update a review'
-      })
-  } else {
-    // create a body for request
+const handleSave = async () => {
+  try {
     const payload = {
-      bar_id: formData.bar_id,
-      creator_id: formData.creator_id,
-      rating: formData.rating,
       description: formData.description
     }
+    if (isEditing.value) {
+      await updateReview(formData._id, payload)
+      message.value = 'Review updated successfully'
+    } else {
+      // find creator id from email
+      const creatorResponse = await getUsers({ email: formData.creator.email })
+      if (!creatorResponse.data || !creatorResponse.data.users || creatorResponse.data.users.length === 0) {
+        console.error(`User with email ${formData.creator.email} doesn't exist`)
+      }
+      payload.creator_id = creatorResponse.data.users[0]._id
 
-    addBarReview(formData.bar_id, payload)
-      .then(() => {
-        message.value = 'Review created successfully'
-        loadReviews() // Refresh table
-        showModal.value = false
-      })
-      .catch((err) => {
-        console.error(err)
-        message.value = 'Failed to add a review'
-      })
+      // find bar id from name
+      const barData = await getAllBars({ name: formData.bar.name })
+      if (!barData || barData.length === 0) {
+        console.error(`bar with name ${formData.bar.name} doesn't exist`)
+      }
+      payload.bar_id = barData[0]._id
+
+      payload.rating = formData.rating
+
+      await addBarReview(payload.bar_id, payload)
+      message.value = 'Review created successfully'
+    }
+
+    loadReviews()
+    showModal.value = false
+  } catch (err) {
+    console.error(err)
+    message.value = err.message || 'An error occurred'
   }
 }
 

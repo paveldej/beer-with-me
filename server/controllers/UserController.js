@@ -15,7 +15,9 @@ const UserRouter = express.Router();
 
 UserRouter.get("/",authenticate, async (req, res, next) => {
     try {
-        const users = await UserModel.find();
+        const { email } = req.query;
+
+        const users = email ? await UserModel.find({email: email}) : await UserModel.find();
         res.status(200).json({users: users});
     } catch (error) {
         return next(error);
