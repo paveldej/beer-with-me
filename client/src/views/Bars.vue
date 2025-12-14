@@ -466,13 +466,19 @@ body {
               <span style="font-size: 1.3vw">{{ review.rating }}/5</span>
               <hr style="border: none; border-top: 2px solid #bbb; margin: 1em 0;">
             </div>
-            <input type="text" v-model="review_text" @keydown.enter.prevent="postReview(selectedBar,review_text)" placeholder="Write something about this bar" class="input_field">
-
+            <StarRating v-model="rating"/>
+            <span>{{ rating }}</span>
+            <br>
+            <b-form-textarea type="text" v-model="review_text" @keydown.enter.prevent="postReview(selectedBar, review_text, reviewRating)" placeholder="Write something about this bar" rows="4">
+              </b-form-textarea>
           </div>
           <div v-else class="card card-body">
             <p>No reviews yet.</p>
+            <StarRating v-model="rating"/>
+            <span>{{ rating }}</span>
+            <br>
             <div class=input-container>
-              <b-form-textarea type="text" v-model="review_text" @keydown.enter.prevent="postReview(selectedBar,review_text)" placeholder="Write something about this bar" rows="4">
+              <b-form-textarea type="text" v-model="review_text" @keydown.enter.prevent="postReview(selectedBar, review_text, reviewRating)" placeholder="Write something about this bar" rows="4">
               </b-form-textarea>
             </div>
           </div>
@@ -500,11 +506,12 @@ import {
 } from '@/services/barService'
 import PostComponent from '@/components/ViewPostComponent.vue'
 import { getBeerWithMes, addBeerWithMe } from '@/services/BeerWithMeServices'
-import { getBarReviews, addBarReview } from '@/services/BarReviewsServices'
+import { getBarReviews, addBarReviewSimple } from '@/services/BarReviewsServices'
 import { BButton } from 'bootstrap-vue-next'
 import { useAuthStore } from '@/stores/AuthStore'
 import ChatBars from '@/components/ChatBars.vue'
 import Chevron from '@/components/Chevron.vue'
+import StarRating from '@/components/StarRating.vue'
 const UserStore = useAuthStore()
 
 // coordinates fall back to central Gothenburg
@@ -515,6 +522,7 @@ const bars = ref([])
 
 // reviews of an inspected bar
 const reviews = ref([])
+const rating = ref(3)
 // the bar that is currently selected
 const selectedBar = ref('')
 
@@ -578,8 +586,8 @@ const closePosts = () => {
   barId.value = ''
 }
 
-const postReview = (barID, data) => {
-  addBarReview(selectedBar.value, data.value)
+const postReview = (barID, text, rating) => {
+  addBarReviewSimple(selectedBar.value, text.value, rating.value)
     .then((response) => {
       console.log(selectedBar.value)
     })

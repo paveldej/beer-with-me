@@ -28,7 +28,7 @@ const reviewSchema = new mongoose.Schema(
             required: false
         },
         description: { type: String, required: false },
-        timestamp: { type: Date, default: Date.now },
+        timestamp: { type: Date, default: Date.now, required: true}
     }
 )
 
