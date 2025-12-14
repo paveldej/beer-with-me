@@ -23,8 +23,10 @@ export default {
 
 <style scoped>
 .container {
-  width: 4vw;
-  height: 4vh;
+  width: 3.5vw;
+  min-width: 45px;
+  height: 3.5vh;
+  min-height: 45px;
   display: flex;
   position: absolute;
   cursor: pointer;

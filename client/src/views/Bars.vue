@@ -1,7 +1,4 @@
 <style scoped>
-body {
-  padding: 40px;
-}
 
 .widget-list {
   height: fit-content;
@@ -10,6 +7,7 @@ body {
   flex-direction: column;
   gap: 10px;
   padding: 15px;
+  margin: 0 auto;
 }
 
 .widget {
@@ -19,9 +17,8 @@ body {
   min-width: 80%;
   min-height: 160px;
   height: fit-content;
-  background: rgba(217, 217, 217, 0.58);
+  background: rgba(217, 217, 217, 1);
   box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(6px);
   border-radius: 17px;
   text-align: center;
   transition: all 0.5s;
@@ -57,16 +54,66 @@ body {
   top: 0;
 }
 
+.widget-body {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+}
+
 .bar-description {
+  width: 100%;
+  min-width: fit-content;
+  min-height: 10vh;
+  height: 100%;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  top: 0;
+  right: 0;
+  padding: 6px;
+  background-size: cover;
+}
+
+.address{
   max-width: 60vh;
   max-height: 20vh;
   display: flex;
   flex-direction: row;
   font-size: 2vmin;
-  position: absolute;
+  position: relative;
   bottom: 0;
   right: 0;
-  padding: 20px;
+  padding: 4px;
+}
+
+.bar-description .address {
+  align-self: flex-end;
+}
+
+.bar-description .icon_button {
+  right: 0;
+  max-width: 60px;
+  min-width: 40px;
+  width: 10%;
+  height: 30%;
+  border-radius: 10px;
+  outline: none;
+  border: 1px solid #e5e5e5;
+  filter: drop-shadow(0px 1px 0px #efefef) drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
+  transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+  top: 20%;
+  position: relative;
+}
+
+.distance {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  font-weight: bolder;
+  font-size: 2.2vmin;
+  top: 0;
 }
 
 .input_container {
@@ -99,7 +146,7 @@ body {
   background-color: transparent;
 }
 
-.filter_button {
+.icon_button {
   max-width: 40px;
   width: 40px;
   height: 40px;
@@ -133,7 +180,8 @@ body {
 }
 
 .button_icon {
-  width: 20px;
+  max-width: 100%;
+  object-fit: cover;
 }
 
 .filter_options_box {
@@ -203,8 +251,16 @@ body {
   margin: 0 auto;
 }
 
+.bar-description .icon {
+  max-height: 3vh;
+  max-width: 4vw;
+  display: block;
+  margin: 0 auto;
+
+}
+
 @media only screen and (max-width: 600px) {
-  .filter_button {
+  .options_bar .icon_button {
     max-width: 40px;
     width: 40px;
     height: 40px;
@@ -383,7 +439,7 @@ body {
 </style>
 <template>
 
-  <body>
+  <div>
     <ChatBars />
     <div class="showPosts" v-if="showPosts">
       <div class="popupBox">
@@ -416,7 +472,7 @@ body {
         <b-form-input v-model="searchTerm" @keydown.enter.prevent="fetchAllBars" placeholder="Search for a bar here"
           class="input_field"></b-form-input>
       </div>
-      <button class="filter_button" :pressed="false" data-bs-toggle="collapse" data-bs-target="#collapseExample"
+      <button class="icon_button" :pressed="false" data-bs-toggle="collapse" data-bs-target="#collapseExample"
         aria-expanded="false" aria-controls="collapseExample">
         <img src="../images/filter.svg" class="button_icon">
       </button>
@@ -434,23 +490,27 @@ body {
       <div v-for="bar in bars"
         :key="bar._id"
         class="widget">
+        <div class="widget-body">
+          <img v-if="bar.image_url" :src="bar.image_url" class="thumbnail" />
+          <img v-else src="../images/bwm.png" class="thumbnail" />
+            <div class="bar-description">
+              <div class="title">{{ bar.name }}</div>
+              <div class="distance">
+                <!--We truncate the bars' distance to two digits-->
+                {{ Math.round(bar.distance * 100) / 100}} km
+              </div>
+              <div class="bar-beer-with-me">
+                <button class="icon_button" @click.stop="openBeerWithMes(bar._id)">
+                <img src="../images/mug.svg" class="button_icon">
+                </button>
+              </div>
+              <div class="address">
+                <img src="../images/location.svg" class="icon">
+                {{ bar.address.city }}, {{ bar.address.street }}, {{ bar.address.house_number }}
+              </div>
 
-        <img v-if="bar.image_url" :src="bar.image_url" class="thumbnail" />
-        <img v-else src="../images/bwm.png" class="thumbnail" />
-        <div class="title">{{ bar.name }}</div>
-                  <div class="bar-beer-with-me">
-            <button class="filter_button" @click.stop="openBeerWithMes(bar._id)">
-              <img src="../images/mug.svg" class="button_icon">
-            </button>
           </div>
-          <div class="bar-description">
-            <img src="../images/location.svg" class="button_icon">
-            <div>{{ bar.address.city }},</div>
-            <div>{{ bar.address.street }}, </div>
-            <div>{{ bar.address.house_number }}</div>
         </div>
-        <!--We truncate the bars' distance to two digits-->
-        <p>{{ Math.round(bar.distance * 100) / 100}} km</p>
         <div class="dropdown_bar">
           <Chevron
             :data-bs-target="'#collapse-' + bar._id"
@@ -469,7 +529,7 @@ body {
             <StarRating v-model="rating"/>
             <span>{{ rating }}</span>
             <br>
-            <b-form-textarea type="text" v-model="review_text" @keydown.enter.prevent="postReview(selectedBar, review_text, reviewRating)" placeholder="Write something about this bar" rows="4">
+            <b-form-textarea type="text" v-model="reviewText" @keydown.enter.prevent="postReview(selectedBar, reviewText, rating)" placeholder="Write something about this bar" rows="4">
               </b-form-textarea>
           </div>
           <div v-else class="card card-body">
@@ -478,7 +538,7 @@ body {
             <span>{{ rating }}</span>
             <br>
             <div class=input-container>
-              <b-form-textarea type="text" v-model="review_text" @keydown.enter.prevent="postReview(selectedBar, review_text, reviewRating)" placeholder="Write something about this bar" rows="4">
+              <b-form-textarea type="text" v-model="reviewText" @keydown.enter.prevent="postReview(selectedBar, reviewText, rating)" placeholder="Write something about this bar" rows="4">
               </b-form-textarea>
             </div>
           </div>
@@ -495,7 +555,7 @@ body {
       <div class="page_number_container">{{ currentPage }}</div>
       <b-button class="nav_button" @click="nextPage()">Next</b-button>
     </div>
-  </body>
+  </div>
 </template>
 
 <script setup>
@@ -506,7 +566,7 @@ import {
 } from '@/services/barService'
 import PostComponent from '@/components/ViewPostComponent.vue'
 import { getBeerWithMes, addBeerWithMe } from '@/services/BeerWithMeServices'
-import { getBarReviews, addBarReviewSimple } from '@/services/BarReviewsServices'
+import { getBarReviews, addBarReview } from '@/services/BarReviewsServices'
 import { BButton } from 'bootstrap-vue-next'
 import { useAuthStore } from '@/stores/AuthStore'
 import ChatBars from '@/components/ChatBars.vue'
@@ -523,6 +583,7 @@ const bars = ref([])
 // reviews of an inspected bar
 const reviews = ref([])
 const rating = ref(3)
+const reviewText = ref('')
 // the bar that is currently selected
 const selectedBar = ref('')
 
@@ -587,7 +648,14 @@ const closePosts = () => {
 }
 
 const postReview = (barID, text, rating) => {
-  addBarReviewSimple(selectedBar.value, text.value, rating.value)
+  // constructing the payload with the user from the AuthStore as the sender
+  const data = {
+    creator_id: UserStore.user.id,
+    description: text.value,
+    rating: rating.value
+  }
+
+  addBarReview(barID.value, data.value)
     .then((response) => {
       console.log(selectedBar.value)
     })
