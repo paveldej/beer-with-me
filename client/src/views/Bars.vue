@@ -517,7 +517,7 @@
             @click.stop="fetchReviews(bar._id)"
             data-bs-toggle="collapse"/>
         </div>
-        <div v-if="selectedBar === bar._id" :id="'collapse-' + bar._id" class="collapse extra-content">
+        <div v-show="selectedBar === bar._id" :id="'collapse-' + bar._id" class="collapse extra-content">
           <div v-if="reviews && reviews.length" class="card card-body">
             <div v-for="review in reviews" :key="review._id" class="review">
               <div class="review_poster">{{ review.creator_id.name.first_name }} {{review.creator_id.name.last_name}}</div>
@@ -666,9 +666,9 @@ const postReview = (barID, text, rating) => {
     })
 }
 
-const fetchReviews = (barID) => {
+const fetchReviews = async (barID) => {
   selectedBar.value = barID
-  getBarReviews(barID)
+  await getBarReviews(barID)
     .then((response) => {
       reviews.value = response.data
       console.log(selectedBar.value)
@@ -695,9 +695,11 @@ const fetchAllBars = () => {
   })
     .then((response) => {
       bars.value = response
+      return response
     })
     .catch((error) => {
       message.value = error.message
+      throw error
     })
 }
 
@@ -719,26 +721,31 @@ const backPage = () => {
 
 // Gets client position from the navigator attribute in the browser
 const getClientLocation = () => {
-  if ('geolocation' in navigator) {
+  return new Promise((resolve, reject) => {
+    if ('geolocation' in navigator) {
     // Request the user's current position
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        clientLatitude.value = position.coords.latitude
-        clientLongitude.value = position.coords.longitude
-      },
-      (error) => {
-        message.value = `Error: ${error.message}`
-      }
-    )
-  } else {
-    message.value = 'Geolocation is not supported by your browser.'
-  }
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          clientLatitude.value = position.coords.latitude
+          clientLongitude.value = position.coords.longitude
+          resolve(position)
+        },
+        (error) => {
+          message.value = `Error: ${error.message}`
+          reject(error)
+        }
+      )
+    } else {
+      message.value = 'Geolocation is not supported by your browser.'
+      reject(new Error('Geolocation is not supported by your browser.'))
+    }
+  })
 }
 
 // loads all bars upon page
-onMounted(() => {
-  fetchAllBars()
-  getClientLocation()
+onMounted(async () => {
+  await getClientLocation()
+  await fetchAllBars()
   // poll location every 60 seconds
   setInterval(getClientLocation, 60_000)
 })
