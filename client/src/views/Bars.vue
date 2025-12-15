@@ -521,7 +521,7 @@
           <div v-if="reviews && reviews.length" class="card card-body">
             <div v-for="review in reviews" :key="review._id" class="review">
               <div class="review_poster">{{ review.creator_id.name.first_name }} {{review.creator_id.name.last_name}}</div>
-              <span style="font-size: 0.9vw">{{ review.timestamp }}</span>
+              <span style="font-size: 0.9vw">{{ formatTimestamp(review.timestamp) }}</span>
               <div class="review_content">"{{ review.description }}"</div>
               <span style="font-size: 1.3vw">{{ review.rating }}/5</span>
               <hr style="border: none; border-top: 2px solid #bbb; margin: 1em 0;">
@@ -677,6 +677,11 @@ const fetchReviews = (barID) => {
       reviews.value = []
       message.value = error.message
     })
+}
+const formatTimestamp = (ts) => {
+  if (typeof ts === 'string') {
+    return new Date(ts).toLocaleString()
+  }
 }
 
 const fetchAllBars = () => {
