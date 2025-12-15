@@ -135,7 +135,6 @@
   border-radius: 20px;
   outline: none;
   border: 1px solid #e5e5e5;
-  filter: drop-shadow(0px 1px 0px #efefef) drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
   transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
   justify-content: center;
 }
@@ -143,7 +142,6 @@
 .input_field:focus {
   border: 1px solid transparent;
   box-shadow: 0px 0px 0px 2px #242424;
-  background-color: transparent;
 }
 
 .icon_button {
@@ -655,11 +653,10 @@ const postReview = (barID, text, rating) => {
     rating,
     description: text
   }
-  console.log(data)
 
   addBarReview(barID, data)
     .then((response) => {
-      console.log(selectedBar.value)
+      fetchReviews(barID)
     })
     .catch((error) => {
       message.value = error.message
