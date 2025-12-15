@@ -242,8 +242,7 @@ const handleSave = async () => {
       const response = await getUsers({ email: sub.email })
 
       if (!response.data || !response.data.users || response.data.users.length === 0) {
-        console.error(`User with email ${sub.email} doesn't exist`)
-        return ''
+        throw Error(`User with email ${sub.email} doesn't exist`)
       }
 
       return response.data.users[0]._id
@@ -260,16 +259,20 @@ const handleSave = async () => {
       // find creator id from email
       const creatorResponse = await getUsers({ email: formData.creator.email })
       if (!creatorResponse.data || !creatorResponse.data.users || creatorResponse.data.users.length === 0) {
-        console.error(`User with email ${formData.creator.email} doesn't exist`)
+        message.value = `User with email ${formData.creator.email} doesn't exist`
+        loadPosts()
+        return
       }
       payload.creator_id = creatorResponse.data.users[0]._id
 
       // find bar id from name
-      const barData = await getAllBars({ name: formData.bar.name })
-      if (!barData || barData.length === 0) {
-        console.error(`bar with name ${formData.bar.name} doesn't exist`)
+      const barRes = await getAllBars({ name: formData.bar.name })
+      if (!barRes || !barRes.data || !barRes.data.data || barRes.data.data.length === 0) {
+        message.value = `bar with name ${formData.bar.name} doesn't exist`
+        loadPosts()
+        return
       }
-      payload.bar_id = barData[0]._id
+      payload.bar_id = barRes.data.data[0]._id
 
       await addBeerWithMe(payload)
       message.value = 'Post created successfully'
@@ -278,8 +281,8 @@ const handleSave = async () => {
     loadPosts()
     showModal.value = false
   } catch (err) {
-    console.error(err)
     message.value = err.message || 'An error occurred'
+    loadPosts()
   }
 }
 
@@ -296,8 +299,8 @@ const handleDeleteById = (id) => {
       postItems.value = postItems.value.filter((post) => post._id !== id)
     })
     .catch((err) => {
-      console.error(err)
-      message.value = 'Failed to delete post'
+      message.value = err.message || 'Failed to delete post'
+      loadPosts()
     })
 }
 </script>

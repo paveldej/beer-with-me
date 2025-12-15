@@ -174,16 +174,20 @@ const handleSave = async () => {
       // find creator id from email
       const creatorResponse = await getUsers({ email: formData.creator.email })
       if (!creatorResponse.data || !creatorResponse.data.users || creatorResponse.data.users.length === 0) {
-        console.error(`User with email ${formData.creator.email} doesn't exist`)
+        message.value = `User with email ${formData.creator.email} doesn't exist`
+        loadReviews()
+        return
       }
       payload.creator_id = creatorResponse.data.users[0]._id
 
       // find bar id from name
-      const barData = await getAllBars({ name: formData.bar.name })
-      if (!barData || barData.length === 0) {
-        console.error(`bar with name ${formData.bar.name} doesn't exist`)
+      const barRes = await getAllBars({ name: formData.bar.name })
+      if (!barRes || !barRes.data || !barRes.data.data || barRes.data.data.length === 0) {
+        message.value = `bar with name ${formData.bar.name} doesn't exist`
+        loadReviews()
+        return
       }
-      payload.bar_id = barData[0]._id
+      payload.bar_id = barRes.data.data[0]._id
 
       payload.rating = formData.rating
 
