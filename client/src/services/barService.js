@@ -3,7 +3,7 @@ import Api from '../Api'
 export const getAllBars = (params) =>
   Api.get('/bars', { params })
     .then((res) => {
-      return res.data
+      return res
     })
     .catch((err) => {
       console.log(err, `failed to fetch bar with name: ${params.name}`)

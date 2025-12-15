@@ -92,11 +92,25 @@ router.get('/', async (req, res, next) => {
         const latitude = parseFloat(req.query.lat);
         const longitude = parseFloat(req.query.lng);
 
+        const filter = {};
+
         if (name) {
             // the options 'i' means that its case insensitive
             query.name = { $regex: name , $options: 'i'};
+            filter.name = query.name;
 
         } 
+
+        if (distance && latitude && longitude) {
+            const radiusInRadians = distance / 6378100;
+
+            filter.location = {
+                $geoWithin: {
+                    $centerSphere: [ [ longitude, latitude ], radiusInRadians ]
+                }
+            };
+        }
+
         if (distance && latitude && longitude) {
             bars = await Bar.aggregate([
                 {
@@ -123,7 +137,18 @@ router.get('/', async (req, res, next) => {
                 { $limit: limit }
             ])
         } 
-        res.status(200).json(bars);
+
+        const totalItems = await Bar.countDocuments(filter);
+        const totalPages = Math.ceil(totalItems / limit)
+        res.status(200).json({
+            data: bars,
+            meta: {
+                totalItems: totalItems,
+                totalPages: totalPages,
+                currentPage: parseInt(page) > totalPages ? totalPages : parseInt(page),
+                itemsPerPage: parseInt(limit),
+            },
+        });
     } catch (error) {
         return next(error);
     }
