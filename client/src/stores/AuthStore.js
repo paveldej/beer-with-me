@@ -34,6 +34,7 @@ export const useAuthStore = defineStore('auth', {
         })
         this.user = response.data.user
         console.log('logged in!')
+        window.location.href = '/'
       } catch (error) {
         console.error('login failed')
         throw error

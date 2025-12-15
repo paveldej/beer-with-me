@@ -8,6 +8,9 @@
     <BButton variant="secondary" @click="deleteBeerWithMeHelper" v-if="beerWithMeData.creator_id == userId">
       Delete Post
     </BButton>
+    <BButton variant="secondary" @click="beerWithMeStore.toggleChat">
+      {{ !beerWithMeStore.chatOpen ? 'Open Chat' : 'Close Chat' }}
+      </BButton>
   </div>
 </template>
 
@@ -16,7 +19,9 @@ import { ref, onMounted, computed } from 'vue'
 import { getBeerwithme, editBeerWithMe, deleteBeerWithMe } from '@/services/BeerWithMeServices.js'
 import { useAuthStore } from '@/stores/AuthStore'
 import { BButton } from 'bootstrap-vue-next'
+import { useBeerWithMeStore } from '@/stores/BeerWithMeStore'
 
+const beerWithMeStore = useBeerWithMeStore()
 // Receive the ID as a prop
 const props = defineProps({
   beerWithMeId: {

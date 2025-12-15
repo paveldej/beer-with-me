@@ -1,15 +1,13 @@
 <style scoped>
-body {
-  padding: 40px;
-}
 
 .widget-list {
-  max-height: 80vh;
+  height: fit-content;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 15px;
+  margin: 0 auto;
 }
 
 .widget {
@@ -17,20 +15,18 @@ body {
   width: 100vh;
   max-width: 100%;
   min-width: 80%;
-  height: 160px;
-  background: rgba(217, 217, 217, 0.58);
+  min-height: 160px;
+  height: fit-content;
+  background: rgba(217, 217, 217, 1);
   box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(6px);
   border-radius: 17px;
   text-align: center;
-  cursor: pointer;
   transition: all 0.5s;
   display: flex;
-  align-items: center;
   justify-content: flex;
   user-select: none;
   color: black;
-  flex-direction: row;
+  flex-direction: column;
   gap: 16px;
   padding: 16px
 }
@@ -39,20 +35,15 @@ body {
   transform: scale(1.02);
 }
 
-.widget:active {
-  transform: scale(0.98);
-}
-
 .thumbnail {
-  max-width: 40%;
-  min-width: 20%;
+  width: 20%;
+  min-width: 100px;
   height: 130px;
   border-radius: 16px;
   object-fit: cover;
-
 }
 
-.bar-title {
+.title {
   flex: 1;
   width: 100%;
   height: 100%;
@@ -60,18 +51,69 @@ body {
   flex-direction: row;
   font-weight: bolder;
   font-size: 2.8vmin;
+  top: 0;
+}
+
+.widget-body {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
 }
 
 .bar-description {
+  width: 100%;
+  min-width: fit-content;
+  min-height: 10vh;
+  height: 100%;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  top: 0;
+  right: 0;
+  padding: 6px;
+  background-size: cover;
+}
+
+.address{
   max-width: 60vh;
   max-height: 20vh;
   display: flex;
   flex-direction: row;
   font-size: 2vmin;
-  position: absolute;
+  position: relative;
   bottom: 0;
   right: 0;
-  padding: 20px;
+  padding: 4px;
+}
+
+.bar-description .address {
+  align-self: flex-end;
+}
+
+.bar-description .icon_button {
+  right: 0;
+  max-width: 60px;
+  min-width: 40px;
+  width: 10%;
+  height: 30%;
+  border-radius: 10px;
+  outline: none;
+  border: 1px solid #e5e5e5;
+  filter: drop-shadow(0px 1px 0px #efefef) drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
+  transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+  top: 20%;
+  position: relative;
+}
+
+.distance {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  font-weight: bolder;
+  font-size: 2.2vmin;
+  top: 0;
 }
 
 .input_container {
@@ -93,7 +135,6 @@ body {
   border-radius: 20px;
   outline: none;
   border: 1px solid #e5e5e5;
-  filter: drop-shadow(0px 1px 0px #efefef) drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
   transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
   justify-content: center;
 }
@@ -101,10 +142,9 @@ body {
 .input_field:focus {
   border: 1px solid transparent;
   box-shadow: 0px 0px 0px 2px #242424;
-  background-color: transparent;
 }
 
-.filter_button {
+.icon_button {
   max-width: 40px;
   width: 40px;
   height: 40px;
@@ -138,7 +178,8 @@ body {
 }
 
 .button_icon {
-  width: 20px;
+  max-width: 100%;
+  object-fit: cover;
 }
 
 .filter_options_box {
@@ -179,8 +220,16 @@ body {
   margin: 0 auto;
 }
 
+.bar-description .icon {
+  max-height: 3vh;
+  max-width: 4vw;
+  display: block;
+  margin: 0 auto;
+
+}
+
 @media only screen and (max-width: 600px) {
-  .filter_button {
+  .options_bar .icon_button {
     max-width: 40px;
     width: 40px;
     height: 40px;
@@ -225,6 +274,7 @@ body {
   gap: 50px;
   padding: 20px;
 }
+
 .postsListHorizontal {
   display: flex;
   flex-direction: row;
@@ -236,17 +286,19 @@ body {
   padding-bottom: 10px;
   scroll-behavior: smooth;
 }
+
 .popupButtons {
   width: 80%;
-  position: absolute; /* fixes buttons at the bottom */
-  bottom: 10px; /* distance from bottom */
-  left: 50%; /* center horizontally */
-  transform: translateX(-50%); /* exact center */
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   justify-content: center;
   gap: 10px;
   align-items: center;
 }
+
 @keyframes popupIn {
   from {
     transform: scale(0.93);
@@ -310,7 +362,6 @@ body {
   }
 }
 
-/* Optional: hide default scrollbar for cleaner look */
 .postsListHorizontal::-webkit-scrollbar {
   height: 8px;
 }
@@ -324,16 +375,49 @@ body {
   background: transparent;
 }
 
+.review {
+  overflow-y: auto;
+}
+
+.review_content{
+  border-radius: 20px;
+  border: #ccc solid 1px;
+  padding: 10px;
+  font-size: 1.2vw;
+  margin: 0 20px
+}
+
+.review_poster{
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  font-weight: bolder;
+  font-size: 2vmin;
+  top: 0;
+}
+
+.dropdown_bar{
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 16px;
+}
+
 </style>
 <template>
 
-  <body>
+  <div>
     <ChatBars />
     <div class="showPosts" v-if="showPosts">
       <div class="popupBox">
         <div class="showPosts" v-if="showPosts">
-          <div class="postsListHorizontal">
+          <div class="postsListHorizontal" v-if="posts.length > 0">
             <PostComponent v-for="post in posts" :key="post._id" :beerWithMeId="post._id"  @refreshPosts="refreshPosts"/>
+          </div>
+            <div class="postsListHorizontal" v-else>
+            <span>No posts available.</span>
           </div>
           <div class="popupButtons">
             <BButton variant="secondary" :disabled= "allowCreate" @click="showPosts = false, showCreatePost = true">Create Post</BButton>
@@ -360,7 +444,7 @@ body {
         <b-form-input v-model="searchTerm" @keydown.enter.prevent="fetchAllBars" placeholder="Search for a bar here"
           class="input_field"></b-form-input>
       </div>
-      <button class="filter_button" :pressed="false" data-bs-toggle="collapse" data-bs-target="#collapseExample"
+      <button class="icon_button" :pressed="false" data-bs-toggle="collapse" data-bs-target="#collapseExample"
         aria-expanded="false" aria-controls="collapseExample">
         <img src="../images/filter.svg" class="button_icon">
       </button>
@@ -375,19 +459,66 @@ body {
     </div>
 
     <div class="widget-list">
-      <div v-for="bar in bars" :key="bar._id" class="widget" @click="goToBarPage(bar._id)">
+      <div v-for="bar in bars"
+        :key="bar._id"
+        class="widget">
+        <div class="widget-body">
+          <img v-if="bar.image_url" :src="bar.image_url" class="thumbnail" />
+          <img v-else src="../images/bwm.png" class="thumbnail" />
+            <div class="bar-description">
+              <div class="title">{{ bar.name }}</div>
+              <div class="distance">
+                <!--We truncate the bars' distance to two digits-->
+                {{ Math.round(bar.distance * 100) / 100}} km
+              </div>
+              <div class="bar-beer-with-me">
+                <button class="icon_button" @click.stop="openBeerWithMes(bar._id)">
+                <img src="../images/mug.svg" class="button_icon">
+                </button>
+              </div>
+              <div class="address">
+                <img src="../images/location.svg" class="icon">
+                {{ bar.address.city }}, {{ bar.address.street }}, {{ bar.address.house_number }}
+              </div>
 
-        <img v-if="bar.image_url" :src="bar.image_url" class="thumbnail" />
-        <img v-else src="../images/bwm.png" class="thumbnail" />
-        <div class="bar-title">{{ bar.name }}</div>
-        <div class="bar-beer-with-me">
-          <b-button variant="secondary" @click.stop="openBeerWithMes(bar._id)">Open Beer With Me</b-button>
+          </div>
         </div>
-        <div class="bar-description">
-          <img src="../images/location.svg" class="button_icon">
-          <div>{{ bar.address.city }},</div>
-          <div>{{ bar.address.street }}, </div>
-          <div>{{ bar.address.house_number }}</div>
+        <div class="dropdown_bar">
+          <Chevron
+            :data-bs-target="'#collapse-' + bar._id"
+            @click.stop="fetchReviews(bar._id)"
+            data-bs-toggle="collapse"/>
+        </div>
+        <div v-show="selectedBar === bar._id" :id="'collapse-' + bar._id" class="collapse extra-content">
+          <div v-if="reviews && reviews.length" class="card card-body">
+            <div v-for="review in reviews" :key="review._id" class="review">
+              <div v-if="review.creator_id._id === UserStore.user?._id" class="review_poster">You</div>
+              <div v-else class="review_poster">{{ review.creator_id.name.first_name }} {{review.creator_id.name.last_name}}</div>
+              <span style="font-size: 0.9vw">{{ formatTimestamp(review.timestamp) }}</span>
+              <div class="review_content">"{{ review.description }}"</div>
+              <span style="font-size: 1.3vw">{{ review.rating }}/5</span>
+              <hr style="border: none; border-top: 2px solid #bbb; margin: 1em 0;">
+            </div>
+            <!--Only display the box to write your review in if logged in-->
+            <div v-if="isAuthenticated && !userHasReview">
+              <StarRating v-model="rating"/>
+              <br>
+              <b-form-textarea type="text" v-model="reviewText" @keydown.enter.prevent="postReview(selectedBar, reviewText, rating)" placeholder="Write something about this bar" rows="4">
+                </b-form-textarea>
+            </div>
+          </div>
+          <div v-else class="card card-body">
+            <p>No reviews yet.</p>
+            <!--Only display the box to write your review in if logged in-->
+            <div v-if="isAuthenticated && !userHasReview">
+              <StarRating v-model="rating"/>
+              <br>
+              <div class=input-container>
+                <b-form-textarea type="text" v-model="reviewText" @keydown.enter.prevent="postReview(selectedBar, reviewText, rating)" placeholder="Write something about this bar" rows="4">
+                </b-form-textarea>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -400,30 +531,45 @@ body {
     <div class="table-filters-left">
       <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="limit" class="pagination" />
     </div>
-  </body>
+  </div>
 </template>
 
 <script setup>
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
-import { useRouter } from 'vue-router'
+import { BButton } from 'bootstrap-vue-next'
+
+import { useAuthStore } from '@/stores/AuthStore'
+import { storeToRefs } from 'pinia'
 import { ref, onMounted, computed, watch } from 'vue'
+
+// requests
 import {
   getAllBars
 } from '@/services/barService'
-import PostComponent from '@/components/ViewPostComponent.vue'
 import { getBeerWithMes, addBeerWithMe } from '@/services/BeerWithMeServices'
-import { BButton } from 'bootstrap-vue-next'
-import { useAuthStore } from '@/stores/AuthStore'
+import { getBarReviews, addBarReview } from '@/services/BarReviewsServices'
+
+// component imports
+import PostComponent from '@/components/ViewPostComponent.vue'
 import ChatBars from '@/components/ChatBars.vue'
+import Chevron from '@/components/Chevron.vue'
+import StarRating from '@/components/StarRating.vue'
 
 const UserStore = useAuthStore()
+const { isAuthenticated } = storeToRefs(UserStore)
 
 // coordinates fall back to central Gothenburg
 const clientLatitude = ref(57.700436)
 const clientLongitude = ref(11.973252)
 const message = ref('')
 const bars = ref([])
-const router = useRouter()
+
+// reviews of an inspected bar
+const reviews = ref([])
+const rating = ref(3)
+const reviewText = ref('')
+// the bar that is currently selected
+const selectedBar = ref('')
 
 // pagination
 const currentPage = ref(1)
@@ -438,9 +584,16 @@ const distance = ref(10)
 const posts = ref([])
 const barId = ref('')
 const description = ref('')
+
 const allowCreate = computed(() => {
-  return posts.value.map(p => p.creator_id).includes(UserStore.user?._id)
+  return posts.value.map(p => p.creator_id._id).includes(UserStore.user?._id)
 })
+
+const userHasReview = computed(() => {
+  if (!reviews.value.length || !UserStore.user?._id) return false
+  return reviews.value.some(r => r.creator_id._id === UserStore.user._id)
+})
+
 const refreshPosts = async () => {
   if (!barId.value) return
   try {
@@ -451,10 +604,18 @@ const refreshPosts = async () => {
   }
 }
 
+const openBeerWithMes = async (barID) => {
+  const res = await getBeerWithMes({ barId: barID })
+  posts.value = res.data.data || []
+  barId.value = barID
+  showPosts.value = true
+}
+
 const closeCreatePost = () => {
   showCreatePost.value = false
   description.value = ''
 }
+
 const createPost = () => {
   addBeerWithMe({
     description: description.value,
@@ -476,14 +637,40 @@ const closePosts = () => {
   barId.value = ''
 }
 
-const goToBarPage = (barID) => {
-  router.push({ url: `bars/${barID}` })
+const postReview = (barID, text, rating) => {
+  // constructing the payload with the user from the AuthStore as the sender
+  const data = {
+    bar_id: barID,
+    creator_id: UserStore.user._id,
+    rating,
+    description: text
+  }
+
+  addBarReview(barID, data)
+    .then((response) => {
+      fetchReviews(barID)
+    })
+    .catch((error) => {
+      message.value = error.message
+    })
 }
-const openBeerWithMes = async (barID) => {
-  const res = await getBeerWithMes({ barId: barID })
-  posts.value = res.data.data || []
-  barId.value = barID
-  showPosts.value = true
+
+const fetchReviews = async (barID) => {
+  selectedBar.value = barID
+  await getBarReviews(barID)
+    .then((response) => {
+      reviews.value = response.data
+      console.log(selectedBar.value)
+    })
+    .catch((error) => {
+      reviews.value = []
+      message.value = error.message
+    })
+}
+const formatTimestamp = (ts) => {
+  if (typeof ts === 'string') {
+    return new Date(ts).toLocaleString()
+  }
 }
 
 watch(currentPage, () => {
@@ -506,31 +693,37 @@ const fetchAllBars = () => {
     })
     .catch((error) => {
       message.value = error.message
+      throw error
     })
 }
 
 // Gets client position from the navigator attribute in the browser
 const getClientLocation = () => {
-  if ('geolocation' in navigator) {
+  return new Promise((resolve, reject) => {
+    if ('geolocation' in navigator) {
     // Request the user's current position
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        clientLatitude.value = position.coords.latitude
-        clientLongitude.value = position.coords.longitude
-      },
-      (error) => {
-        message.value = `Error: ${error.message}`
-      }
-    )
-  } else {
-    message.value = 'Geolocation is not supported by your browser.'
-  }
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          clientLatitude.value = position.coords.latitude
+          clientLongitude.value = position.coords.longitude
+          resolve(position)
+        },
+        (error) => {
+          message.value = `Error: ${error.message}`
+          reject(error)
+        }
+      )
+    } else {
+      message.value = 'Geolocation is not supported by your browser.'
+      reject(new Error('Geolocation is not supported by your browser.'))
+    }
+  })
 }
 
 // loads all bars upon page
-onMounted(() => {
+onMounted(async () => {
+  await getClientLocation()
   fetchAllBars()
-  getClientLocation()
   // poll location every 60 seconds
   setInterval(getClientLocation, 60_000)
 })
