@@ -71,7 +71,7 @@
 import { useAuthStore } from '@/stores/AuthStore'
 import { storeToRefs } from 'pinia'
 import { computed, ref, onMounted } from 'vue'
-import { getClosestBars } from '@/services/barService'
+import { getAllBars, getClosestBars } from '@/services/barService'
 import { useRouter } from 'vue-router'
 import ChatBars from '@/components/ChatBars.vue'
 
@@ -94,14 +94,14 @@ onMounted(() => {
   const devCoordinates = {
     latitude: 57.7089, // Central Gothenburg
     longitude: 11.9746,
-    MaxDist: 5000
+    distance: 5000
   }
 
   const fetchBars = (lat, lng) => {
     loading.value = true
-    const params = { lat, lng, maxDist: 50000 }
+    const params = { lat, lng, distance: 50000 }
 
-    getClosestBars(params)
+    getAllBars(params)
       .then((data) => {
         if (Array.isArray(data)) {
           closestBars.value = data
