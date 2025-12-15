@@ -518,26 +518,31 @@
         <div v-show="selectedBar === bar._id" :id="'collapse-' + bar._id" class="collapse extra-content">
           <div v-if="reviews && reviews.length" class="card card-body">
             <div v-for="review in reviews" :key="review._id" class="review">
-              <div class="review_poster">{{ review.creator_id.name.first_name }} {{review.creator_id.name.last_name}}</div>
+              <div v-if="review.creator_id._id === UserStore.user?._id" class="review_poster">You</div>
+              <div v-else class="review_poster">{{ review.creator_id.name.first_name }} {{review.creator_id.name.last_name}}</div>
               <span style="font-size: 0.9vw">{{ formatTimestamp(review.timestamp) }}</span>
               <div class="review_content">"{{ review.description }}"</div>
               <span style="font-size: 1.3vw">{{ review.rating }}/5</span>
               <hr style="border: none; border-top: 2px solid #bbb; margin: 1em 0;">
             </div>
-            <StarRating v-model="rating"/>
-            <span>{{ rating }}</span>
-            <br>
-            <b-form-textarea type="text" v-model="reviewText" @keydown.enter.prevent="postReview(selectedBar, reviewText, rating)" placeholder="Write something about this bar" rows="4">
-              </b-form-textarea>
+            <!--Only display the box to write your review in if logged in-->
+            <div v-if="isAuthenticated && !userHasReview">
+              <StarRating v-model="rating"/>
+              <br>
+              <b-form-textarea type="text" v-model="reviewText" @keydown.enter.prevent="postReview(selectedBar, reviewText, rating)" placeholder="Write something about this bar" rows="4">
+                </b-form-textarea>
+            </div>
           </div>
           <div v-else class="card card-body">
             <p>No reviews yet.</p>
-            <StarRating v-model="rating"/>
-            <span>{{ rating }}</span>
-            <br>
-            <div class=input-container>
-              <b-form-textarea type="text" v-model="reviewText" @keydown.enter.prevent="postReview(selectedBar, reviewText, rating)" placeholder="Write something about this bar" rows="4">
-              </b-form-textarea>
+            <!--Only display the box to write your review in if logged in-->
+            <div v-if="isAuthenticated && !userHasReview">
+              <StarRating v-model="rating"/>
+              <br>
+              <div class=input-container>
+                <b-form-textarea type="text" v-model="reviewText" @keydown.enter.prevent="postReview(selectedBar, reviewText, rating)" placeholder="Write something about this bar" rows="4">
+                </b-form-textarea>
+              </div>
             </div>
           </div>
         </div>
@@ -570,7 +575,9 @@ import { useAuthStore } from '@/stores/AuthStore'
 import ChatBars from '@/components/ChatBars.vue'
 import Chevron from '@/components/Chevron.vue'
 import StarRating from '@/components/StarRating.vue'
+import { storeToRefs } from 'pinia'
 const UserStore = useAuthStore()
+const { isAuthenticated } = storeToRefs(UserStore)
 
 // coordinates fall back to central Gothenburg
 const clientLatitude = ref(57.700436)
@@ -599,7 +606,12 @@ const barId = ref('')
 const description = ref('')
 
 const allowCreate = computed(() => {
-  return posts.value.map(p => p.creator_id).includes(UserStore.user?._id)
+  return posts.value.map(p => p.creator_id._id).includes(UserStore.user?._id)
+})
+
+const userHasReview = computed(() => {
+  if (!reviews.value.length || !UserStore.user?._id) return false
+  return reviews.value.some(r => r.creator_id._id === UserStore.user._id)
 })
 
 const refreshPosts = async () => {
