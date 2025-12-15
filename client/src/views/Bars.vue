@@ -650,12 +650,14 @@ const closePosts = () => {
 const postReview = (barID, text, rating) => {
   // constructing the payload with the user from the AuthStore as the sender
   const data = {
-    creator_id: UserStore.user.id,
-    description: text.value,
-    rating: rating.value
+    bar_id: barID,
+    creator_id: UserStore.user._id,
+    rating,
+    description: text
   }
+  console.log(data)
 
-  addBarReview(barID.value, data.value)
+  addBarReview(barID, data)
     .then((response) => {
       console.log(selectedBar.value)
     })
@@ -665,15 +667,14 @@ const postReview = (barID, text, rating) => {
 }
 
 const fetchReviews = (barID) => {
+  selectedBar.value = barID
   getBarReviews(barID)
     .then((response) => {
       reviews.value = response.data
-      selectedBar.value = barID
       console.log(selectedBar.value)
     })
     .catch((error) => {
       reviews.value = []
-      selectedBar.value = barID
       message.value = error.message
     })
 }
