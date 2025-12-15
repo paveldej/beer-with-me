@@ -162,35 +162,6 @@ body {
   flex: 1;
 }
 
-.page_number_container {
-  min-width: 30px;
-  min-height: 30px;
-  border-radius: 50%;
-  border: 1px solid #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  background-color: #fff;
-}
-
-.page_navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 80%;
-  padding: 16px;
-  margin: 0 auto;
-  bottom: 0;
-}
-
-.nav_button {
-  max-width: 30%;
-  min-width: 15%;
-  max-height: 15%;
-  min-height: 10%;
-}
-
 .no_result {
   max-height: 80vh;
   overflow-y: auto;
@@ -425,10 +396,9 @@ body {
       <span>No bars found.</span>
     </div>
     <br>
-    <div class="page_navbar">
-      <b-button class="nav_button" @click="backPage()">Back</b-button>
-      <div class="page_number_container">{{ currentPage }}</div>
-      <b-button class="nav_button" @click="nextPage()">Next</b-button>
+
+    <div class="table-filters-left">
+      <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="limit" class="pagination" />
     </div>
   </body>
 </template>
@@ -436,7 +406,7 @@ body {
 <script setup>
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import { useRouter } from 'vue-router'
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import {
   getAllBars
 } from '@/services/barService'
@@ -445,7 +415,9 @@ import { getBeerWithMes, addBeerWithMe } from '@/services/BeerWithMeServices'
 import { BButton } from 'bootstrap-vue-next'
 import { useAuthStore } from '@/stores/AuthStore'
 import ChatBars from '@/components/ChatBars.vue'
+
 const UserStore = useAuthStore()
+
 // coordinates fall back to central Gothenburg
 const clientLatitude = ref(57.700436)
 const clientLongitude = ref(11.973252)
@@ -456,6 +428,7 @@ const router = useRouter()
 // pagination
 const currentPage = ref(1)
 const limit = ref(5)
+const totalRows = ref(0)
 const showPosts = ref(false)
 const showCreatePost = ref(false)
 
@@ -513,6 +486,10 @@ const openBeerWithMes = async (barID) => {
   showPosts.value = true
 }
 
+watch(currentPage, () => {
+  fetchAllBars()
+})
+
 const fetchAllBars = () => {
   getAllBars({
     name: searchTerm.value,
@@ -523,27 +500,13 @@ const fetchAllBars = () => {
     limit: limit.value
   })
     .then((response) => {
-      bars.value = response
+      bars.value = response.data.data
+      totalRows.value = response.data.meta.totalItems
+      currentPage.value = response.data.meta.currentPage
     })
     .catch((error) => {
       message.value = error.message
     })
-}
-
-// Shows the next 'limit' amount of results
-const nextPage = () => {
-  if (bars.value.length >= limit.value) {
-    currentPage.value++
-    fetchAllBars()
-  }
-}
-
-// Jumps back to the previous batch of result
-const backPage = () => {
-  if (currentPage.value > 1) {
-    currentPage.value--
-    fetchAllBars()
-  }
 }
 
 // Gets client position from the navigator attribute in the browser
