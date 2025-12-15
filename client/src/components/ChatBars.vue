@@ -8,6 +8,7 @@
             :options="chats.map(chat => ({ value: chat.id, text: chat.label }))" class="w-100" />
         </div>
         <BButton variant="secondary" class="minimize-btn" @click="toggleMinimize">-</BButton>
+        <BButton variant="secondary" class="minimize-btn" @click="beerStore.toggleChat">x</BButton>
       </BCardHeader>
 
       <BCardBody class="messages-area" ref="messagesArea">
@@ -84,7 +85,14 @@ watch(beerWithMePostId, newId => {
     })
   }
 })
-
+watch(
+  () => beerStore.chatOpen,
+  (newVal) => {
+    isClosed.value = !newVal
+    console.log('Chat closed state:', isClosed.value)
+  },
+  { immediate: true } // optional: run once initially
+)
 const resolveUserName = async (id) => {
   const res = await getUser(id)
   console.log('Resolved user:', res)

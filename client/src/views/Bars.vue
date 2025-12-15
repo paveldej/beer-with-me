@@ -442,8 +442,11 @@
     <div class="showPosts" v-if="showPosts">
       <div class="popupBox">
         <div class="showPosts" v-if="showPosts">
-          <div class="postsListHorizontal">
+          <div class="postsListHorizontal" v-if="posts.length > 0">
             <PostComponent v-for="post in posts" :key="post._id" :beerWithMeId="post._id"  @refreshPosts="refreshPosts"/>
+          </div>
+            <div class="postsListHorizontal" v-else>
+            <span>No posts available.</span>
           </div>
           <div class="popupButtons">
             <BButton variant="secondary" :disabled= "allowCreate" @click="showPosts = false, showCreatePost = true">Create Post</BButton>
