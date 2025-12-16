@@ -5,6 +5,14 @@
 </template>
 
 <style scoped>
+
+:root {
+  --dark-bg: #445069;
+  --darker-bg: #252B48;
+  --lighter-bg: #F7E987;
+  --light-bg: #5B9A8B;
+}
+
 .background-layout {
   position: fixed;
   top: 0;
@@ -13,7 +21,7 @@
   height: 100vh;
   z-index: -1;
 
-  background: #1e1e2f;
+  background: var(--darker-bg);
   overflow: hidden;
 }
 

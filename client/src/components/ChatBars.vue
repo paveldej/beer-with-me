@@ -12,38 +12,38 @@
       </BCardHeader>
 
       <BCardBody class="messages-area" ref="messagesArea">
-        <div
+      <div
           v-for="(msg, index) in messages"
           :key="index"
           class="message-wrapper"
           :class="msg.from === 'me' ? 'align-right' : 'align-left'"
-        >
+          >
           <div class="sender-name">{{ msg.senderName }}</div>
 
           <div
-            :class="[
-              'message-bubble',
-              msg.from === 'me' ? 'bubble-outgoing' : 'bubble-incoming'
-            ]"
-          >
-            {{ msg.text }}
+              :class="[
+                      'message-bubble',
+                      msg.from === 'me' ? 'bubble-outgoing' : 'bubble-incoming'
+                      ]"
+              >
+              {{ msg.text }}
           </div>
 
-          <div class="timestamp">{{ msg.formattedTime }}</div>
-        </div>
+            <div class="timestamp">{{ msg.formattedTime }}</div>
+      </div>
       </BCardBody>
 
       <BCardFooter class="chat-input">
-        <BInputGroup>
-          <BFormInput v-model="message" class="input-field" placeholder="Send a message..." @keyup.enter="sendMessage" />
-          <BButton style="background-color: var(--lighter-bg)" @click="sendMessage"><BIconSend /></BButton>
-        </BInputGroup>
+      <BInputGroup>
+      <BFormInput v-model="message" class="input-field" placeholder="Send a message..." @keyup.enter="sendMessage" />
+      <BButton style="background-color: var(--lighter-bg)" @click="sendMessage"><BIconSend /></BButton>
+      </BInputGroup>
       </BCardFooter>
     </BCard>
   </div>
 </template>
 <script setup>
-import { ref, nextTick, onMounted, watch } from 'vue'
+  import { ref, nextTick, onMounted, watch } from 'vue'
 import { io } from 'socket.io-client'
 import { useAuthStore } from '@/stores/AuthStore'
 import { storeToRefs } from 'pinia'
