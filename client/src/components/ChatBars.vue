@@ -43,7 +43,7 @@
   </div>
 </template>
 <script setup>
-  import { ref, nextTick, onMounted, watch } from 'vue'
+import { ref, nextTick, onMounted, watch } from 'vue'
 import { io } from 'socket.io-client'
 import { useAuthStore } from '@/stores/AuthStore'
 import { storeToRefs } from 'pinia'
