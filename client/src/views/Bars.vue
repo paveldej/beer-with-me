@@ -190,6 +190,10 @@
   gap: 10px;
 }
 
+/*
+   pagination for bars START
+*/
+
 .pagination_bar {
   display: flex;
   align-items: center;
@@ -203,34 +207,30 @@
   flex: 1;
 }
 
-.page_number_container {
-  min-width: 30px;
-  min-height: 30px;
-  border-radius: 50%;
-  border: 1px solid #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  background-color: #fff;
+.pagination_bar :deep(.page-link) {
+  background-color: #CFCFCF;
+  color: #202030;
+  border: none;
 }
 
-.page_navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 80%;
-  padding: 16px;
-  margin: 0 auto;
-  bottom: 0;
+.pagination_bar :deep(.page-item.active .page-link) {
+  background-color: #CFCFCF;
+  color: #202030;
 }
 
-.nav_button {
-  max-width: 30%;
-  min-width: 15%;
-  max-height: 15%;
-  min-height: 10%;
+.pagination_bar :deep(.page-link:hover) {
+  background-color: #353545;
+  color: white;
 }
+
+.pagination_bar :deep(.page-item.disabled .page-link) {
+  background-color: #353545;
+  color: #B4BEFE;
+}
+
+/*
+   pagination for bars END
+*/
 
 .no_result {
   max-height: 80vh;
@@ -556,29 +556,34 @@
       <span>No bars found.</span>
     </div>
     <br>
-    <div class="page_navbar">
-      <b-button class="nav_button" @click="backPage()">Back</b-button>
-      <div class="page_number_container">{{ currentPage }}</div>
-      <b-button class="nav_button" @click="nextPage()">Next</b-button>
+
+    <div class="pagination_bar">
+      <BPagination pills v-model="currentPage" :total-rows="totalRows" :per-page="limit" class="pagination" />
     </div>
   </div>
 </template>
 
 <script setup>
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
-import { ref, onMounted, computed } from 'vue'
+import { BButton } from 'bootstrap-vue-next'
+
+import { useAuthStore } from '@/stores/AuthStore'
+import { storeToRefs } from 'pinia'
+import { ref, onMounted, computed, watch } from 'vue'
+
+// requests
 import {
   getAllBars
 } from '@/services/barService'
-import PostComponent from '@/components/ViewPostComponent.vue'
 import { getBeerWithMes, addBeerWithMe } from '@/services/BeerWithMeServices'
 import { getBarReviews, addBarReview } from '@/services/BarReviewsServices'
-import { BButton } from 'bootstrap-vue-next'
-import { useAuthStore } from '@/stores/AuthStore'
+
+// component imports
+import PostComponent from '@/components/ViewPostComponent.vue'
 import ChatBars from '@/components/ChatBars.vue'
 import Chevron from '@/components/Chevron.vue'
 import StarRating from '@/components/StarRating.vue'
-import { storeToRefs } from 'pinia'
+
 const UserStore = useAuthStore()
 const { isAuthenticated } = storeToRefs(UserStore)
 
@@ -598,6 +603,7 @@ const selectedBar = ref('')
 // pagination
 const currentPage = ref(1)
 const limit = ref(5)
+const totalRows = ref(0)
 const showPosts = ref(false)
 const showCreatePost = ref(false)
 
@@ -696,6 +702,10 @@ const formatTimestamp = (ts) => {
   }
 }
 
+watch(currentPage, () => {
+  fetchAllBars()
+})
+
 const fetchAllBars = () => {
   getAllBars({
     name: searchTerm.value,
@@ -706,29 +716,14 @@ const fetchAllBars = () => {
     limit: limit.value
   })
     .then((response) => {
-      bars.value = response
-      return response
+      bars.value = response.data.data
+      totalRows.value = response.data.meta.totalItems
+      currentPage.value = response.data.meta.currentPage
     })
     .catch((error) => {
       message.value = error.message
       throw error
     })
-}
-
-// Shows the next 'limit' amount of results
-const nextPage = () => {
-  if (bars.value.length >= limit.value) {
-    currentPage.value++
-    fetchAllBars()
-  }
-}
-
-// Jumps back to the previous batch of result
-const backPage = () => {
-  if (currentPage.value > 1) {
-    currentPage.value--
-    fetchAllBars()
-  }
 }
 
 // Gets client position from the navigator attribute in the browser
@@ -757,7 +752,7 @@ const getClientLocation = () => {
 // loads all bars upon page
 onMounted(async () => {
   await getClientLocation()
-  await fetchAllBars()
+  fetchAllBars()
   // poll location every 60 seconds
   setInterval(getClientLocation, 60_000)
 })

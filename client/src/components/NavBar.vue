@@ -14,8 +14,7 @@
         <BNavbarNav class="ms-auto">
           <!-- <BNavText>{{ displayName }}</BNavText> -->
           <BNavItemDropdown :text="displayName" right>
-            <!-- TODO: add profile handler-->
-            <BDropdownItem v-if="isAuthenticated" class="dropdown-item">Profile</BDropdownItem>
+            <BDropdownItem v-if="isAuthenticated" v-on:click="handleUserProfile()" class="dropdown-item">Profile</BDropdownItem>
 
             <BDropdownItem v-if="isAuthenticated" v-on:click="handleLogout()" class="dropdown-item">Sign Out
             </BDropdownItem>
@@ -62,6 +61,10 @@ const handleLogin = () => {
 
 const handleRegister = () => {
   router.push({ name: 'register' })
+}
+
+const handleUserProfile = () => {
+  router.push({ name: 'profile' })
 }
 
 const handleLogout = () => {

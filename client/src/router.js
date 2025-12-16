@@ -5,6 +5,7 @@ import { useAuthStore } from './stores/AuthStore'
 import Register from './views/Register.vue'
 import Login from './views/Login.vue'
 import Bars from './views/Bars.vue'
+import UserProfile from './views/customer-views/UserProfile.vue'
 
 import AdminHome from './views/admin-views/Home.vue'
 
@@ -22,6 +23,13 @@ const routes = [
     name: 'home',
     component: UserHome,
     meta: { requiresAuth: false }
+  },
+
+  {
+    path: '/profile',
+    name: 'profile',
+    component: UserProfile,
+    meta: { requiresAuth: true }
   },
 
   {
