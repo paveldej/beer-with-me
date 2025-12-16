@@ -8,41 +8,6 @@ const Review = mongoose.model('Review',reviewSchema)
 
 const router = express.Router();
 
-router.get("/closest", async (req, res, next) => {
-    try {
-        await Bar.init()
-        const lat = parseFloat(req.query.lat)
-        const lng = parseFloat(req.query.lng)
-        console.log(lat)
-        console.log(lng)
-        let maxDist
-        if (req.query.maxDist) {
-            maxDist = parseInt(req.query.maxDist)
-        } else {
-            maxDist = 5000
-        }
-
-        const bars = await Bar.aggregate([
-            {
-                $geoNear: {
-                    near: { 
-                        type: "Point", 
-                        coordinates: [lng, lat]
-                    },
-                    distanceField: "distance",
-                    maxDistance: maxDist,
-                    spherical: true,
-                    distanceMultiplier: 0.001
-                }
-            }
-        ]);
-
-        res.status(200).json(bars);
-    } catch (error) {
-        return next(error);
-    }
-});
-
 // Create a new Bar
 router.post('/', authenticate, async (req, res, next) => {
     try {

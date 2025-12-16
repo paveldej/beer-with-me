@@ -10,15 +10,6 @@ export const getAllBars = (params) =>
       throw err
     })
 
-export const getClosestBars = (params) => Api.get(`bars/closest?lat=${params.lat}&lng=${params.lng}&maxDist=${params.maxDist}`)
-  .then((res) => {
-    return res.data
-  })
-  .catch((err) => {
-    console.log(err, 'Failed to fetch any bars')
-    throw err
-  })
-
 export const getBarById = (id) => Api.get(`/bars/${id}`)
   .then((res) => {
     return res.data
