@@ -114,30 +114,21 @@ onMounted(() => {
       })
   }
 
-  // if the browser does not support geolocation, it will use hardcoded coords
-  if (
-    window.location.hostname === 'localhost' ||
-    window.location.hostname === '127.0.0.1'
-  ) {
-    console.log('DEV MODE: Using hardcoded Gothenburg location.')
-    fetchBars(devCoordinates.latitude, devCoordinates.longitude)
-  } else {
-    if (!navigator.geolocation) {
-      message.value = 'Geolocation not supported'
-      return
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        fetchBars(position.coords.latitude, position.coords.longitude)
-      },
-      (err) => {
-        console.error(err)
-        message.value = 'Could not locate you. Showing default Gothenburg bars.'
-        fetchBars(devCoordinates.latitude, devCoordinates.longitude)
-      }
-    )
+  if (!navigator.geolocation) {
+    message.value = 'Geolocation not supported'
+    return
   }
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      fetchBars(position.coords.latitude, position.coords.longitude)
+    },
+    (err) => {
+      console.error(err)
+      message.value = 'Could not locate you. Showing default Gothenburg bars.'
+      fetchBars(devCoordinates.latitude, devCoordinates.longitude)
+    }
+  )
 })
 
 const handleBarsRouter = () => {

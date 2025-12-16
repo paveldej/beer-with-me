@@ -291,6 +291,7 @@
 .popupBox {
    position: relative;
   background: rgba(255, 255, 255, 0.7);
+  background-color: var(--darker-bg);
   backdrop-filter: blur(10px);
   border-radius: 25px;
   overflow: hidden;
@@ -363,10 +364,13 @@
   font-size: 16px;
   margin-top: 6px;
   transition: 0.2s ease;
+  background-color: var(--dark-bg) !important;
 }
 
 .popupBox button:hover {
   transform: scale(1.03);
+  background-color: var(--lighter-bg) !important;
+  color: black !important;
 }
 
 .popupBox button:active {
@@ -449,8 +453,8 @@
             <span>No posts available.</span>
           </div>
           <div class="popupButtons">
-            <BButton variant="secondary" :disabled= "allowCreate" @click="showPosts = false, showCreatePost = true">Create Post</BButton>
-            <BButton variant="secondary" @click="closePosts()">Close Posts</BButton>
+            <BButton class="post_button" :disabled= "allowCreate" @click="showPosts = false, showCreatePost = true">Create Post</BButton>
+            <BButton class="post_button" @click="closePosts()">Close Posts</BButton>
           </div>
         </div>
       </div>
@@ -684,9 +688,9 @@ const postReview = (barID, text, rating) => {
     })
 }
 
-const fetchReviews = async (barID) => {
+const fetchReviews = (barID) => {
   selectedBar.value = barID
-  await getBarReviews(barID)
+  getBarReviews(barID)
     .then((response) => {
       reviews.value = response.data
       console.log(selectedBar.value)

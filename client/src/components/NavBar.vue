@@ -87,12 +87,13 @@ const handleLogout = () => {
 :root {
   --dark-bg: #445069;
   --darker-bg: #252B48;
+  --darkest-bg: #1e1e30;
   --lighter-bg: #F7E987;
   --light-bg: #5B9A8B;
 }
 
 .nav-bar {
-  background-color: var(--darker-bg) !important;
+  background-color: #1e1e30 !important;
   border-bottom: 1px solid #333;
 }
 
