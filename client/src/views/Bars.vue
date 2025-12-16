@@ -190,6 +190,10 @@
   gap: 10px;
 }
 
+/*
+   pagination for bars START
+*/
+
 .pagination_bar {
   display: flex;
   align-items: center;
@@ -202,6 +206,31 @@
   margin: 0 auto;
   flex: 1;
 }
+
+.pagination_bar :deep(.page-link) {
+  background-color: #CFCFCF;
+  color: #202030;
+  border: none;
+}
+
+.pagination_bar :deep(.page-item.active .page-link) {
+  background-color: #CFCFCF;
+  color: #202030;
+}
+
+.pagination_bar :deep(.page-link:hover) {
+  background-color: #353545;
+  color: white;
+}
+
+.pagination_bar :deep(.page-item.disabled .page-link) {
+  background-color: #353545;
+  color: #B4BEFE;
+}
+
+/*
+   pagination for bars END
+*/
 
 .no_result {
   max-height: 80vh;
@@ -528,8 +557,8 @@
     </div>
     <br>
 
-    <div class="table-filters-left">
-      <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="limit" class="pagination" />
+    <div class="pagination_bar">
+      <BPagination pills v-model="currentPage" :total-rows="totalRows" :per-page="limit" class="pagination" />
     </div>
   </div>
 </template>
