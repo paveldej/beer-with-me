@@ -61,6 +61,10 @@
   gap: 20px;
 }
 
+.widget .card-body {
+  margin: 0 auto;
+}
+
 .bar-description {
   width: 100%;
   min-width: fit-content;
@@ -208,23 +212,27 @@
 }
 
 .pagination_bar :deep(.page-link) {
-  background-color: #CFCFCF;
+  background-color: white;
   color: #202030;
   border: none;
 }
 
 .pagination_bar :deep(.page-item.active .page-link) {
-  background-color: #CFCFCF;
+  background-color: var(--lighter-bg);
   color: #202030;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .pagination_bar :deep(.page-link:hover) {
-  background-color: #353545;
+  background-color: var(--dark-bg);
   color: white;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .pagination_bar :deep(.page-item.disabled .page-link) {
-  background-color: #353545;
+  background-color: var(--dark-bg);
   color: #B4BEFE;
 }
 
@@ -438,6 +446,41 @@
   padding: 16px;
 }
 
+.card-body {
+  color: black !important;
+  margin-inline: 15vw;
+}
+
+.form-range::-webkit-slider-thumb {
+  background-color: var(--lighter-bg);
+}
+
+.form-range::-moz-range-thumb {
+  background-color: var(--lighter-bg);
+}
+
+.form-range::-webkit-slider-thumb {
+  border: none;
+  outline: none !important;
+  box-shadow: none !important;
+
+}
+
+.form-range::-moz-range-thumb {
+  border: none;
+  outline: none !important;
+  box-shadow: none !important;
+
+}
+
+.form-range::-webkit-slider-thumb:active {
+  background-color: var(--lighter-bg);
+}
+
+.form-range::-moz-range-thumb:active {
+  background-color: var(--lighter-bg);
+}
+
 </style>
 <template>
 
@@ -470,7 +513,7 @@
         </div>
       </div>
     </div>
-    <h1 class="display-5 fw-bold">Bars</h1>
+    <h1 class="display-5 fw-bold" style="text-align: center">Bars</h1>
     <div class="options_bar">
       <div class="input_container">
         <img src="../images/search.svg" class="input_icon">
