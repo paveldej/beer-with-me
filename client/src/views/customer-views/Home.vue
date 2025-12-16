@@ -151,6 +151,14 @@ const handleBarsRouter = () => {
 </script>
 
 <style scoped>
+
+:root {
+  --dark-bg: #445069;
+  --darker-bg: #252B48;
+  --lighter-bg: #F7E987;
+  --light-bg: #5B9A8B;
+}
+
 .home-page {
   display: flex;
   justify-content: center;
@@ -166,8 +174,8 @@ const handleBarsRouter = () => {
 }
 
 .bar-card {
-  color: #b4befe;
-  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  background-color: var(--dark-bg);
   border: none;
 }
 
