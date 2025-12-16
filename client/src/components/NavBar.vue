@@ -80,13 +80,21 @@ const handleLogout = () => {
 </script>
 
 <style scoped>
+
+:root {
+  --dark-bg: #445069;
+  --darker-bg: #252B48;
+  --lighter-bg: #F7E987;
+  --light-bg: #5B9A8B;
+}
+
 .nav-bar {
-  background-color: #1e1f30 !important;
+  background-color: var(--darker-bg) !important;
   border-bottom: 1px solid #333;
 }
 
 .nav-brand {
-  color: #b4befe !important;
+  color: white !important;
 }
 
 :deep(.nav-link) {
@@ -94,19 +102,19 @@ const handleLogout = () => {
 }
 
 :deep(.dropdown-menu) {
-  background-color: #b4befe !important;
+  background-color: var(--dark-bg) !important;
   border: 1px solid #444;
 }
 
 :deep(.dropdown-item) {
-  background-color: transparent !important;
+  background-color: var(--dark-bg) !important;
   color: #1E1E30 !important;
 }
 
 :deep(.dropdown-item:hover),
 :deep(.dropdown-item:focus) {
-  background-color: #b4befe !important;
-  color: #BF49DA !important;
+  background-color: var(--dark-bg) !important;
+  color: white !important;
 }
 
 .hamburger-img {
