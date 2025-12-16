@@ -51,10 +51,6 @@
                   <div class="bar-distance">
                     <strong>{{ bar.distance.toFixed(1) }} km</strong>
                   </div>
-                  <div class="bar-ref">
-                    <!-- TODO: add a reference to specific bar page -->
-                    <b-button href="" class="list-button"> View bar </b-button>
-                  </div>
                 </div>
               </div>
             </div>
@@ -223,17 +219,5 @@ const handleBarsRouter = () => {
 
 .bar-list-item-right {
   margin-bottom: 10px;
-}
-
-.list-button {
-  color: #B4BEFE;
-  background-color: #202030;
-  border: none;
-}
-
-.list-button:hover {
-  color: #202030;
-  background-color: #B4BEFE;
-  border: none;
 }
 </style>
