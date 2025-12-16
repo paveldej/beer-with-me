@@ -12,7 +12,7 @@
         <template #cell(bar_id)="{ value }">
           <div>
             <span>
-              {{ value.name }}
+              {{ value?.name || value?._id || 'Deleted Bar' }}
             </span>
           </div>
         </template>
@@ -20,7 +20,7 @@
         <template #cell(creator_id)="{ value }">
           <div>
             <span>
-              {{ value.email }}
+              {{ value?.email || value?._id || 'Deleted User' }}
             </span>
           </div>
         </template>

@@ -15,7 +15,7 @@
         <template #cell(bar_id)="{ value }">
           <div>
             <span>
-              {{ value.name }}
+              {{ value?.name || value?._id || 'Deleted Bar' }}
             </span>
           </div>
         </template>
@@ -23,7 +23,7 @@
         <template #cell(creator_id)="{ value }">
           <div>
             <span>
-              {{ value.email }}
+              {{ value?.email || value?._id || 'Deleted User' }}
             </span>
           </div>
         </template>
@@ -32,7 +32,7 @@
           <div class="subscriber-cell">
             <span v-if="!value || value.length === 0"> No subscribers </span>
             <span v-for="(sub, index) in value" :key="index">
-              {{ sub.email }}
+              {{ sub?.email || sub?._id || 'Deleted User' }}
             </span>
           </div>
         </template>
