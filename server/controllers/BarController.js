@@ -8,41 +8,6 @@ const Review = mongoose.model('Review',reviewSchema)
 
 const router = express.Router();
 
-router.get("/closest", async (req, res, next) => {
-    try {
-        await Bar.init()
-        const lat = parseFloat(req.query.lat)
-        const lng = parseFloat(req.query.lng)
-        console.log(lat)
-        console.log(lng)
-        let maxDist
-        if (req.query.maxDist) {
-            maxDist = parseInt(req.query.maxDist)
-        } else {
-            maxDist = 5000
-        }
-
-        const bars = await Bar.aggregate([
-            {
-                $geoNear: {
-                    near: { 
-                        type: "Point", 
-                        coordinates: [lng, lat]
-                    },
-                    distanceField: "distance",
-                    maxDistance: maxDist,
-                    spherical: true,
-                    distanceMultiplier: 0.001
-                }
-            }
-        ]);
-
-        res.status(200).json(bars);
-    } catch (error) {
-        return next(error);
-    }
-});
-
 // Create a new Bar
 router.post('/', authenticate, async (req, res, next) => {
     try {
@@ -92,11 +57,25 @@ router.get('/', async (req, res, next) => {
         const latitude = parseFloat(req.query.lat);
         const longitude = parseFloat(req.query.lng);
 
+        const filter = {};
+
         if (name) {
             // the options 'i' means that its case insensitive
             query.name = { $regex: name , $options: 'i'};
+            filter.name = query.name;
 
         } 
+
+        if (distance && latitude && longitude) {
+            const radiusInRadians = distance / 6378100;
+
+            filter.location = {
+                $geoWithin: {
+                    $centerSphere: [ [ longitude, latitude ], radiusInRadians ]
+                }
+            };
+        }
+
         if (distance && latitude && longitude) {
             bars = await Bar.aggregate([
                 {
@@ -123,7 +102,18 @@ router.get('/', async (req, res, next) => {
                 { $limit: limit }
             ])
         } 
-        res.status(200).json(bars);
+
+        const totalItems = await Bar.countDocuments(filter);
+        const totalPages = Math.ceil(totalItems / limit)
+        res.status(200).json({
+            data: bars,
+            meta: {
+                totalItems: totalItems,
+                totalPages: totalPages,
+                currentPage: parseInt(page) > totalPages ? totalPages : parseInt(page),
+                itemsPerPage: parseInt(limit),
+            },
+        });
     } catch (error) {
         return next(error);
     }
@@ -195,7 +185,8 @@ router.get("/:id/reviews", async (req, res, next) => {
     try {
         const reviews = await Review
             .find({ bar_id: req.params.id})
-            .populate("bar_id", "name");
+            .populate("bar_id", "name")
+            .populate("creator_id", "name");
         if (reviews.length === 0) {
             return next(new AppError("Review not found", 404));
         }

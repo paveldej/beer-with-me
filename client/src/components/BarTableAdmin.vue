@@ -38,6 +38,10 @@
           </div>
         </template>
       </BTable>
+
+        <div class="table-filters-left">
+          <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" aria-controls="table-bars" class="pagination" />
+        </div>
     </b-container>
 
     <!-- add/edit modal(popup) -->
@@ -114,7 +118,7 @@ import {
   deleteAllBars,
   getBarById
 } from '@/services/barService'
-import { ref, onMounted, reactive } from 'vue'
+import { ref, onMounted, reactive, watch } from 'vue'
 import Alert from './Alert.vue'
 
 const barItems = ref([])
@@ -122,6 +126,10 @@ const message = ref('')
 const showModal = ref(false)
 const isEditing = ref(false)
 const linkDelete = ref('')
+
+const currentPage = ref(1)
+const perPage = ref(10)
+const totalRows = ref(0)
 
 const tableFields = [
   { key: 'name', label: 'Bar Name', sortable: true },
@@ -152,14 +160,20 @@ onMounted(() => {
   loadBars()
 })
 
+watch(currentPage, () => {
+  loadBars()
+})
+
 // fetch bars
 const loadBars = () => {
-  getAllBars()
-    .then((data) => {
-      if (Array.isArray(data)) {
-        barItems.value = data
+  getAllBars({ page: currentPage.value, limit: perPage })
+    .then((res) => {
+      if (Array.isArray(res.data.data)) {
+        barItems.value = res.data.data
+        totalRows.value = res.data.meta.totalItems
       } else {
-        barItems.value = data.bars || []
+        barItems.value = res.data.data.bars || []
+        totalRows.value = res.data.meta.totalItems
       }
     })
     .catch((err) => {
@@ -340,5 +354,40 @@ const handleDeleteAll = () => {
   flex-direction: column;
   justify-content: center;
   gap: 2px;
+}
+
+.table-filters-left {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  margin-left: 5%;
+  margin-right: 5%;
+}
+
+.table-filters-left :deep(.page-link) {
+  background-color: #ffffff;
+  color: #202030;
+  border: none;
+}
+
+.table-filters-left :deep(.page-item.active .page-link) {
+  background-color: #B4BEFE;
+  border-color: #7d83ad;
+  color: #202030;
+}
+
+.table-filters-left :deep(.page-link:hover) {
+  background-color: #353545;
+  color: white;
+}
+
+.table-filters-left :deep(.page-item.disabled .page-link) {
+  background-color: black;
+  color: #B4BEFE;
+  border-color: #7d83ad;
 }
 </style>
