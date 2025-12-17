@@ -16,7 +16,6 @@
       0px 59px 36px rgba(0, 0, 0, 0.05), 0px 26px 26px rgba(0, 0, 0, 0.09),
       0px 7px 15px rgba(0, 0, 0, 0.1), 0px 0px 0px rgba(0, 0, 0, 0.1);
     border-radius: 20px;
-    font-family: "Inter", sans-serif;
     margin: 0 auto;
   }
 

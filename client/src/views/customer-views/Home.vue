@@ -114,30 +114,21 @@ onMounted(() => {
       })
   }
 
-  // if the browser does not support geolocation, it will use hardcoded coords
-  if (
-    window.location.hostname === 'localhost' ||
-    window.location.hostname === '127.0.0.1'
-  ) {
-    console.log('DEV MODE: Using hardcoded Gothenburg location.')
-    fetchBars(devCoordinates.latitude, devCoordinates.longitude)
-  } else {
-    if (!navigator.geolocation) {
-      message.value = 'Geolocation not supported'
-      return
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        fetchBars(position.coords.latitude, position.coords.longitude)
-      },
-      (err) => {
-        console.error(err)
-        message.value = 'Could not locate you. Showing default Gothenburg bars.'
-        fetchBars(devCoordinates.latitude, devCoordinates.longitude)
-      }
-    )
+  if (!navigator.geolocation) {
+    message.value = 'Geolocation not supported'
+    return
   }
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      fetchBars(position.coords.latitude, position.coords.longitude)
+    },
+    (err) => {
+      console.error(err)
+      message.value = 'Could not locate you. Showing default Gothenburg bars.'
+      fetchBars(devCoordinates.latitude, devCoordinates.longitude)
+    }
+  )
 })
 
 const handleBarsRouter = () => {
@@ -147,6 +138,14 @@ const handleBarsRouter = () => {
 </script>
 
 <style scoped>
+
+:root {
+  --dark-bg: #445069;
+  --darker-bg: #252B48;
+  --lighter-bg: #F7E987;
+  --light-bg: #5B9A8B;
+}
+
 .home-page {
   display: flex;
   justify-content: center;
@@ -162,8 +161,8 @@ const handleBarsRouter = () => {
 }
 
 .bar-card {
-  color: #b4befe;
-  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  background-color: var(--dark-bg);
   border: none;
 }
 

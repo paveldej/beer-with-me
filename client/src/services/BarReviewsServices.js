@@ -2,8 +2,6 @@
 import Api from '@/Api.js'
 
 export function getBarReviews(barID) {
-  const meta = Api.get(`/bars/${barID}/reviews`)
-  console.log(meta)
   return Api.get(`/bars/${barID}/reviews`)
 }
 

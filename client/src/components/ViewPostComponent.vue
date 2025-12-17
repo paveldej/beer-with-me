@@ -5,10 +5,10 @@
     <BButton variant="secondary" @click="subscribe" v-if = "beerWithMeData.creator_id != userId">
       {{ isSubscribed ? 'Unsubscribe' : 'Subscribe' }}
     </BButton>
-    <BButton variant="secondary" @click="deleteBeerWithMeHelper" v-if="beerWithMeData.creator_id == userId">
+    <BButton class="button" @click="deleteBeerWithMeHelper" v-if="beerWithMeData.creator_id == userId">
       Delete Post
     </BButton>
-    <BButton variant="secondary" @click="beerWithMeStore.toggleChat">
+    <BButton class="button" @click="beerWithMeStore.toggleChat">
       {{ !beerWithMeStore.chatOpen ? 'Open Chat' : 'Close Chat' }}
       </BButton>
   </div>
@@ -101,10 +101,17 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+
+:root {
+  --dark-bg: #445069;
+  --darker-bg: #252B48;
+  --lighter-bg: #F7E987;
+  --light-bg: #5B9A8B;
+}
+
 .beer-card {
   max-width: 400px;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
+  background: var(--dark-bg);
   border-radius: 25px;
   padding: 20px;
   margin: 10px auto;
@@ -125,8 +132,9 @@ onMounted(async () => {
 .beer-card p {
   margin: 0;
   font-size: 14px;
-  color: #242424;
+  color: white;
 }
+
 button {
   width: 100%;
   height: 42px;
@@ -134,9 +142,13 @@ button {
   font-size: 16px;
   margin-top: 6px;
   transition: 0.2s ease;
+  background-color: var(--darker-bg);
 }
+
 .popupBox button:hover {
   transform: scale(1.03);
+  background-color: var(--lighter-bg);
+  color: black;
 }
 
 .popupBox button:active {
