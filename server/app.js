@@ -17,6 +17,7 @@ import AuthRouter from "./controllers/AuthController.js";
 import { createServer } from 'http';
 import { initChat } from './chat.js';
 import globalErrorHandler from "./middleware/ErrorHandler.js"
+import AppError from "./utils/AppError.js";
 
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/BeerWithMeDB';
@@ -48,15 +49,24 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
 // HTTP request logger
-app.use(morgan('dev'));
+if (process.env.NODE_ENV === 'development') {
+    app.use(morgan('dev'));
+} else if (process.env.NODE_ENV === 'production') {
+    app.use(morgan('combined'));
+}
 // Enable cross-origin resource sharing for frontend must be registered before api
 // app.options('*', cors());
-app.use(cors({
-    origin: "http://localhost:5173",
-    credentials: true,  //allows cookies to be sent
+const corsOptions = {
+    origin:
+        process.env.NODE_ENV === 'production'
+            ? 'http://localhost:4173'
+            : 'http://localhost:5173',
+    credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
-}));
+};
+
+app.use(cors(corsOptions));
 
 // Import routes
 app.get('/api', function(req, res) {
@@ -115,7 +125,6 @@ httpServer.listen(port, function(err) {
     if (err) throw err;
     console.log(`Express server listening on port ${port}, in ${env} mode`);
     console.log(`Backend: http://localhost:${port}/api/`+vers);
-    console.log(`Frontend (production): http://localhost:${port}/`);
 });
 
 export default app;
