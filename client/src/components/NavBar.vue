@@ -98,7 +98,7 @@ const handleLogout = () => {
 }
 
 .nav-brand {
-  color: white !important;
+  color: #B4BEFE !important;
 }
 
 :deep(.nav-link) {

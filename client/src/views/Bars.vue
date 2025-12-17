@@ -12,9 +12,9 @@
 
 .widget {
   box-sizing: border-box;
-  width: 100vh;
-  max-width: 100%;
   min-width: 80%;
+  max-width: 100%;
+  margin: 0 auto;
   min-height: 160px;
   height: fit-content;
   background: rgba(217, 217, 217, 1);
@@ -600,7 +600,7 @@
     </div>
     <div v-if="!bars.length" class="no_result">
       <img src="../images/spill.png" class="icon">
-      <span>No bars found.</span>
+      <p style="text-align: center">No bars found.</p>
     </div>
     <br>
 
