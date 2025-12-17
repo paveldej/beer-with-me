@@ -116,8 +116,7 @@ onMounted(() => {
 
   // if the browser does not support geolocation, it will use hardcoded coords
   if (
-    window.location.hostname === 'localhost' ||
-    window.location.hostname === '127.0.0.1'
+    process.env.NODE_ENV === 'development'
   ) {
     console.log('DEV MODE: Using hardcoded Gothenburg location.')
     fetchBars(devCoordinates.latitude, devCoordinates.longitude)
