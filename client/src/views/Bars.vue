@@ -12,8 +12,8 @@
 
 .widget {
   box-sizing: border-box;
-  min-width: 80%;
-  max-width: 100%;
+  min-width: 320px;
+  width: 80%;
   margin: 0 auto;
   min-height: 160px;
   height: fit-content;
@@ -485,6 +485,7 @@
 <template>
 
   <div>
+    <Alert :message="errorMessage" :variant="'danger'" @close="errorMessage = ''" />
     <ChatBars />
     <div class="showPosts" v-if="showPosts">
       <div class="popupBox">
@@ -547,8 +548,13 @@
                 <!--We truncate the bars' distance to two digits-->
                 {{ Math.round(bar.distance * 100) / 100}} km
               </div>
-              <div class="bar-beer-with-me">
+              <div v-if="isAuthenticated" class="bar-beer-with-me">
                 <button class="icon_button" @click.stop="openBeerWithMes(bar._id)">
+                <img src="../images/mug.svg" class="button_icon">
+                </button>
+              </div>
+              <div v-else >
+                <button class="icon_button" @click.stop="errorMessage='You have to be signed in to access this feature'">
                 <img src="../images/mug.svg" class="button_icon">
                 </button>
               </div>
@@ -630,6 +636,7 @@ import PostComponent from '@/components/ViewPostComponent.vue'
 import ChatBars from '@/components/ChatBars.vue'
 import Chevron from '@/components/Chevron.vue'
 import StarRating from '@/components/StarRating.vue'
+import Alert from '@/components/Alert.vue'
 
 const UserStore = useAuthStore()
 const { isAuthenticated } = storeToRefs(UserStore)
@@ -660,6 +667,8 @@ const distance = ref(10)
 const posts = ref([])
 const barId = ref('')
 const description = ref('')
+
+const errorMessage = ref('')
 
 const allowCreate = computed(() => {
   return posts.value.map(p => p.creator_id._id).includes(UserStore.user?._id)
