@@ -701,7 +701,6 @@ const createPost = () => {
   }).then((response) => {
     closeCreatePost()
     openBeerWithMes(barId.value)
-    console.log('Post created:', response)
   }).catch((error) => {
     console.error('Error creating post:', error)
   })
@@ -736,7 +735,6 @@ const fetchReviews = (barID) => {
   getBarReviews(barID)
     .then((response) => {
       reviews.value = response.data
-      console.log(selectedBar.value)
     })
     .catch((error) => {
       reviews.value = []

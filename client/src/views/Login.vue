@@ -210,7 +210,6 @@ const handleLogin = () => {
 
   AuthStore.login(email.value, password.value)
     .then(() => {
-      console.log(`is admin: ${isAdmin.value}`)
       if (isAdmin.value) {
         router.push({ name: 'adminHome' })
       } else {

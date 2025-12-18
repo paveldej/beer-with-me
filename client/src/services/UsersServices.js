@@ -1,8 +1,6 @@
 import Api from '@/Api.js'
 
 export function getUser(userId) {
-  const meta = Api.get(`/users/${userId}`)
-  console.log(meta)
   return Api.get(`/users/${userId}`)
 }
 export function getUsers(params) {
