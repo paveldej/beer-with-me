@@ -662,7 +662,7 @@ const barId = ref('')
 const description = ref('')
 
 const allowCreate = computed(() => {
-  return posts.value.map(p => p.creator_id._id).includes(UserStore.user?._id)
+  return posts.value.some(p => p.creator_id === UserStore.user._id)
 })
 
 const userHasReview = computed(() => {
