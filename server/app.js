@@ -56,7 +56,7 @@ const corsOptions = {
   origin:
     process.env.NODE_ENV === "production"
       ? "http://localhost:3000"
-      : "http://localhost:5173",
+      : "http://localhost:3001" && "http://localhost:5173",
   credentials: true,
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
@@ -72,7 +72,9 @@ app.use(`/api/${vers}/bars`, BarController);
 app.use(`/api/${vers}/beerwithme`, beerWithMe);
 app.use(`/api/${vers}/reviews`, ReviewController);
 app.use(`/api/${vers}/auth`, AuthRouter);
-
+app.all('/api/*', (req, res, next) => {
+    next(new AppError(`Bad request with ${req.originalUrl} on this server!`, 400));
+});
 const root = path.resolve(__dirname, "..");
 const clientDist = path.join(root, "client", "dist");
 
