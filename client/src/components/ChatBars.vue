@@ -1,43 +1,43 @@
 <template>
   <div class="chat-float" v-if="chats.length > 0">
     <BCard class="chat-wrapper shadow-sm" :class="{ minimized: isMinimized, closed: isClosed }">
-      <BCardHeader class="header d-flex justify-content-between align-items-center bg-dark text-white">
+      <BCardHeader class="header d-flex justify-content-between align-items-center text-white">
         <div class="p-4">
           <label for="chatSelect" class="block mb-2 font-semibold"></label>
           <BFormSelect id="chatSelect" v-model="beerWithMePostId"
             :options="chats.map(chat => ({ value: chat.id, text: chat.label }))" class="w-100" />
         </div>
-        <BButton variant="secondary" class="minimize-btn" @click="toggleMinimize">-</BButton>
-        <BButton variant="secondary" class="minimize-btn" @click="beerStore.toggleChat">x</BButton>
+        <button class="minimize-btn" @click="toggleMinimize">-</button>
+        <button class="minimize-btn" @click="beerStore.toggleChat">x</button>
       </BCardHeader>
 
       <BCardBody class="messages-area" ref="messagesArea">
-        <div
+      <div
           v-for="(msg, index) in messages"
           :key="index"
           class="message-wrapper"
           :class="msg.from === 'me' ? 'align-right' : 'align-left'"
-        >
+          >
           <div class="sender-name">{{ msg.senderName }}</div>
 
           <div
-            :class="[
-              'message-bubble',
-              msg.from === 'me' ? 'bubble-outgoing' : 'bubble-incoming'
-            ]"
-          >
-            {{ msg.text }}
+              :class="[
+                      'message-bubble',
+                      msg.from === 'me' ? 'bubble-outgoing' : 'bubble-incoming'
+                      ]"
+              >
+              {{ msg.text }}
           </div>
 
-          <div class="timestamp">{{ msg.formattedTime }}</div>
-        </div>
+            <div class="timestamp">{{ msg.formattedTime }}</div>
+      </div>
       </BCardBody>
 
-      <BCardFooter class="chat-input bg-dark">
-        <BInputGroup>
-          <BFormInput v-model="message" placeholder="Send a message..." @keyup.enter="sendMessage" />
-          <BButton variant="primary" @click="sendMessage"><BIconSend /></BButton>
-        </BInputGroup>
+      <BCardFooter class="chat-input">
+      <BInputGroup>
+      <BFormInput v-model="message" class="input-field" placeholder="Send a message..." @keyup.enter="sendMessage" />
+      <BButton style="background-color: var(--lighter-bg)" @click="sendMessage"><BIconSend /></BButton>
+      </BInputGroup>
       </BCardFooter>
     </BCard>
   </div>
@@ -211,6 +211,13 @@ function formatTimestamp(ts) {
 }
 </script>
 <style>
+
+:root {
+  --dark-bg: #445069;
+  --darker-bg: #252B48;
+  --lighter-bg: #F7E987;
+  --light-bg: #5B9A8B;
+}
 .chat-wrapper.minimized { height: auto; width: auto; }
 .chat-wrapper.closed { display: none; }
 .chat-wrapper.minimized .messages-area,
@@ -251,13 +258,16 @@ function formatTimestamp(ts) {
 
 .minimize-btn {
   color: white;
+  background-color: var(--dark-bg);
   font-size: 24px;
+  border: 0;
   width: 36px;
   height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
+  border-radius: 10px;
 }
 
 .messages-area {
@@ -265,7 +275,7 @@ function formatTimestamp(ts) {
   max-height: 320px;
   overflow-y: auto;
   padding: 10px;
-  background-color: #2c2d36;
+  background-color: var(--dark-bg);
   display: flex;
   flex-direction: column;
 }
@@ -289,8 +299,8 @@ function formatTimestamp(ts) {
   animation: bubblePop 0.2s ease-out;
 }
 
-.bubble-incoming { background-color: #3a3b46; color: #e3e3e3; margin-right: auto; }
-.bubble-outgoing { background-color: #0b93f6; color: white; margin-left: auto; }
+.bubble-incoming { background-color: var(--darker-bg); color: #e3e3e3; margin-right: auto; }
+.bubble-outgoing { background-color: var(--lighter-bg); color: black; margin-left: auto; }
 
 @keyframes bubblePop {
   0% { transform: scale(0.8); opacity: 0; }
@@ -301,4 +311,29 @@ function formatTimestamp(ts) {
   .chat-wrapper { width: 90vw; height: 70vh; }
   .message-bubble { max-width: 85%; }
 }
+
+.chat-wrapper .header {
+  background-color: var(--darker-bg);
+}
+
+.chat-wrapper .chat-input {
+  background-color: var(--darker-bg);
+}
+
+.input_field {
+  width: 100%;
+  height: 40px;
+  padding: 0 0 0 40px;
+  border-radius: 20px;
+  outline: none;
+  border: 1px solid #e5e5e5;
+  transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+  justify-content: center;
+}
+
+.input_field:focus {
+  border: 1px solid transparent;
+  box-shadow: 0px 0px 0px 2px #242424;
+}
+
 </style>

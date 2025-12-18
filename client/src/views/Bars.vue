@@ -12,9 +12,9 @@
 
 .widget {
   box-sizing: border-box;
-  width: 100vh;
-  max-width: 100%;
   min-width: 80%;
+  max-width: 100%;
+  margin: 0 auto;
   min-height: 160px;
   height: fit-content;
   background: rgba(217, 217, 217, 1);
@@ -59,6 +59,10 @@
   flex-direction: row;
   align-items: flex-start;
   gap: 20px;
+}
+
+.widget .card-body {
+  margin: 0 auto;
 }
 
 .bar-description {
@@ -208,23 +212,27 @@
 }
 
 .pagination_bar :deep(.page-link) {
-  background-color: #CFCFCF;
+  background-color: white;
   color: #202030;
   border: none;
 }
 
 .pagination_bar :deep(.page-item.active .page-link) {
-  background-color: #CFCFCF;
+  background-color: var(--lighter-bg);
   color: #202030;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .pagination_bar :deep(.page-link:hover) {
-  background-color: #353545;
+  background-color: var(--dark-bg);
   color: white;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .pagination_bar :deep(.page-item.disabled .page-link) {
-  background-color: #353545;
+  background-color: var(--dark-bg);
   color: #B4BEFE;
 }
 
@@ -291,6 +299,7 @@
 .popupBox {
    position: relative;
   background: rgba(255, 255, 255, 0.7);
+  background-color: var(--darker-bg);
   backdrop-filter: blur(10px);
   border-radius: 25px;
   overflow: hidden;
@@ -363,10 +372,13 @@
   font-size: 16px;
   margin-top: 6px;
   transition: 0.2s ease;
+  background-color: var(--dark-bg) !important;
 }
 
 .popupBox button:hover {
   transform: scale(1.03);
+  background-color: var(--lighter-bg) !important;
+  color: black !important;
 }
 
 .popupBox button:active {
@@ -434,6 +446,41 @@
   padding: 16px;
 }
 
+.card-body {
+  color: black !important;
+  margin-inline: 15vw;
+}
+
+.form-range::-webkit-slider-thumb {
+  background-color: var(--lighter-bg);
+}
+
+.form-range::-moz-range-thumb {
+  background-color: var(--lighter-bg);
+}
+
+.form-range::-webkit-slider-thumb {
+  border: none;
+  outline: none !important;
+  box-shadow: none !important;
+
+}
+
+.form-range::-moz-range-thumb {
+  border: none;
+  outline: none !important;
+  box-shadow: none !important;
+
+}
+
+.form-range::-webkit-slider-thumb:active {
+  background-color: var(--lighter-bg);
+}
+
+.form-range::-moz-range-thumb:active {
+  background-color: var(--lighter-bg);
+}
+
 </style>
 <template>
 
@@ -449,8 +496,8 @@
             <span>No posts available.</span>
           </div>
           <div class="popupButtons">
-            <BButton variant="secondary" :disabled= "allowCreate" @click="showPosts = false, showCreatePost = true">Create Post</BButton>
-            <BButton variant="secondary" @click="closePosts()">Close Posts</BButton>
+            <BButton class="post_button" :disabled= "allowCreate" @click="showPosts = false, showCreatePost = true">Create Post</BButton>
+            <BButton class="post_button" @click="closePosts()">Close Posts</BButton>
           </div>
         </div>
       </div>
@@ -466,7 +513,7 @@
         </div>
       </div>
     </div>
-    <h1 class="display-5 fw-bold">Bars</h1>
+    <h1 class="display-5 fw-bold" style="text-align: center">Bars</h1>
     <div class="options_bar">
       <div class="input_container">
         <img src="../images/search.svg" class="input_icon">
@@ -553,7 +600,7 @@
     </div>
     <div v-if="!bars.length" class="no_result">
       <img src="../images/spill.png" class="icon">
-      <span>No bars found.</span>
+      <p style="text-align: center">No bars found.</p>
     </div>
     <br>
 
@@ -684,9 +731,9 @@ const postReview = (barID, text, rating) => {
     })
 }
 
-const fetchReviews = async (barID) => {
+const fetchReviews = (barID) => {
   selectedBar.value = barID
-  await getBarReviews(barID)
+  getBarReviews(barID)
     .then((response) => {
       reviews.value = response.data
       console.log(selectedBar.value)
