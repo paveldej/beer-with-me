@@ -89,13 +89,11 @@ watch(
   () => beerStore.chatOpen,
   (newVal) => {
     isClosed.value = !newVal
-    console.log('Chat closed state:', isClosed.value)
   },
   { immediate: true } // optional: run once initially
 )
 const resolveUserName = async (id) => {
   const res = await getUser(id)
-  console.log('Resolved user:', res)
   return res.data.name.first_name || 'Unknown'
 }
 

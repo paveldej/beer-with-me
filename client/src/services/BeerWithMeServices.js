@@ -2,8 +2,6 @@ import Api from '@/Api.js'
 import { useBeerWithMeStore } from '@/stores/BeerWithMeStore.js'
 
 export function getBeerwithme(beerWithMeId) {
-  const meta = Api.get(`/beerwithme/${beerWithMeId}`)
-  console.log(meta)
   return Api.get(`/beerwithme/${beerWithMeId}`)
 }
 

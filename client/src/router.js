@@ -12,7 +12,7 @@ import AdminHome from './views/admin-views/Home.vue'
 const routes = [
 
   {
-    path: '/admin/home',
+    path: '/adminHome',
     name: 'adminHome',
     component: AdminHome,
     meta: { requiresAuth: true }

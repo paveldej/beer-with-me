@@ -6,7 +6,6 @@ export const getAllBars = (params) =>
       return res
     })
     .catch((err) => {
-      console.log(err, `failed to fetch bar with name: ${params.name}`)
       throw err
     })
 
@@ -15,7 +14,6 @@ export const getBarById = (id) => Api.get(`/bars/${id}`)
     return res.data
   })
   .catch((err) => {
-    console.log(err, `failed to fetch bar with id: ${id}`)
     throw err
   })
 
@@ -35,7 +33,6 @@ export const deleteBarById = (id, path) => Api.delete(path)
     return res.data
   })
   .catch((err) => {
-    console.log(err, `Failed to delete bar with id: ${id}`)
     throw err
   })
 
