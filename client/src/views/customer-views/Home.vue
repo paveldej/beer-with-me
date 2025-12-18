@@ -146,6 +146,10 @@ const handleBarsRouter = () => {
   --light-bg: #5B9A8B;
 }
 
+html, body {
+  overflow-x: hidden;
+}
+
 .home-page {
   display: flex;
   justify-content: center;
@@ -188,11 +192,12 @@ const handleBarsRouter = () => {
 }
 
 .nearest-bars {
-  width: 100%;
+  max-width: 100%;
+  width: 60%;
   display: flex;
   flex-direction: column;
-  margin-left: 10%;
-  margin-right: 10%;
+  margin-left: auto;
+  margin-right: auto;
   margin-top: 10%;
   gap: 10%;
 }
@@ -218,5 +223,39 @@ const handleBarsRouter = () => {
 
 .bar-list-item-right {
   margin-bottom: 10px;
+}
+
+@media only screen and (max-width: 600px) {
+  .home-cards .block-bars {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .home-cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+  }
+
+  .block-bars .bar-list-container {
+    max-height: 20%;
+    width: 100%;
+    overflow-y: auto;
+    border: 2px solid #b4befe;
+    margin-top: 10px;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+
+  .nearest-bars {
+    order: 1;
+    margin-bottom: 10px;
+    width: 95%;
+  }
+
+  .bar-card {
+    order: 2;
+  }
 }
 </style>
