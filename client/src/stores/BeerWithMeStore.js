@@ -10,7 +10,6 @@ export const useBeerWithMeStore = defineStore('BeerWithMe', () => {
   // Action to toggle chat
   const toggleChat = () => {
     chatOpen.value = !chatOpen.value
-    console.log('Chat open state:', chatOpen.value)
   }
 
   return { refreshPosts, chatOpen, toggleChat }

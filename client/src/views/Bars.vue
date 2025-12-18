@@ -678,7 +678,7 @@ const description = ref('')
 const errorMessage = ref('')
 
 const allowCreate = computed(() => {
-  return posts.value.map(p => p.creator_id._id).includes(UserStore.user?._id)
+  return posts.value.some(p => p.creator_id === UserStore.user._id)
 })
 
 const userHasReview = computed(() => {
@@ -717,7 +717,6 @@ const createPost = () => {
   }).then((response) => {
     closeCreatePost()
     openBeerWithMes(barId.value)
-    console.log('Post created:', response)
   }).catch((error) => {
     console.error('Error creating post:', error)
   })
@@ -752,7 +751,6 @@ const fetchReviews = (barID) => {
   getBarReviews(barID)
     .then((response) => {
       reviews.value = response.data
-      console.log(selectedBar.value)
     })
     .catch((error) => {
       reviews.value = []

@@ -190,8 +190,6 @@ async function testCreateCollections() {
     )
 
 
-    console.log("Results successfully saved");
-
     console.log(testUser)
     console.log(testReview)
     console.log(testPost)
