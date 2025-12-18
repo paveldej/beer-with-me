@@ -72,6 +72,7 @@ app.use(`/api/${vers}/bars`, BarController);
 app.use(`/api/${vers}/beerwithme`, beerWithMe);
 app.use(`/api/${vers}/reviews`, ReviewController);
 app.use(`/api/${vers}/auth`, AuthRouter);
+
 app.all('/api/*', (req, res, next) => {
     next(new AppError(`Bad request with ${req.originalUrl} on this server!`, 400));
 });
