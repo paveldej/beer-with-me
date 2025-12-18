@@ -87,6 +87,8 @@ const displayName = computed(() => {
 })
 
 onMounted(() => {
+  loading.value = true
+
   const devCoordinates = {
     latitude: 57.7089, // Central Gothenburg
     longitude: 11.9746,
@@ -95,7 +97,7 @@ onMounted(() => {
 
   const fetchBars = (lat, lng) => {
     loading.value = true
-    const params = { lat, lng, distance: 50000 }
+    const params = { lat, lng, distance: 2000 }
 
     getAllBars(params)
       .then((res) => {
@@ -123,8 +125,7 @@ onMounted(() => {
     (position) => {
       fetchBars(position.coords.latitude, position.coords.longitude)
     },
-    (err) => {
-      console.error(err)
+    () => {
       message.value = 'Could not locate you. Showing default Gothenburg bars.'
       fetchBars(devCoordinates.latitude, devCoordinates.longitude)
     }
