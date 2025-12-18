@@ -278,6 +278,13 @@
     position: relative;
     transform: translateX(-30%);
   }
+
+  .options_bar .button_icon {
+    min-width: 20px;
+    z-index: 99;
+    left: 12px;
+    bottom: 9px;
+  }
 }
 
 .showPosts,
