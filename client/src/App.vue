@@ -15,15 +15,21 @@ import Navbar from '@/components/NavBar.vue'
 import { useAuthStore } from './stores/AuthStore'
 import { storeToRefs } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 
 const router = useRouter()
 const route = useRoute()
 const AuthStore = useAuthStore()
 const { isAdmin, isAuthenticated } = storeToRefs(AuthStore)
 
+const isAuthReady = ref(false)
+
 onMounted(async () => {
-  await AuthStore.checkAuth()
+  try {
+    await AuthStore.checkAuth()
+  } finally {
+    isAuthReady.value = true
+  }
 
   if (isAuthenticated.value) {
     if (route.path === '/' || route.path === '/login') {
