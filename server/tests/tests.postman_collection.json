@@ -516,14 +516,15 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3001/users",
+					"raw": "http://localhost:3001/api/usersss",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "3001",
 					"path": [
-						"users"
+						"api",
+						"usersss"
 					]
 				},
 				"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
@@ -562,13 +563,14 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3001/bar/users",
+					"raw": "http://localhost:3001/api/bar/users",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "3001",
 					"path": [
+						"api",
 						"bar",
 						"users"
 					]
@@ -1600,14 +1602,15 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3001/bars",
+					"raw": "http://localhost:3001/api/barsss",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "3001",
 					"path": [
-						"bars"
+						"api",
+						"barsss"
 					]
 				}
 			},

@@ -33,7 +33,6 @@ export const useAuthStore = defineStore('auth', {
           password
         })
         this.user = response.data.user
-        console.log('logged in!')
         window.location.href = '/'
       } catch (error) {
         console.error('login failed')
@@ -47,7 +46,6 @@ export const useAuthStore = defineStore('auth', {
       // eslint-disable-next-line no-useless-catch
       try {
         await AuthService.register(userData)
-        console.log('user registrated')
         return true
       } catch (error) {
         console.error('registration failed')

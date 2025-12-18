@@ -27,7 +27,6 @@ UserRouter.get("/",authenticate, async (req, res, next) => {
 UserRouter.get("/:id",authenticate, async (req, res, next) => {
     try {
         const user = await UserModel.findById(req.params.id);
-        console.log(user);
         if (user === null) { // we need to change everywhere where we compare with null
             return next(new AppError("User is not found", 404));
         }
@@ -61,7 +60,6 @@ UserRouter.delete("/:id",authenticate, async (req, res, next) => {
 
 UserRouter.post("/", async (req, res, next) => {
     try {
-        console.log(req.body);
         if (!req.body.email || !req.body.password || !req.body.phone_number || !req.body.name) {
             return next(new AppError("Please provide all the information", 400));
         }
