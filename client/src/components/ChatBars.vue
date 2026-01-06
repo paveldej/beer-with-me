@@ -67,7 +67,7 @@ const beerWithMePosts = ref([])
 const beerWithMePostId = ref('')
 
 const AuthStore = useAuthStore()
-const { user } = storeToRefs(AuthStore)
+const { user, isAuthenticated } = storeToRefs(AuthStore)
 const filteredPosts = ref([])
 
 watch(() => beerStore.refreshPosts, async newVal => {
@@ -109,6 +109,10 @@ const sendMessage = () => {
 }
 
 onMounted(async () => {
+  if (!isAuthenticated.value) {
+    return
+  }
+
   const res = await getBeerWithMes()
   beerWithMePosts.value = res.data.data
 
